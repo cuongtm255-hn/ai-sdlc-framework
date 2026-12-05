@@ -3,6 +3,7 @@
 #   1. .claude/hooks/guard.sh          — chặn/cho phép đúng (guard-cases.txt)
 #   2. automation/check-pr-disclosure.sh — luật POL-104 trên mô tả PR
 #   3. .claude/hooks/audit-log.sh + automation/audit-summary.sh — ghi vết, che secret, JSON hợp lệ
+#   4. automation/validate-framework.sh --project — policy rules RULE-004..009 trên dự án giả lập
 # Chạy: bash automation/tests/run-tests.sh   (CI: job self-tests)
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -89,6 +90,40 @@ printf '%s' "$summary" | grep -q '`/p/src/a.ts` (1 lần)' && ok || bad "audit-s
 
 # Hook không được làm hỏng phiên kể cả khi input rác
 printf 'not json' | ( cd "$proj" && bash "$H/audit-log.sh" ); [ $? -eq 0 ] && ok || bad "audit-log exit ≠ 0 với input rác"
+
+# --- 4. validate-framework.sh --project (policy rules) ------------------------
+echo "== validate-framework.sh --project (RULE-xxx) =="
+vp="$tmp/vproj"; mkdir -p "$vp/.ai-sdlc"
+( cd "$FW" && git ls-files -z --cached --others --exclude-standard ) | while IFS= read -r -d '' f; do
+  [ -f "$FW/$f" ] || continue
+  mkdir -p "$vp/.ai-sdlc/$(dirname "$f")"; cp "$FW/$f" "$vp/.ai-sdlc/$f"
+done
+( cd "$vp" && git init -q && bash .ai-sdlc/automation/install.sh >/dev/null 2>&1 )
+sed -i -E 's/^([[:space:]]+(sponsor|tech_lead|security|ai_steward)): ""/\1: "x"/' "$vp/project-profile.yaml"
+cp "$vp/project-profile.yaml" "$tmp/base.yaml"
+# $1 expect (PASS|FAIL)  $2 tên  $3 mẫu lỗi mong đợi (khi FAIL)  $4 biểu thức sed áp lên profile gốc
+vcase() {
+  local out rc
+  sed -E "$4" "$tmp/base.yaml" > "$vp/project-profile.yaml"
+  out=$(cd "$vp" && bash .ai-sdlc/automation/validate-framework.sh --project 2>&1); rc=$?
+  if [ "$1" = PASS ]; then
+    [ $rc -eq 0 ] && ok || bad "$2: mong đợi PASS — $(printf '%s' "$out" | grep '✗' | head -3)"
+  else
+    { [ $rc -ne 0 ] && printf '%s' "$out" | grep -q "$3"; } && ok || bad "$2: mong đợi lỗi '$3'"
+  fi
+}
+HLT='s/domain_pack: ""/domain_pack: "healthcare"/; s/profile: "standard"/profile: "regulated"/; s/project_tier: "T2"/project_tier: "T3"/; s/max_autonomy: "A3"/max_autonomy: "A2"/'
+vcase PASS "profile mặc định sau install" "" 's/^$//'
+vcase PASS "healthcare, regulated, T3, A2, D3" "" "$HLT; s/max_data_class: \"D1\"/max_data_class: \"D3\"/"
+vcase FAIL "healthcare nhưng dữ liệu D1" "RULE-009: pack 'healthcare' giả định dữ liệu D3" "$HLT"
+vcase FAIL "ecommerce nhưng dữ liệu D1" "RULE-009: pack 'ecommerce' giả định dữ liệu D2" 's/domain_pack: ""/domain_pack: "ecommerce"/'
+vcase PASS "ecommerce, standard, T2, D2" "" 's/domain_pack: ""/domain_pack: "ecommerce"/; s/max_data_class: "D1"/max_data_class: "D2"/'
+vcase FAIL "public-sector với standard/T2" "RULE-009: pack 'public-sector' yêu cầu profile" 's/domain_pack: ""/domain_pack: "public-sector"/'
+vcase FAIL "pack không tồn tại" "RULE-009: domain_pack 'nope' không tồn tại" 's/domain_pack: ""/domain_pack: "nope"/'
+vcase FAIL "D4 bị cấm" "RULE-004" 's/max_data_class: "D1"/max_data_class: "D4"/'
+vcase FAIL "T3 nhưng A3" "RULE-007" 's/domain_pack: ""/domain_pack: "healthcare"/; s/profile: "standard"/profile: "regulated"/; s/project_tier: "T2"/project_tier: "T3"/; s/max_data_class: "D1"/max_data_class: "D3"/'
+vcase FAIL "T3 nhưng profile standard" "RULE-006" 's/project_tier: "T2"/project_tier: "T3"/; s/max_autonomy: "A3"/max_autonomy: "A2"/'
+vcase FAIL "adapter không tồn tại" "RULE-008" 's/adapters: \["java-spring"\]/adapters: ["cobol"]/'
 
 find "$tmp" -mindepth 1 -delete 2>/dev/null; rmdir "$tmp" 2>/dev/null
 echo "pass=$pass fail=$failn"

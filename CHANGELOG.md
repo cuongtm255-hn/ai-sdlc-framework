@@ -2,6 +2,15 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo [SemVer](https://semver.org/).
 
+## [0.4.1] - 2026-12-05
+### Fixed
+- RULE-009 nay kiểm tra cả `min_data_class_assumed` của domain pack: `max_data_class` của dự án phải ≥ mức pack giả định (vd. healthcare/banking/public-sector ⇒ ≥ D3; ecommerce/enterprise-legacy ⇒ ≥ D2). Trước đây trường này có trong `pack.yaml` nhưng không được thi hành.
+- `validate-framework.sh` (chế độ framework) kiểm tra `min_data_class_assumed` của mọi `pack.yaml` hợp lệ (D0–D3).
+### Added
+- Self-test `run-tests.sh` mục 4: 11 ca kiểm tra policy rules trên dự án giả lập (RULE-004, 006, 007, 008, 009).
+### Impact cho dự án đang dùng v0.4.0
+- **Có thể làm CI fail**: dự án khai `domain_pack` nhưng `max_data_class` thấp hơn mức pack giả định sẽ vi phạm RULE-009. Cách xử lý: nâng `max_data_class` cho đúng thực tế (và kéo theo profile/Tier theo RULE-006), hoặc bỏ pack nếu không phù hợp. Đây là thi hành một yêu cầu đã công bố trong hợp đồng domain pack, không phải nghĩa vụ mới, nên đánh số PATCH.
+
 ## [0.4.0] - 2026-12-05
 Hoàn tất hạng mục "v0.3 phần 2" của roadmap; đánh số MINOR vì thêm tính năng tương thích (docs/framework-governance.md).
 ### Added

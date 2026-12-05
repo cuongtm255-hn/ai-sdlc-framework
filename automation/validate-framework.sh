@@ -66,6 +66,7 @@ if [ "$mode" = "framework" ]; then
     for f in pack.yaml README.md; do [ -f "$d$f" ] || err "domain pack thiếu: $d$f"; done
     grep -Eq '^min_profile:[[:space:]]*(lite|standard|regulated)' "${d}pack.yaml" 2>/dev/null || err "${d}pack.yaml: min_profile không hợp lệ"
     grep -Eq '^min_project_tier:[[:space:]]*T[1-4]' "${d}pack.yaml" 2>/dev/null || err "${d}pack.yaml: min_project_tier không hợp lệ"
+    grep -Eq '^min_data_class_assumed:[[:space:]]*D[0-3][[:space:]]*$' "${d}pack.yaml" 2>/dev/null || err "${d}pack.yaml: min_data_class_assumed không hợp lệ (D0–D3)"
   done
 fi
 
@@ -184,6 +185,10 @@ if [ "$mode" = "project" ]; then
       mint=$(grep -E '^min_project_tier:' "$pf" | sed -E 's/^min_project_tier:[[:space:]]*T//')
       [ "$(rank_profile "$profile")" -ge "$(rank_profile "$minp")" ] || err "RULE-009: pack '$pack' yêu cầu profile ≥ $minp"
       [ "$tn" -ge "$mint" ] || err "RULE-009: pack '$pack' yêu cầu project_tier ≥ T$mint"
+      mind=$(grep -E '^min_data_class_assumed:' "$pf" | sed -E 's/^min_data_class_assumed:[[:space:]]*D//; s/[[:space:]]+$//')
+      if [[ "$mind" =~ ^[0-9]$ ]]; then
+        [ "$dn" -ge "$mind" ] || err "RULE-009: pack '$pack' giả định dữ liệu D$mind ⇒ max_data_class phải ≥ D$mind"
+      fi
     fi
   fi
 
