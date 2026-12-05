@@ -1,0 +1,32 @@
+# Workflow cho DỰ ÁN ĐÍCH (install.sh copy vào .github/workflows/ai-sdlc.yml).
+# Nếu dùng git submodule, đổi checkout sang `submodules: true`.
+name: ai-sdlc
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  compliance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - name: Validate project against AI-SDLC Framework
+        run: bash .ai-sdlc/automation/validate-framework.sh --project
+      # Khuyến nghị: thêm bước quét secrets chuyên dụng (gitleaks/trufflehog),
+      # SAST và SCA theo stack của dự án; pin action theo commit SHA.
+
+  ai-disclosure:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - name: Check AI disclosure in PR body (POL-104)
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: bash .ai-sdlc/automation/check-pr-disclosure.sh

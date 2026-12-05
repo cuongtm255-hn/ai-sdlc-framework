@@ -1,0 +1,28 @@
+name: validate-framework
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - name: Validate structure, links, headers, secrets
+        run: bash automation/validate-framework.sh
+
+  ai-disclosure:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - name: Check AI disclosure in PR body (POL-104)
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: bash automation/check-pr-disclosure.sh

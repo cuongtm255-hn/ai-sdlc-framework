@@ -1,0 +1,17 @@
+# Secrets & local config
+.env
+.env.*
+*.pem
+*.key
+secrets/
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local AI audit logs (không commit log thô; commit evidence đã rà soát vào governance/audit/)
+.ai-audit/
+*.log

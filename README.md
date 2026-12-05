@@ -1,0 +1,152 @@
+# AI-SDLC Framework
+
+> Bộ framework tái sử dụng để **quản trị, vận hành và kiểm toán việc dùng AI trong toàn bộ vòng đời phát triển phần mềm (SDLC)** — từ cấp chính sách (governance) cho tới từng hoạt động delivery hằng ngày — và **mang được sang mọi dự án** nhờ kiến trúc Core – Adapter – Project Profile.
+
+- **Phiên bản:** xem [VERSION](VERSION) · **Lịch sử thay đổi:** [CHANGELOG.md](CHANGELOG.md)
+- **Ngôn ngữ tài liệu:** Tiếng Việt (thuật ngữ kỹ thuật giữ nguyên tiếng Anh)
+- **Hướng dẫn cho AI agent (Claude Code):** [CLAUDE.md](CLAUDE.md)
+
+---
+
+## 1. Mục tiêu
+
+1. **Tuân thủ ở mức tổ chức/khu vực công** — chính sách, vai trò, phân loại rủi ro, ánh xạ chuẩn (ISO/IEC 42001, NIST AI RMF, EU AI Act, ISO 27001, NIST SSDF, văn bản pháp lý Việt Nam…).
+2. **Phủ toàn bộ SDLC** — Initiation → Requirements → Design → Implementation → Verification → Release → Operations → Retirement.
+3. **Con người chịu trách nhiệm cuối cùng** — AI hỗ trợ, không bao giờ là bên chịu trách nhiệm (accountable).
+4. **Audit-ready by default** — mọi hoạt động có AI hỗ trợ để lại bằng chứng truy vết được; luật quan trọng được **CI thi hành**.
+5. **Portable** — Core không phụ thuộc dự án, stack hay vendor; khác biệt giữa dự án nằm ở Adapter, Domain Pack và Project Profile.
+
+## 2. Kiến trúc: Core – Adapter – Project Profile
+
+```
+┌───────────────────────────────── UNIVERSAL CORE ─────────────────────────────────┐
+│ Governance · Policy Rules · Workflow (8 phase) · Agent Contract · Quality Gates  │
+│ Evaluation · Audit · Metrics · Templates · Claude Code config · CI scripts       │
+└───────────────┬───────────────────────────┬───────────────────────────┬──────────┘
+                │ chỉ được THÊM kiểm soát, không nới Core                │
+┌───────────────▼──────────┐ ┌──────────────▼───────────┐ ┌─────────────▼────────────┐
+│ STACK ADAPTER            │ │ STACK ADAPTER            │ │ STACK ADAPTER            │
+│ java-spring              │ │ node-typescript          │ │ dotnet (+ legacy)        │
+│ lệnh, SAST/SCA, vùng T3  │ │ (React / NestJS)         │ │                          │
+└───────────────┬──────────┘ └──────────────┬───────────┘ └─────────────┬────────────┘
+                └───────────── chọn 1..n ───┼──────────────────────────┘
+                                            │        ┌────────────────────────────────┐
+                                            │        │ DOMAIN PACK (tuỳ chọn, chọn 1) │
+                                            │◄───────│ banking · ecommerce ·          │
+                                            │        │ enterprise-legacy              │
+                                            │        └────────────────────────────────┘
+                              ┌─────────────▼──────────────┐
+                              │ PROJECT PROFILE            │  project-profile.yaml
+                              │ Tier · profile · dữ liệu · │  (kiểm tra bằng RULE-001..011)
+                              │ adapters · pack · owners   │
+                              └────────────────────────────┘
+```
+
+| Thành phần | Nằm ở | Thay đổi khi nào |
+|---|---|---|
+| **Core** | `governance/` `lifecycle/` `quality-gates/` `templates/` `prompts/` `evals/` `.claude/` `automation/` `.github/` | Hiếm; có version, ADR khi giảm kiểm soát |
+| **Stack Adapter** | `adapters/<id>/` | Khi thêm/đổi công nghệ |
+| **Domain Pack** | `domain-packs/<id>/` | Khi có ngành/bối cảnh mới |
+| **Project Profile** | `project-profile.yaml` tại dự án | Mỗi dự án; đánh giá lại ở G0 |
+
+Stack và ngành là **hai trục độc lập**: dự án ngân hàng có thể dùng Java hoặc .NET; adapter mô tả *làm thế nào*, domain pack mô tả *phải chặt đến đâu*. Xem [ADR-0003](docs/adr/0003-core-adapter-profile.md).
+
+## 3. Nguyên tắc cốt lõi
+
+| # | Nguyên tắc | Ý nghĩa vận hành |
+|---|-----------|------------------|
+| P1 | **Human accountability** | Mỗi artifact có một người chịu trách nhiệm có tên; AI không ký duyệt. |
+| P2 | **Risk-based** | Mức kiểm soát tỷ lệ với Risk Tier (T1–T4) và profile (lite/standard/regulated). |
+| P3 | **Traceability** | Requirement ⇄ Design ⇄ Code ⇄ Test ⇄ Release ⇄ AI Usage Record. |
+| P4 | **Data-aware** | Phân loại dữ liệu quyết định cái gì được đưa vào AI. Secrets không bao giờ. |
+| P5 | **Least privilege** | Agent theo Agent Contract; mức tự chủ (A0–A4) được cấp tường minh. |
+| P6 | **Evidence by default** | Bằng chứng sinh ra như một phần của công việc, không làm bù sau. |
+| P7 | **Verify, don't trust** | Output của AI là *đề xuất chưa tin cậy* cho tới khi qua review + test. |
+| P8 | **Transparency** | AI Disclosure trong mọi PR (CI kiểm tra), tài liệu, release notes. |
+| P9 | **Continuous improvement** | Metrics, retrospective, framework có version. |
+| P10 | **Core không bị nới** | Adapter, pack, dự án chỉ được thêm kiểm soát; nới cần waiver. |
+
+## 4. Cấu trúc thư mục
+
+```
+ai-sdlc-framework/
+├── README.md · CLAUDE.md · VERSION · CHANGELOG.md
+│
+├── governance/                # CORE – Quản trị
+│   ├── policies/              # POL-001 AI Policy · 002 Data Classification · 003 Risk Tiering
+│   │                          # 004 Autonomy · 005 Tailoring · 006 Agent Contract · 007 Policy Rules
+│   ├── roles-raci.md · risk-register.md · compliance-mapping.md · metrics.md
+│   ├── exceptions/            # Quy trình waiver
+│   └── audit/                 # Bằng chứng & hướng dẫn audit
+├── lifecycle/00..07/          # CORE – 8 giai đoạn SDLC
+├── quality-gates/             # CORE – G0–G7
+├── templates/                 # CORE – 14 biểu mẫu
+├── prompts/ · evals/          # CORE – thư viện prompt, đánh giá output AI
+├── .claude/                   # CORE – agents, commands, hooks/guard.sh, settings
+├── automation/                # CORE – install.sh, validate-framework.sh, check-pr-disclosure.sh
+├── .github/                   # CI của repo framework + PR template
+│
+├── adapters/                  # STACK ADAPTERS: java-spring, node-typescript, dotnet
+├── domain-packs/              # DOMAIN PACKS: banking, ecommerce, enterprise-legacy
+│
+├── adoption/                  # Hướng dẫn áp dụng, project-profile template, CLAUDE.md mẫu, workflow dự án
+└── docs/                      # Tài liệu về chính framework, glossary, ADRs
+```
+
+## 5. Vòng đời & Quality Gates
+
+| Giai đoạn | Gate | Câu hỏi then chốt | Người duyệt (A + S) |
+|-----------|------|-------------------|---------------------|
+| 00 Initiation | **G0** | Được dùng AI không, Tier/profile nào? | Sponsor + Compliance |
+| 01 Requirements | **G1** | Yêu cầu đầy đủ, kiểm chứng được, có owner? | Product Owner + BA |
+| 02 Design | **G2** | Kiến trúc & threat model đã duyệt? | Architect + Security |
+| 03 Implementation | **G3** | Code đã review, có AI disclosure, scan sạch? | Tech Lead (+ Security T3+) |
+| 04 Verification | **G4** | Test/eval đạt ngưỡng? | QA Lead |
+| 05 Release | **G5** | Đủ evidence, rollback, change approval? | Release Manager (+ CAB T3+) |
+| 06 Operations | **G6** | Giám sát, incident, drift, metrics trong ngưỡng? | DevOps/SRE Lead |
+| 07 Retirement | **G7** | Quyền/dữ liệu thu hồi, evidence lưu trữ? | Sponsor + Compliance |
+
+Profile `lite` gộp G1+G2 và G4+G5 (không gộp G3). Chi tiết: [quality-gates](quality-gates/README.md), [tailoring](governance/policies/tailoring.md).
+
+## 6. Risk Tier & Autonomy Level (tóm tắt)
+
+| Tier | Ví dụ | Kiểm soát tối thiểu | Autonomy tối đa |
+|------|-------|---------------------|-----------------|
+| T1 Low | Tài liệu, boilerplate | 1 reviewer | A3 |
+| T2 Medium | Business logic, test | Review + test + SAST/SCA | A3 |
+| T3 High | Auth, payment, PII, IaC, migration (+ `sensitive_paths` của adapter) | 2 reviewer gồm Security + threat model | A2 |
+| T4 Critical | Quyết định pháp lý/an toàn tự động, production trực tiếp | AI chỉ advisory, con người viết & quyết | A1 |
+
+A4 (tự chủ trên production) cấm mặc định. Chi tiết: [risk-tiering](governance/policies/risk-tiering.md), [autonomy-levels](governance/policies/autonomy-levels.md).
+
+## 7. Bắt đầu nhanh
+
+### Áp dụng cho một dự án
+```bash
+git subtree add --prefix=.ai-sdlc <repo-url-framework> <tag> --squash
+bash .ai-sdlc/automation/install.sh            # copy .claude/, .github/, tạo CLAUDE.md, project-profile.yaml, docs/
+# điền project-profile.yaml (tier, profile, adapters, domain_pack, owners) và CLAUDE.md
+bash .ai-sdlc/automation/validate-framework.sh --project
+```
+Sau đó đặt job `compliance` và `ai-disclosure` làm required checks, rồi vượt **G0**. Chi tiết: [adoption/ADOPTION-GUIDE.md](adoption/ADOPTION-GUIDE.md).
+
+### Phát triển chính framework
+```bash
+bash automation/validate-framework.sh   # cấu trúc, link/anchor, header, agent contract, secrets
+```
+Mọi thay đổi đi qua PR, cập nhật CHANGELOG và VERSION (SemVer). Xem [docs/framework-governance.md](docs/framework-governance.md).
+
+## 8. Lộ trình
+
+- [x] v0.1 — Khung cấu trúc, governance cốt lõi, 8 giai đoạn, gates, templates, agents, CI cơ bản
+- [x] v0.2 — Core – Adapter – Profile; Agent Contract; Policy Rules thi hành bằng CI; AI disclosure check; hook guard; profile lite/standard/regulated; luật VN
+- [ ] v0.3 — Hook audit-log tự động; evals mẫu chạy được; thêm adapter (Python, mobile) và pack (public-sector, healthcare)
+- [ ] v0.4 — Chuyển Policy Rules sang policy engine chuyên dụng (OPA/Conftest) giữ nguyên ID luật; dashboard metrics
+- [ ] v0.5 — Bản đồ tuân thủ chi tiết theo điều khoản, được Legal/Compliance xác nhận
+- [ ] v1.0 — Pilot trên ≥ 2 dự án khác stack & ngành, ổn định hợp đồng Core/Adapter
+
+## 9. Lưu ý quan trọng
+
+- **Ánh xạ tuân thủ chỉ mang tính tham chiếu** (`TODO(verify)`), cần Legal/Compliance xác nhận theo luật áp dụng. Framework không thay thế tư vấn pháp lý.
+- Ngưỡng mặc định (30%/50 dòng cho "đáng kể", 24h báo sự cố, 3 năm lưu bằng chứng, ngưỡng metrics) là đề xuất khởi điểm — tổ chức hiệu chỉnh khi áp dụng.
+- Policy Rules kiểm tra **khai báo**; tính trung thực được kiểm chứng bằng review và audit mẫu.

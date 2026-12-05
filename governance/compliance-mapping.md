@@ -1,0 +1,61 @@
+# Compliance Mapping
+
+**Owner:** Compliance / Legal · **Trạng thái:** Draft — *chỉ dẫn, chưa được Legal xác nhận* · **Version:** 0.2.0
+
+> ⚠️ Bảng dưới liên hệ **ở mức chủ đề** giữa chuẩn/regulation và control của framework. Chưa trích dẫn điều khoản chi tiết; mọi điểm `TODO(verify)` phải được Compliance/Legal xác nhận (theo khu vực pháp lý & ngành) trước khi dùng làm bằng chứng audit chính thức.
+
+Phân biệt hai đối tượng điều chỉnh:
+- **(Q) Quy trình** — việc *dùng AI để phát triển* phần mềm (mọi dự án).
+- **(S) Sản phẩm** — phần mềm *có thành phần AI* cung cấp cho người dùng (`contains_ai_component: true`). Nhiều nghĩa vụ của luật AI (minh bạch với người dùng, giám sát con người, quản lý rủi ro hệ thống AI) thuộc nhóm này.
+
+## 1. Chuẩn & khung quốc tế
+
+| Khung | Đối tượng | Control framework liên quan |
+|---|---|---|
+| ISO/IEC 42001 (AI Management System) | Q + S | POL-001, RACI, risk register, audit, cải tiến liên tục, tài liệu hoá sử dụng AI (CTL-006) |
+| NIST AI RMF 1.0 (Govern, Map, Measure, Manage) | Q + S | Govern → `governance/`; Map → G0 & risk tiering; Measure → `evals/`, metrics; Manage → G5–G6, incident |
+| EU AI Act | **Chủ yếu S** | Phân loại rủi ro hệ thống AI của sản phẩm (risk-tiering §3) → CTL-015; minh bạch với người dùng cuối và giám sát con người trong sản phẩm → CTL-015, NFR ở G1, evals ở G4. POL-104 (disclosure nội bộ) **không** thay thế nghĩa vụ minh bạch của Act. `TODO(verify)` phạm vi áp dụng (thị trường EU), vai trò provider/deployer, mốc hiệu lực |
+| ISO/IEC 27001 / 27002 | Q + S | Data classification, least privilege, secret scan, incident, retention |
+| NIST SP 800-218 (SSDF) | Q | Giai đoạn 02–05, SAST/DAST, SCA, review, threat model |
+| ISO/IEC/IEEE 12207 | Q | Khung 8 giai đoạn `lifecycle/` |
+| OWASP Top 10 for LLM Applications | S (và agent trong Q) | RSK-005, threat model TM-001..005, evals an toàn, `security-reviewer` |
+| SOC 2 (Trust Services Criteria) | Q + S | Change management G5, giám sát G6, bằng chứng audit |
+| GDPR | Q + S | Data classification, DPO, privacy impact, residency. `TODO(verify)` khi xử lý dữ liệu người ở EU |
+
+## 2. Văn bản pháp lý Việt Nam (khi dự án/khách hàng tại Việt Nam)
+
+| Văn bản | Đối tượng | Control framework liên quan | Ghi chú |
+|---|---|---|---|
+| Luật An ninh mạng 2018 | Q + S | Data classification, incident (POL-109), lưu trữ dữ liệu | `TODO(verify)` nghĩa vụ lưu trữ dữ liệu trong nước với dịch vụ AI nước ngoài |
+| Luật An toàn thông tin mạng 2015 | Q + S | 27001-tương đương: kiểm soát truy cập, incident, giám sát | `TODO(verify)` |
+| Nghị định 85/2016/NĐ-CP (an toàn hệ thống thông tin theo cấp độ) | S (hệ thống khu vực công/quan trọng) | Risk Tier ≥ T3, profile `regulated`, hồ sơ cấp độ ở G0/G5 | `TODO(verify)` văn bản sửa đổi/thay thế hiện hành |
+| Nghị định 13/2023/NĐ-CP (bảo vệ dữ liệu cá nhân) | Q + S | Data classification D2/D3, DPO, đánh giá tác động xử lý dữ liệu cá nhân, chuyển dữ liệu ra nước ngoài (dịch vụ AI nước ngoài) | `TODO(verify)` quan hệ với Luật Bảo vệ dữ liệu cá nhân 2025 |
+| Luật Bảo vệ dữ liệu cá nhân (2025) | Q + S | Như trên | `TODO(verify)` số hiệu, ngày hiệu lực, văn bản hướng dẫn |
+| Luật Công nghiệp công nghệ số (2025) — các quy định về AI | S | CTL-015, risk tiering cho hệ thống AI, minh bạch, giám sát con người | `TODO(verify)` nội dung & hiệu lực |
+| Luật/văn bản chuyên ngành về trí tuệ nhân tạo (nếu đã ban hành) | S (và có thể Q) | CTL-015, POL-107 | `TODO(verify)` trạng thái ban hành |
+
+## 3. Ma trận control nội bộ
+
+| Control | Mô tả | Phase | Gate | Evidence | Chủ đề chuẩn liên quan |
+|---|---|---|---|---|---|
+| CTL-001 | Đăng ký công cụ AI được duyệt | 00 | G0 | [Approved AI Tools Register](../templates/approved-ai-tools-register.template.md) | ISO 42001, 27001 |
+| CTL-002 | Đánh giá & gán Risk Tier, chọn profile | 00 | G0 | project-profile.yaml, risk assessment | NIST AI RMF (Map) |
+| CTL-003 | Phân loại dữ liệu & kênh AI cho phép | 00–03 | G0,G3 | Data classification record | 27001, GDPR, NĐ 13/2023 |
+| CTL-004 | Yêu cầu có owner & truy vết | 01 | G1 | [Traceability matrix](../templates/traceability-matrix.template.md) | 12207 |
+| CTL-005 | Threat model cho T3+ | 02 | G2 | Threat model | SSDF, OWASP LLM |
+| CTL-006 | AI Disclosure + AI Usage Record (POL-104) | 03 | G3 | PR, `docs/ai-usage/`, CI check | ISO 42001 (tài liệu hoá) |
+| CTL-007 | Human review theo Tier | 03 | G3 | PR approvals | SSDF, ISO 42001 |
+| CTL-008 | SAST, secret scan, license scan | 03–04 | G3,G4 | Scan reports | SSDF, 27001 |
+| CTL-009 | Test & eval đạt ngưỡng | 04 | G4 | Test/eval reports | NIST AI RMF (Measure) |
+| CTL-010 | Change approval & rollback | 05 | G5 | Release record | SOC 2, 27001 |
+| CTL-011 | Giám sát, drift, incident AI | 06 | G6 | Monitoring, incident reports, [metrics](metrics.md) | NIST AI RMF (Manage) |
+| CTL-012 | Lưu trữ/huỷ bỏ dữ liệu & quyền | 07 | G7 | Decommission checklist | 27001, GDPR, NĐ 13/2023 |
+| CTL-013 | Quản lý ngoại lệ có thời hạn | all | all | Waiver records | ISO 42001 |
+| CTL-014 | Đào tạo & nhận thức | all | G0 | [Training log](../templates/training-log.template.md) | ISO 42001, 27001 |
+| CTL-015 | **Sản phẩm có AI:** phân loại rủi ro hệ thống AI theo luật áp dụng; minh bạch với người dùng (thông báo đang tương tác với AI, nhãn nội dung do AI tạo nếu luật yêu cầu); cơ chế giám sát/can thiệp của con người; ghi log hoạt động | 01–06 | G1,G2,G4,G6 | NFR, thiết kế, eval report, log | EU AI Act, luật AI tại VN, NIST AI RMF |
+
+## 4. Việc cần xác nhận
+- [ ] Legal xác nhận luật/regulation áp dụng theo thị trường mục tiêu (EU, Việt Nam, khác).
+- [ ] Map chi tiết tới điều khoản/Annex (hiện chỉ ở mức chủ đề).
+- [ ] Thời hạn lưu giữ bằng chứng theo luật & hợp đồng (POL-111).
+- [ ] Với khu vực công: xác định cấp độ an toàn hệ thống thông tin và yêu cầu kèm theo.

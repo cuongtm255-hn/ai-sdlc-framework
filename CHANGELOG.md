@@ -1,0 +1,39 @@
+# Changelog
+
+Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo [SemVer](https://semver.org/).
+
+## [0.2.0] - 2026-12-05
+### Added
+- **Kiến trúc Core – Adapter – Project Profile (+ Domain Pack)** — ADR-0003.
+  - `adapters/`: java-spring, node-typescript (React/NestJS), dotnet (+ hướng dẫn legacy).
+  - `domain-packs/`: banking, ecommerce, enterprise-legacy (sàn profile/Tier, control DP-xxx).
+- POL-005 Tailoring: profile `lite` / `standard` / `regulated` (ADR-0002, Proposed).
+- POL-006 Agent Contract (AC-1..AC-9) và đăng ký 6 agent.
+- POL-007 Policy Rules RULE-001..011, thi hành bởi `validate-framework.sh --project`.
+- `automation/install.sh` cài framework vào dự án tại `.ai-sdlc/`; workflow dự án `adoption/project-kit/workflows/ai-sdlc.yml`.
+- `automation/check-pr-disclosure.sh` + job CI `ai-disclosure` thi hành POL-104.
+- Hook `.claude/hooks/guard.sh` chặn truy cập secrets và lệnh phá huỷ; `.claude/README.md` nêu giới hạn.
+- Định nghĩa "AI hỗ trợ đáng kể" và bảng hình thức ghi nhận theo Tier (POL-104 §3).
+- Templates: approved-ai-tools-register, training-log, traceability-matrix. `governance/metrics.md`.
+- Ánh xạ văn bản pháp lý Việt Nam (`TODO(verify)`), CTL-015 cho sản phẩm có thành phần AI.
+- Kiểm tra anchor, header tài liệu, version template, agent contract trong script validate; thêm mẫu secret.
+### Changed
+- Dự án đích đặt framework tại `.ai-sdlc/`; agents/commands dùng "framework root" thay cho đường dẫn cố định.
+- RACI: thêm Release Manager, DevOps/SRE Lead, ký hiệu S (sign-off); người duyệt gate khớp RACI.
+- G3 bổ sung yêu cầu review cho T4; risk-tiering tách rõ D3 (sàn T3) và T4 (tính chất quyết định).
+- EU AI Act ánh xạ chủ yếu tới sản phẩm (CTL-015) thay vì disclosure nội bộ (POL-104).
+- Agent `code-reviewer`, `security-reviewer`, `compliance-auditor` bỏ quyền Bash (chỉ đọc thật).
+- CI pin `actions/checkout` theo commit SHA.
+- Mọi tài liệu chính có header Owner/Trạng thái/Version.
+### Fixed
+- Link gãy khi mang framework sang dự án; validate không chạy được ở dự án đích.
+- CLAUDE.md mâu thuẫn với POL-004 về A4.
+
+## [0.1.0] - 2026-12-05
+### Added
+- Khung cấu trúc 4 tầng: Governance, Process, Practice, Enforcement.
+- Governance: AI Policy, Data Classification, Risk Tiering, Autonomy Levels, RACI, Risk Register, Compliance Mapping, Exceptions, Audit.
+- 8 giai đoạn SDLC (`lifecycle/00..07`) và Quality Gates G0–G7.
+- Templates cốt lõi, Claude Code agents/commands/permissions.
+- Script `validate-framework.sh`, CI workflow, PR template.
+- Hướng dẫn áp dụng cho dự án đích.

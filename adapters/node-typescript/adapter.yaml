@@ -1,0 +1,27 @@
+id: node-typescript
+version: 0.1.0
+stack: "TypeScript — React (frontend), NestJS (backend); npm/pnpm/yarn"
+commands:                       # dùng package manager của repo (lockfile quyết định)
+  install: "npm ci   |   pnpm install --frozen-lockfile"
+  build: "npm run build"
+  test: "npm test (Jest/Vitest)"
+  lint: "npm run lint (ESLint) && npx tsc --noEmit"
+  e2e: "Playwright/Cypress (frontend), supertest (NestJS)"
+security_tools:
+  sast: ["Semgrep (ruleset typescript, react, nodejs)", "eslint-plugin-security"]
+  sca: ["npm audit / pnpm audit", "Dependabot/Renovate"]
+  secret_scan: ["gitleaks"]
+  sbom: ["CycloneDX npm"]
+dependency_verification: "Kiểm tra package tồn tại trên npm, đúng tên (chống typosquatting), số lượt tải/maintainer hợp lý trước khi thêm"
+sensitive_paths:
+  - "**/auth/**"
+  - "**/guards/**"
+  - "**/*.guard.ts"
+  - "**/*.strategy.ts"          # Passport strategies
+  - "**/middleware/**"
+  - "prisma/migrations/**"
+  - "**/migrations/**"
+  - "**/payment*/**"
+  - "next.config.*"
+  - "Dockerfile"
+  - ".github/workflows/**"

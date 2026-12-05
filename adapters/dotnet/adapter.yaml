@@ -1,0 +1,27 @@
+id: dotnet
+version: 0.1.0
+stack: ".NET 8+ (SDK-style) và .NET Framework 4.x (legacy)"
+commands:
+  build: "dotnet build -warnaserror   |   legacy: msbuild /p:Configuration=Release"
+  test: "dotnet test                  |   legacy: vstest.console / NUnit console"
+  lint: "dotnet format --verify-no-changes + Roslyn analyzers (AnalysisLevel=latest)"
+  coverage: "coverlet"
+security_tools:
+  sast: ["Roslyn security analyzers / SecurityCodeScan", "Semgrep (ruleset csharp)"]
+  sca: ["dotnet list package --vulnerable --include-transitive", "Dependabot/Renovate"]
+  secret_scan: ["gitleaks"]
+  sbom: ["CycloneDX .NET"]
+dependency_verification: "Kiểm tra package tồn tại trên NuGet/feed nội bộ, đúng owner, version cố định"
+legacy:
+  characterization_tests_required: true     # xem README mục Legacy
+sensitive_paths:
+  - "appsettings*.json"
+  - "web.config"
+  - "**/App.config"
+  - "**/Migrations/**"                       # EF Core
+  - "**/*Auth*/**"
+  - "**/Startup.cs"
+  - "**/Program.cs"
+  - "**/*Payment*/**"
+  - "Dockerfile"
+  - ".github/workflows/**"

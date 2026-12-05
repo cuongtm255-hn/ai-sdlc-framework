@@ -1,0 +1,67 @@
+# project-profile.yaml — khai báo hồ sơ dự án theo AI-SDLC Framework
+# Được kiểm tra bởi: bash .ai-sdlc/automation/validate-framework.sh --project (luật RULE-xxx, POL-007)
+# Định dạng: mỗi giá trị trên một dòng; danh sách dạng inline ["a", "b"].
+framework:
+  version: "0.2.0"          # phải khớp .ai-sdlc/VERSION (install.sh tự điền)
+  root: ".ai-sdlc"
+  customizations: []        # liệt kê điểm tuỳ biến (chỉ được siết chặt)
+
+project:
+  name: ""
+  description: ""
+  repo: ""
+  sdlc_phase: "00-initiation"   # 00..07
+  owners:                       # vai trò → người (tên/username), xem governance/roles-raci.md
+    sponsor: ""
+    compliance: ""
+    product_owner: ""
+    architect: ""
+    tech_lead: ""
+    security: ""
+    qa_lead: ""
+    release_manager: ""
+    devops_sre_lead: ""
+    ai_steward: ""
+
+risk:
+  project_tier: "T2"            # T1..T4 (tier tối thiểu cho dự án; tác vụ có thể cao hơn)
+  tier_rationale: ""
+  profile: "standard"           # lite | standard | regulated (governance/policies/tailoring.md)
+  max_data_class: "D1"          # D0..D3 (D4 không bao giờ vào AI)
+  contains_ai_component: false  # sản phẩm có thành phần AI/LLM? (CTL-015)
+  regulated_domain: []          # ví dụ: finance, health, public-sector
+
+adapters: ["java-spring"]       # ≥1 stack adapter trong .ai-sdlc/adapters/ (vd. "node-typescript", "dotnet")
+domain_pack: ""                 # tuỳ chọn: banking | ecommerce | enterprise-legacy (.ai-sdlc/domain-packs/)
+
+ai_tools:                       # chỉ công cụ trong Approved AI Tools Register
+  - name: "Claude Code"
+    approved_ref: ""            # mã AIT-xxx trong register
+    channel: "enterprise"       # public | enterprise | self-hosted
+    max_autonomy: "A3"          # A0..A3 (A4 cần waiver)
+
+standards:                      # chuẩn/regulation áp dụng (Legal xác nhận)
+  - ISO/IEC 42001
+  - NIST AI RMF
+  - ISO/IEC 27001
+  # - EU AI Act                          # TODO(verify) nếu phục vụ thị trường EU
+  # - GDPR                               # TODO(verify)
+  # - Nghị định 13/2023/NĐ-CP            # TODO(verify) dự án tại Việt Nam có dữ liệu cá nhân
+  # - Luật Bảo vệ dữ liệu cá nhân 2025   # TODO(verify)
+
+gates:                          # profile lite: G1 & G2 gộp ("plan"), G4 & G5 gộp ("ship")
+  G0: { status: "pending", record: "" }
+  G1: { status: "pending", record: "" }
+  G2: { status: "pending", record: "" }
+  G3: { status: "per-PR", record: "CI ai-disclosure + PR approvals" }
+  G4: { status: "pending", record: "" }
+  G5: { status: "pending", record: "" }
+  G6: { status: "pending", record: "" }
+  G7: { status: "pending", record: "" }
+
+metrics:
+  overrides: {}                 # ngưỡng tuỳ chỉnh (chỉ chặt hơn), xem governance/metrics.md
+
+evidence:
+  index: "docs/evidence-index.md"
+  retention_years: 3            # TODO(verify) theo pháp luật/hợp đồng

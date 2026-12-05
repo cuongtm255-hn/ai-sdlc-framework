@@ -1,0 +1,5 @@
+id: enterprise-legacy
+version: 0.1.0
+min_profile: standard
+min_project_tier: T2
+min_data_class_assumed: D2

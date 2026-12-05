@@ -1,0 +1,22 @@
+# Templates
+
+**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.2.0
+
+Biểu mẫu chuẩn (`*.template.md`). Sao chép vào dự án, bỏ đuôi `.template`, điền đầy đủ.
+
+| Template | Dùng ở giai đoạn | Lưu tại dự án (gợi ý) |
+|---|---|---|
+| [approved-ai-tools-register](approved-ai-tools-register.template.md) | Cấp tổ chức; tham chiếu ở G0 | Kho của AI Governance Board |
+| [training-log](training-log.template.md) | 00 (G0) và định kỳ | `docs/training-log.md` |
+| [risk-assessment](risk-assessment.template.md) | 00 | `docs/risk-assessment.md` |
+| [gate-record](gate-record.template.md) | G0–G7 | `docs/gates/<Gx>-<ngày>.md` |
+| [prd](prd.template.md) | 01 | `docs/` |
+| [traceability-matrix](traceability-matrix.template.md) | 01 → 05 | `docs/traceability-matrix.md` |
+| [adr](adr.template.md) | 02 | `docs/adr/` |
+| [threat-model](threat-model.template.md) | 02 | `docs/security/` |
+| [ai-usage-record](ai-usage-record.template.md) | Mọi giai đoạn (T3/T4 theo POL-104 §3) | `docs/ai-usage/AUR-<năm>-<số>.md` |
+| [test-plan](test-plan.template.md) | 04 | `docs/` |
+| [release-record](release-record.template.md) | 05 | `docs/releases/` |
+| [incident-report](incident-report.template.md) | 06 | `docs/incidents/` |
+| [waiver](waiver.template.md) | Khi cần ngoại lệ | `docs/waivers/` |
+| [evidence-index](evidence-index.template.md) | Mọi giai đoạn | `docs/evidence-index.md` |

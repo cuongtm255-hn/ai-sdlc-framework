@@ -1,0 +1,41 @@
+# Glossary
+
+**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.2.0
+
+| Thuật ngữ | Nghĩa |
+|---|---|
+| **ADR** | Architecture Decision Record — ghi nhận quyết định thiết kế |
+| **AI Disclosure** | Khai báo trong PR/tài liệu về việc có dùng AI hay không (POL-104) |
+| **AI Steward** | Người vận hành framework tại một dự án |
+| **AI Usage Record (AUR)** | Bản ghi việc dùng AI đáng kể: ai, công cụ, mục đích, cách xác minh. Mã `AUR-<năm>-<số>` |
+| **Assumption** | Giả định chưa được xác nhận, đánh dấu `ASSUMPTION:` để con người xác nhận |
+| **Autonomy Level (A0–A4)** | Mức tự chủ được cấp cho AI agent |
+| **CAB** | Change Advisory Board — hội đồng phê duyệt thay đổi |
+| **Control (CTL)** | Biện pháp kiểm soát có ID, truy vết tới gate và bằng chứng |
+| **DAST** | Dynamic Application Security Testing — kiểm thử bảo mật khi ứng dụng chạy |
+| **Data class (D0–D4)** | Mức phân loại dữ liệu |
+| **DLP** | Data Loss Prevention — ngăn rò rỉ dữ liệu |
+| **DORA metrics** | 4 chỉ số delivery: deployment frequency, lead time, change failure rate, MTTR |
+| **Drift** | Thay đổi hành vi/chất lượng của model theo thời gian hoặc khi đổi version |
+| **Đáng kể (significant)** | Mức đóng góp của AI kích hoạt yêu cầu AUR — định nghĩa ở POL-104 §3 |
+| **Eval** | Bài đánh giá có ngưỡng đạt cho output của AI |
+| **Evidence** | Bằng chứng tuân thủ truy vết được |
+| **Framework root** | Nơi chứa framework: `.ai-sdlc/` ở dự án đích, thư mục gốc ở repo framework |
+| **Gate (G0–G7)** | Cổng chất lượng có người duyệt giữa các giai đoạn |
+| **Hallucination** | AI tạo ra thông tin sai nhưng trông hợp lý (API, thư viện, điều khoản không tồn tại) |
+| **Human-in-the-loop** | Con người duyệt/can thiệp trước khi output AI có hiệu lực |
+| **Kill-switch** | Cơ chế để con người dừng agent ngay lập tức |
+| **Policy (POL)** | Chính sách có ID |
+| **PRD** | Product Requirements Document |
+| **Profile (lite/standard/regulated)** | Mức áp dụng framework theo quy mô & rủi ro (POL-005) |
+| **Prompt injection** | Nội dung bên thứ ba chứa chỉ thị nhằm điều khiển AI làm việc ngoài ý người dùng |
+| **PRM** | Mã prompt trong thư viện prompt: `PRM-<phase>-<slug>` |
+| **REQ** | Mã yêu cầu: `REQ-<số>` |
+| **Risk Tier (T1–T4)** | Hạng rủi ro của việc dùng AI cho một tác vụ |
+| **RSK** | Mã rủi ro trong risk register |
+| **S (Sign-off)** | Vai trò đồng duyệt gate trong RACI |
+| **SAST** | Static Application Security Testing — phân tích mã nguồn tĩnh |
+| **SBOM** | Software Bill of Materials |
+| **SCA** | Software Composition Analysis — quét dependency, lỗ hổng, license |
+| **SoD** | Segregation of Duties — tách biệt nhiệm vụ |
+| **Waiver (WVR)** | Ngoại lệ có thời hạn, có người duyệt & biện pháp bù trừ |

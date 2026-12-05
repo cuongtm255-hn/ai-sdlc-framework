@@ -1,0 +1,25 @@
+id: java-spring
+version: 0.1.0
+stack: "Java 17+ / Spring Boot, Maven hoặc Gradle"
+commands:                       # chọn theo build tool của dự án
+  build: "mvn -B verify -DskipTests   |   ./gradlew assemble"
+  test: "mvn -B test                  |   ./gradlew test"
+  lint: "mvn -B checkstyle:check      |   ./gradlew checkstyleMain"
+  coverage: "JaCoCo (jacoco:report / jacocoTestReport)"
+security_tools:                 # gợi ý; thay bằng công cụ tương đương nếu cần
+  sast: ["Semgrep (ruleset java)", "SpotBugs + FindSecBugs"]
+  sca: ["OWASP Dependency-Check", "Dependabot/Renovate"]
+  secret_scan: ["gitleaks"]
+  sbom: ["CycloneDX Maven/Gradle plugin"]
+dependency_verification: "Kiểm tra groupId:artifactId:version tồn tại trên Maven Central/registry nội bộ trước khi thêm"
+sensitive_paths:                # thay đổi chạm vào → mặc định T3
+  - "**/security/**"
+  - "**/*SecurityConfig*.java"
+  - "**/*Auth*/**"
+  - "src/main/resources/application*.yml"
+  - "src/main/resources/application*.properties"
+  - "src/main/resources/db/migration/**"     # Flyway
+  - "**/db/changelog/**"                     # Liquibase
+  - "**/*Payment*/**"
+  - "Dockerfile"
+  - ".github/workflows/**"
