@@ -21,7 +21,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-      - name: Test hooks, disclosure check, audit summary
+      - name: Install Conftest (pinned, SHA-256 verified)
+        run: |
+          bash automation/install-conftest.sh "$RUNNER_TEMP/bin"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Rego unit tests (POL-007)
+        run: conftest verify --no-color -p governance/policies/rego
+      - name: Test hooks, disclosure check, audit summary, policy rules (bash + conftest parity)
+        env:
+          AI_SDLC_REQUIRE_CONFTEST: "1"
         run: bash automation/tests/run-tests.sh
       - name: Eval harness selftest (no model calls)
         run: bash evals/selftest.sh

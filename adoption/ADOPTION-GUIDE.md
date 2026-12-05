@@ -1,6 +1,6 @@
 # Hướng dẫn áp dụng framework vào dự án
 
-**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.3.0
+**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.5.0
 
 ## 1. Bố cục chuẩn tại dự án đích
 
@@ -37,7 +37,7 @@ Luôn **pin theo tag**; `project-profile.yaml` → `framework.version` phải kh
 5. Chỉ định AI Steward và owners theo [roles-raci.md](../governance/roles-raci.md); đào tạo nhân sự ([training-log](../templates/training-log.template.md)).
 6. Bổ sung rủi ro riêng vào `docs/risk-register.md`.
 7. Bật branch protection: job `compliance` và `ai-disclosure` là **required checks**.
-8. Chạy `bash .ai-sdlc/automation/validate-framework.sh --project` → pass.
+8. Chạy `bash .ai-sdlc/automation/validate-framework.sh --project` → pass. Máy có [Conftest](../governance/policies/policy-rules.md#3-engine-thi-hành) thì luật chạy bằng Rego, không thì bằng bash; CI (workflow mẫu) luôn dùng Conftest.
 9. **Vượt Gate G0** (Sponsor + Compliance) → bắt đầu delivery.
 
 ## 4. Dự án đang chạy (brownfield)

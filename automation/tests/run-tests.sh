@@ -3,7 +3,8 @@
 #   1. .claude/hooks/guard.sh          — chặn/cho phép đúng (guard-cases.txt)
 #   2. automation/check-pr-disclosure.sh — luật POL-104 trên mô tả PR
 #   3. .claude/hooks/audit-log.sh + automation/audit-summary.sh — ghi vết, che secret, JSON hợp lệ
-#   4. automation/validate-framework.sh --project — policy rules RULE-004..009 trên dự án giả lập
+#   4. automation/validate-framework.sh --project — policy rules RULE-002..010 trên dự án giả lập,
+#      chạy trên cả engine bash và Conftest (nếu có; CI đặt AI_SDLC_REQUIRE_CONFTEST=1)
 # Chạy: bash automation/tests/run-tests.sh   (CI: job self-tests)
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -101,29 +102,54 @@ done
 ( cd "$vp" && git init -q && bash .ai-sdlc/automation/install.sh >/dev/null 2>&1 )
 sed -i -E 's/^([[:space:]]+(sponsor|tech_lead|security|ai_steward)): ""/\1: "x"/' "$vp/project-profile.yaml"
 cp "$vp/project-profile.yaml" "$tmp/base.yaml"
+# Cùng bộ ca chạy trên cả hai engine (bash fallback và Conftest) để bảo đảm hai bản luật không lệch (ADR-0004).
+CONFTEST=${CONFTEST:-conftest}; export CONFTEST
+engines="bash"
+if command -v "$CONFTEST" >/dev/null 2>&1; then engines="bash conftest"
+elif [ "${AI_SDLC_REQUIRE_CONFTEST:-0}" = 1 ]; then bad "AI_SDLC_REQUIRE_CONFTEST=1 nhưng không tìm thấy '$CONFTEST'"
+else echo "  (bỏ qua engine conftest: không tìm thấy '$CONFTEST')"; fi
+
 # $1 expect (PASS|FAIL)  $2 tên  $3 mẫu lỗi mong đợi (khi FAIL)  $4 biểu thức sed áp lên profile gốc
 vcase() {
   local out rc
   sed -E "$4" "$tmp/base.yaml" > "$vp/project-profile.yaml"
-  out=$(cd "$vp" && bash .ai-sdlc/automation/validate-framework.sh --project 2>&1); rc=$?
+  out=$(cd "$vp" && AI_SDLC_POLICY_ENGINE="$ENG" bash .ai-sdlc/automation/validate-framework.sh --project 2>&1); rc=$?
   if [ "$1" = PASS ]; then
-    [ $rc -eq 0 ] && ok || bad "$2: mong đợi PASS — $(printf '%s' "$out" | grep '✗' | head -3)"
+    [ $rc -eq 0 ] && ok || bad "[$ENG] $2: mong đợi PASS — $(printf '%s' "$out" | grep '✗' | head -3)"
   else
-    { [ $rc -ne 0 ] && printf '%s' "$out" | grep -q "$3"; } && ok || bad "$2: mong đợi lỗi '$3'"
+    { [ $rc -ne 0 ] && printf '%s' "$out" | grep -qF "$3"; } && ok || bad "[$ENG] $2: mong đợi lỗi '$3'"
   fi
 }
 HLT='s/domain_pack: ""/domain_pack: "healthcare"/; s/profile: "standard"/profile: "regulated"/; s/project_tier: "T2"/project_tier: "T3"/; s/max_autonomy: "A3"/max_autonomy: "A2"/'
-vcase PASS "profile mặc định sau install" "" 's/^$//'
-vcase PASS "healthcare, regulated, T3, A2, D3" "" "$HLT; s/max_data_class: \"D1\"/max_data_class: \"D3\"/"
-vcase FAIL "healthcare nhưng dữ liệu D1" "RULE-009: pack 'healthcare' giả định dữ liệu D3" "$HLT"
-vcase FAIL "ecommerce nhưng dữ liệu D1" "RULE-009: pack 'ecommerce' giả định dữ liệu D2" 's/domain_pack: ""/domain_pack: "ecommerce"/'
-vcase PASS "ecommerce, standard, T2, D2" "" 's/domain_pack: ""/domain_pack: "ecommerce"/; s/max_data_class: "D1"/max_data_class: "D2"/'
-vcase FAIL "public-sector với standard/T2" "RULE-009: pack 'public-sector' yêu cầu profile" 's/domain_pack: ""/domain_pack: "public-sector"/'
-vcase FAIL "pack không tồn tại" "RULE-009: domain_pack 'nope' không tồn tại" 's/domain_pack: ""/domain_pack: "nope"/'
-vcase FAIL "D4 bị cấm" "RULE-004" 's/max_data_class: "D1"/max_data_class: "D4"/'
-vcase FAIL "T3 nhưng A3" "RULE-007" 's/domain_pack: ""/domain_pack: "healthcare"/; s/profile: "standard"/profile: "regulated"/; s/project_tier: "T2"/project_tier: "T3"/; s/max_data_class: "D1"/max_data_class: "D3"/'
-vcase FAIL "T3 nhưng profile standard" "RULE-006" 's/project_tier: "T2"/project_tier: "T3"/; s/max_autonomy: "A3"/max_autonomy: "A2"/'
-vcase FAIL "adapter không tồn tại" "RULE-008" 's/adapters: \["java-spring"\]/adapters: ["cobol"]/'
+for ENG in $engines; do
+  vcase PASS "profile mặc định sau install" "" 's/^$//'
+  vcase PASS "healthcare, regulated, T3, A2, D3" "" "$HLT; s/max_data_class: \"D1\"/max_data_class: \"D3\"/"
+  vcase FAIL "healthcare nhưng dữ liệu D1" "RULE-009: pack 'healthcare' giả định dữ liệu D3 ⇒ max_data_class phải ≥ D3" "$HLT"
+  vcase FAIL "ecommerce nhưng dữ liệu D1" "RULE-009: pack 'ecommerce' giả định dữ liệu D2" 's/domain_pack: ""/domain_pack: "ecommerce"/'
+  vcase PASS "ecommerce, standard, T2, D2" "" 's/domain_pack: ""/domain_pack: "ecommerce"/; s/max_data_class: "D1"/max_data_class: "D2"/'
+  vcase FAIL "public-sector với standard/T2" "RULE-009: pack 'public-sector' yêu cầu profile ≥ regulated" 's/domain_pack: ""/domain_pack: "public-sector"/'
+  vcase FAIL "public-sector với T2" "RULE-009: pack 'public-sector' yêu cầu project_tier ≥ T3" 's/domain_pack: ""/domain_pack: "public-sector"/'
+  vcase FAIL "pack không tồn tại" "RULE-009: domain_pack 'nope' không tồn tại" 's/domain_pack: ""/domain_pack: "nope"/'
+  vcase FAIL "Tier không hợp lệ" "RULE-002: project_tier 'T9' không hợp lệ" 's/project_tier: "T2"/project_tier: "T9"/'
+  vcase FAIL "profile không hợp lệ" "RULE-003: profile 'strict' không hợp lệ" 's/profile: "standard"/profile: "strict"/'
+  vcase FAIL "D4 bị cấm" "RULE-004: max_data_class 'D4' không hợp lệ (D4 bị cấm)" 's/max_data_class: "D1"/max_data_class: "D4"/'
+  vcase FAIL "lite nhưng có thành phần AI" "RULE-005" 's/profile: "standard"/profile: "lite"/; s/contains_ai_component: false/contains_ai_component: true/'
+  vcase PASS "lite hợp lệ" "" 's/profile: "standard"/profile: "lite"/'
+  vcase FAIL "T3 nhưng A3" "RULE-007: max_autonomy A3 vượt trần A2 của T3" 's/domain_pack: ""/domain_pack: "healthcare"/; s/profile: "standard"/profile: "regulated"/; s/project_tier: "T2"/project_tier: "T3"/; s/max_data_class: "D1"/max_data_class: "D3"/'
+  vcase FAIL "T3 nhưng profile standard" "RULE-006" 's/project_tier: "T2"/project_tier: "T3"/; s/max_autonomy: "A3"/max_autonomy: "A2"/'
+  vcase FAIL "lĩnh vực quy định nhưng standard" "RULE-006" 's/regulated_domain: \[\]/regulated_domain: ["health"]/'
+  vcase FAIL "adapter không tồn tại" "RULE-008: adapter 'cobol' không tồn tại" 's/adapters: \["java-spring"\]/adapters: ["cobol"]/'
+  vcase FAIL "owner chưa điền" "RULE-010: owners.security chưa điền" 's/^([[:space:]]+security): "x"/\1: ""/'
+done
+
+if [ "$engines" != "bash" ]; then
+  # Chỉ Conftest đọc được YAML nhiều dòng (parser thật); bash fallback yêu cầu định dạng POL-007 §3.
+  ENG=conftest
+  vcase PASS "danh sách adapter dạng nhiều dòng" "" 's/^adapters: \["java-spring"\].*/adapters:\n  - java-spring\n  - python/'
+  vcase FAIL "YAML nhiều dòng có adapter sai" "RULE-008: adapter 'cobol' không tồn tại" 's/^adapters: \["java-spring"\].*/adapters:\n  - java-spring\n  - cobol/'
+  ( cd "$FW" && "$CONFTEST" verify --no-color -p governance/policies/rego >/dev/null 2>&1 ) && ok || bad "conftest verify (unit test Rego) fail"
+fi
+ENG=conftest CONFTEST=/nonexistent/conftest vcase FAIL "bắt buộc conftest nhưng thiếu binary" "không tìm thấy" 's/^$//'
 
 find "$tmp" -mindepth 1 -delete 2>/dev/null; rmdir "$tmp" 2>/dev/null
 echo "pass=$pass fail=$failn"

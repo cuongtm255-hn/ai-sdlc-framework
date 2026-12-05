@@ -1,8 +1,8 @@
 # Policy Rules — luật kiểm tra tự động
 
-**Mã:** POL-007 · **Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.4.1
+**Mã:** POL-007 · **Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.5.0
 
-Đây là phần **Policy Engine** của Core (từ v0.2): các luật được thi hành bằng `automation/validate-framework.sh --project` và `automation/check-pr-disclosure.sh` trong CI của dự án. Luật vi phạm → CI fail → không merge được (khi đặt làm required check).
+Đây là phần **Policy Engine** của Core: các luật được thi hành bằng `automation/validate-framework.sh --project` và `automation/check-pr-disclosure.sh` trong CI của dự án. Từ v0.5, RULE-002..010 có bản Rego chạy bằng OPA/Conftest (§3). Luật vi phạm → CI fail → không merge được (khi đặt làm required check).
 
 ## 1. Luật trên `project-profile.yaml` (validate `--project`)
 
@@ -24,9 +24,22 @@
 ## 2. Luật trên mô tả PR (`check-pr-disclosure.sh`)
 Đúng một ô disclosure; có Risk Tier; xác nhận hiểu thay đổi; AUR theo POL-104 §3; T3+ có xác nhận threat model/security review.
 
-## 3. Định dạng để luật đọc được
-- Giá trị viết trên **một dòng** `key: value`; danh sách dùng dạng inline: `adapters: ["java-spring", "node-typescript"]`, `regulated_domain: []`.
-- Luật được viết bằng bash (không phụ thuộc thêm) để chạy ở mọi CI. Khi số luật tăng, chuyển sang policy engine chuyên dụng (vd. OPA/Conftest) mà không đổi ID luật — xem roadmap.
+## 3. Engine thi hành
+Quyết định thiết kế: [ADR-0004](../../docs/adr/0004-policy-engine-conftest.md).
 
-## 4. Giới hạn
+| Luật | Engine chính | Fallback |
+|---|---|---|
+| RULE-002..010 (nội dung khai báo) | Rego — [`rego/ai_sdlc.rego`](rego/ai_sdlc.rego), package `ai_sdlc.rules`, chạy bằng Conftest | bash trong `validate-framework.sh` |
+| RULE-001, 011, 012 (file trong dự án) | bash | — |
+
+- Chọn engine bằng biến `AI_SDLC_POLICY_ENGINE`: `auto` (mặc định — dùng Conftest nếu có trong PATH, không thì bash) · `conftest` (bắt buộc; thiếu binary là lỗi) · `bash`. Đường dẫn binary đổi bằng `CONFTEST=<path>`.
+- CI của dự án (workflow mẫu) cài Conftest bằng `automation/install-conftest.sh` (phiên bản ghim, kiểm tra SHA-256) và chạy với `AI_SDLC_POLICY_ENGINE=conftest`.
+- **Hai bản phải cho cùng kết quả**, thông điệp lỗi giống hệt và bắt đầu bằng ID luật. Unit test Rego: [`rego/ai_sdlc_test.rego`](rego/ai_sdlc_test.rego) (`conftest verify`). CI của framework chạy cùng bộ ca kiểm tra trên cả hai engine (`automation/tests/run-tests.sh`).
+- Sửa/thêm luật: sửa **cả hai** bản + thêm test, giữ nguyên ID; luật mới lấy ID kế tiếp.
+- Luật riêng của dự án: đặt trong thư mục của dự án (vd. `policy/`), chạy thành bước CI riêng; chỉ được **thêm** điều kiện từ chối (P10), không sửa file Rego của Core.
+
+## 4. Định dạng để luật đọc được
+- Nên viết giá trị trên **một dòng** `key: value`; danh sách dạng inline: `adapters: ["java-spring", "node-typescript"]`, `regulated_domain: []`. Engine bash **bắt buộc** định dạng này; Conftest đọc YAML đầy đủ (và báo lỗi nếu YAML sai cú pháp).
+
+## 5. Giới hạn
 Luật kiểm tra **khai báo**, không chứng minh khai báo đúng sự thật. Tính trung thực của khai báo được kiểm tra bằng review con người và audit mẫu (governance/audit).

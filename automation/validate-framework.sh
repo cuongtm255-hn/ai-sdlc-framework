@@ -39,7 +39,8 @@ if [ "$mode" = "framework" ]; then
     adapters/README.md domain-packs/README.md
     .claude/settings.json .claude/README.md .claude/hooks/guard.sh .claude/hooks/audit-log.sh .claude/agents .claude/commands
     .github/PULL_REQUEST_TEMPLATE.md .github/workflows/validate.yml
-    automation/install.sh automation/check-pr-disclosure.sh automation/audit-summary.sh
+    automation/install.sh automation/check-pr-disclosure.sh automation/audit-summary.sh automation/install-conftest.sh
+    governance/policies/rego/ai_sdlc.rego governance/policies/rego/ai_sdlc_test.rego
     adoption/ADOPTION-GUIDE.md adoption/project-profile.template.yaml
     adoption/templates/CLAUDE.project.md adoption/project-kit/workflows/ai-sdlc.yml
     docs/framework-governance.md docs/glossary.md docs/adr
@@ -143,6 +144,32 @@ if [ "$mode" = "project" ]; then
   fw_ver=$(tr -d '[:space:]' < .ai-sdlc/VERSION 2>/dev/null)
   [ "$(get version)" = "$fw_ver" ] || err "RULE-001: framework.version ($(get version)) ≠ .ai-sdlc/VERSION ($fw_ver)"
 
+  # RULE-002..010: engine Conftest (Rego) hoặc fallback bash — docs/adr/0004-policy-engine-conftest.md
+  engine=${AI_SDLC_POLICY_ENGINE:-auto}
+  CONFTEST=${CONFTEST:-conftest}
+  case "$engine" in
+    auto) if command -v "$CONFTEST" >/dev/null 2>&1; then engine=conftest; else engine=bash; fi ;;
+    conftest|bash) ;;
+    *) err "AI_SDLC_POLICY_ENGINE='$engine' không hợp lệ (auto|conftest|bash)"; engine=bash ;;
+  esac
+  echo "   (policy engine: $engine)"
+fi
+
+if [ "$mode" = "project" ] && [ "$engine" = "conftest" ]; then
+  if ! command -v "$CONFTEST" >/dev/null 2>&1; then
+    err "RULE-002..010: AI_SDLC_POLICY_ENGINE=conftest nhưng không tìm thấy '$CONFTEST'"
+  else
+    out=$("$CONFTEST" test --no-color --combine -p .ai-sdlc/governance/policies/rego --namespace ai_sdlc.rules \
+            project-profile.yaml .ai-sdlc/domain-packs/*/pack.yaml .ai-sdlc/adapters/*/adapter.yaml 2>&1); rc=$?
+    found=0
+    while IFS= read -r line; do
+      found=1; err "${line#*ai_sdlc.rules - }"
+    done < <(printf '%s\n' "$out" | grep -E '^FAIL - ' | sed -E 's/[[:space:]]+$//')
+    [ "$rc" -ne 0 ] && [ "$found" -eq 0 ] && err "RULE-002..010: conftest lỗi: $(printf '%s' "$out" | head -3)"
+  fi
+fi
+
+if [ "$mode" = "project" ] && [ "$engine" = "bash" ]; then
   tier=$(get project_tier); profile=$(get profile); data=$(get max_data_class)
   ai_comp=$(get contains_ai_component); regdom=$(get regulated_domain)
   [[ "$tier" =~ ^T[1-4]$ ]] || err "RULE-002: project_tier '$tier' không hợp lệ"
@@ -195,7 +222,9 @@ if [ "$mode" = "project" ]; then
   for o in sponsor tech_lead security ai_steward; do
     [ -n "$(get "$o")" ] || err "RULE-010: owners.$o chưa điền"
   done
+fi
 
+if [ "$mode" = "project" ]; then
   grep -q 'guard.sh' .claude/settings.json 2>/dev/null || err "RULE-011: .claude/settings.json chưa khai báo hook guard.sh"
   grep -q 'audit-log.sh' .claude/settings.json 2>/dev/null || err "RULE-012: .claude/settings.json chưa khai báo hook audit-log.sh"
   grep -qE '^/?\.ai-audit/?$' .gitignore 2>/dev/null || err "RULE-012: .gitignore chưa loại trừ .ai-audit/"

@@ -21,7 +21,7 @@ Tệp này hướng dẫn Claude Code (và các AI agent khác) khi làm việc 
 | Cần thêm/sửa… | Đặt ở | Thuộc |
 |---|---|---|
 | Chính sách, vai trò, rủi ro, tuân thủ, metrics | `governance/` (policy: `governance/policies/`, mã POL-xxx) | Core |
-| Luật kiểm tra tự động | `governance/policies/policy-rules.md` (RULE-xxx) + `automation/validate-framework.sh` | Core |
+| Luật kiểm tra tự động | `governance/policies/policy-rules.md` (RULE-xxx) + `governance/policies/rego/` (Rego + test) + fallback bash trong `automation/validate-framework.sh` — sửa cả hai bản | Core |
 | Mô tả một giai đoạn SDLC | `lifecycle/NN-<phase>/README.md` | Core |
 | Tiêu chí cổng chất lượng | `quality-gates/` | Core |
 | Biểu mẫu | `templates/` (đuôi `.template.md`) | Core |
@@ -68,7 +68,8 @@ Tệp này hướng dẫn Claude Code (và các AI agent khác) khi làm việc 
 | Mục đích | Lệnh |
 |---|---|
 | Kiểm tra repo framework | `bash automation/validate-framework.sh` |
-| Kiểm tra dự án đích (RULE-001..011) | `bash .ai-sdlc/automation/validate-framework.sh --project` |
+| Kiểm tra dự án đích (RULE-001..012) | `bash .ai-sdlc/automation/validate-framework.sh --project` (`AI_SDLC_POLICY_ENGINE=auto\|conftest\|bash`) |
+| Unit test luật Rego | `conftest verify -p governance/policies/rego` |
 | Cài framework vào dự án | `bash .ai-sdlc/automation/install.sh` |
 | Kiểm tra AI Disclosure của PR (CI) | `PR_BODY="..." bash automation/check-pr-disclosure.sh` |
 | Self-test script & hook | `bash automation/tests/run-tests.sh` |
@@ -84,5 +85,5 @@ Sub-agent (`.claude/agents/`, đăng ký ở `governance/policies/agent-contract
 ## 8. Việc chưa làm / cần xác nhận
 
 - Ánh xạ tuân thủ (`governance/compliance-mapping.md`, domain packs) mới ở mức chủ đề, nhiều điểm `TODO(verify)`; cần Legal/Compliance xác nhận trước khi dùng cho audit chính thức.
-- ADR-0002 (profile lite) đang ở trạng thái Proposed — chờ AI Governance Board duyệt.
-- Policy engine chuyên dụng (OPA/Conftest), dashboard metrics: roadmap v0.5. Văn bản pháp lý trong domain pack public-sector/healthcare đều `TODO(verify)`.
+- ADR-0002 (profile lite) và ADR-0004 (policy engine Conftest) đang ở trạng thái Proposed — chờ AI Governance Board duyệt.
+- Dashboard metrics: roadmap v0.5 phần 2. Văn bản pháp lý trong domain pack public-sector/healthcare đều `TODO(verify)`.

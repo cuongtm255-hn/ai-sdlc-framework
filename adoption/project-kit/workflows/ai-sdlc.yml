@@ -16,7 +16,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - name: Install Conftest (pinned, SHA-256 verified — ADR-0004)
+        run: |
+          bash .ai-sdlc/automation/install-conftest.sh "$RUNNER_TEMP/bin"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       - name: Validate project against AI-SDLC Framework
+        env:
+          AI_SDLC_POLICY_ENGINE: conftest
         run: bash .ai-sdlc/automation/validate-framework.sh --project
       # Khuyến nghị: thêm bước quét secrets chuyên dụng (gitleaks/trufflehog),
       # SAST và SCA theo stack của dự án; pin action theo commit SHA.

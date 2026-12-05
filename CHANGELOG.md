@@ -2,6 +2,22 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo [SemVer](https://semver.org/).
 
+## [0.5.0] - 2026-12-05
+Hạng mục "v0.5 phần 1" của roadmap: policy engine chuyên dụng. MINOR vì thêm tính năng tương thích.
+### Added
+- RULE-002..010 viết bằng Rego (`governance/policies/rego/ai_sdlc.rego`, package `ai_sdlc.rules`), thông điệp và ID giống hệt bản bash; 19 unit test (`ai_sdlc_test.rego`, chạy `conftest verify`).
+- `validate-framework.sh --project` chọn engine qua `AI_SDLC_POLICY_ENGINE` = `auto` (mặc định) | `conftest` | `bash`; RULE-001, 011, 012 vẫn chạy bằng bash.
+- `automation/install-conftest.sh`: cài Conftest v0.71.1 ghim phiên bản, kiểm tra SHA-256 (Linux x86_64, dùng trong CI).
+- ADR-0004 (Proposed): Conftest là engine chính, bash là fallback; cơ chế chống lệch hai bản.
+### Changed
+- CI của framework: cài Conftest, chạy unit test Rego, và chạy bộ ca policy rules trên **cả hai** engine (`AI_SDLC_REQUIRE_CONFTEST=1`); self-test tăng từ 55 lên 84 ca.
+- Workflow mẫu cho dự án (`adoption/project-kit/workflows/ai-sdlc.yml`) cài Conftest và chạy với `AI_SDLC_POLICY_ENGINE=conftest`.
+- POL-007 thêm §3 Engine thi hành; README, CLAUDE.md, ADOPTION-GUIDE, glossary cập nhật.
+### Impact cho dự án đang dùng v0.4.x
+- Không breaking: không có Conftest thì vẫn chạy bash như cũ, cùng thông điệp lỗi.
+- Dự án muốn dùng Conftest trong CI: cập nhật `.github/workflows/ai-sdlc.yml` theo bản mẫu mới (`install.sh` không ghi đè file có sẵn). Khi đó CI cần tải binary Conftest từ GitHub Releases.
+- Với Conftest, `project-profile.yaml` sai cú pháp YAML sẽ bị báo lỗi (bash trước đây có thể bỏ qua).
+
 ## [0.4.1] - 2026-12-05
 ### Fixed
 - RULE-009 nay kiểm tra cả `min_data_class_assumed` của domain pack: `max_data_class` của dự án phải ≥ mức pack giả định (vd. healthcare/banking/public-sector ⇒ ≥ D3; ecommerce/enterprise-legacy ⇒ ≥ D2). Trước đây trường này có trong `pack.yaml` nhưng không được thi hành.

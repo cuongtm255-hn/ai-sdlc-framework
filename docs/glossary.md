@@ -1,6 +1,6 @@
 # Glossary
 
-**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.3.0
+**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.5.0
 
 | Thuật ngữ | Nghĩa |
 |---|---|
@@ -29,6 +29,7 @@
 | **Kill-switch** | Cơ chế để con người dừng agent ngay lập tức |
 | **Mutation score** | Tỷ lệ lỗi cài vào code bị bộ test phát hiện; đo test có thực sự bắt lỗi |
 | **Policy (POL)** | Chính sách có ID |
+| **Policy engine** | Công cụ thi hành Policy Rules (RULE-xxx) bằng máy: OPA/Conftest với luật Rego, fallback bash (POL-007, ADR-0004) |
 | **PRD** | Product Requirements Document |
 | **Profile (lite/standard/regulated)** | Mức áp dụng framework theo quy mô & rủi ro (POL-005) |
 | **Prompt injection** | Nội dung bên thứ ba chứa chỉ thị nhằm điều khiển AI làm việc ngoài ý người dùng |

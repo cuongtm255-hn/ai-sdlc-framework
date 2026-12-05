@@ -76,6 +76,7 @@ ai-sdlc-framework/
 ├── governance/                # CORE – Quản trị
 │   ├── policies/              # POL-001 AI Policy · 002 Data Classification · 003 Risk Tiering
 │   │                          # 004 Autonomy · 005 Tailoring · 006 Agent Contract · 007 Policy Rules
+│   │   └── rego/              # RULE-002..010 bằng Rego (OPA/Conftest) + unit test
 │   ├── roles-raci.md · risk-register.md · compliance-mapping.md · metrics.md
 │   ├── exceptions/            # Quy trình waiver
 │   └── audit/                 # Bằng chứng & hướng dẫn audit
@@ -128,7 +129,7 @@ A4 (tự chủ trên production) cấm mặc định. Chi tiết: [risk-tiering]
 git subtree add --prefix=.ai-sdlc <repo-url-framework> <tag> --squash
 bash .ai-sdlc/automation/install.sh            # copy .claude/, .github/, tạo CLAUDE.md, project-profile.yaml, docs/
 # điền project-profile.yaml (tier, profile, adapters, domain_pack, owners) và CLAUDE.md
-bash .ai-sdlc/automation/validate-framework.sh --project
+bash .ai-sdlc/automation/validate-framework.sh --project   # dùng Conftest nếu có, không thì bash
 ```
 Sau đó đặt job `compliance` và `ai-disclosure` làm required checks, rồi vượt **G0**. Chi tiết: [adoption/ADOPTION-GUIDE.md](adoption/ADOPTION-GUIDE.md).
 
@@ -146,7 +147,8 @@ Mọi thay đổi đi qua PR, cập nhật CHANGELOG và VERSION (SemVer). Xem [
 - [x] v0.2 — Core – Adapter – Profile; Agent Contract; Policy Rules thi hành bằng CI; AI disclosure check; hook guard; profile lite/standard/regulated; luật VN
 - [x] v0.3 (phần 1) — Hook audit-log tự động + `audit-summary.sh`; evals chạy được (mutation score, prompt injection); self-test trong CI
 - [x] v0.4 (v0.3 phần 2) — Adapter python, mobile; domain pack public-sector, healthcare; guard chặn khoá ký ứng dụng
-- [ ] v0.5 — Chuyển Policy Rules sang policy engine chuyên dụng (OPA/Conftest) giữ nguyên ID luật; dashboard metrics
+- [x] v0.5 (phần 1) — Policy Rules chạy bằng OPA/Conftest (Rego + unit test), giữ nguyên ID luật, bash làm fallback ([ADR-0004](docs/adr/0004-policy-engine-conftest.md))
+- [ ] v0.5 (phần 2) — Dashboard metrics (thu thập từ audit log, evals, waiver, AUR, git)
 - [ ] v0.6 — Bản đồ tuân thủ chi tiết theo điều khoản, được Legal/Compliance xác nhận
 - [ ] v1.0 — Pilot trên ≥ 2 dự án khác stack & ngành, ổn định hợp đồng Core/Adapter
 
