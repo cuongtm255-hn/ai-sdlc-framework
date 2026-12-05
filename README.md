@@ -152,6 +152,7 @@ Mọi thay đổi đi qua PR, cập nhật CHANGELOG và VERSION (SemVer). Xem [
 - [x] v0.6 (v0.5 phần 2) — Dashboard metrics tĩnh (`automation/metrics.py`: git, evals, waiver, AUR, training, audit log + số liệu nhập tay)
 - [x] v0.7 — Ma trận tuân thủ theo điều khoản (**Draft**) cho NIST AI RMF và Luật BVDLCN 91/2025 + kiểm tra tự động
 - [x] v0.8 (v0.7 phần 2) — Ma trận **Draft** cho NIST SSDF, OWASP LLM 2025 + Agentic 2026, EU AI Act (sau Digital Omnibus), ISO/IEC 42001; GAP-010..019. Chờ Legal xác nhận; ISO/IEC 42001 cần đối chiếu bản chuẩn
+- [x] v0.9 — Đề xuất đóng GAP ưu tiên ([ADR-0005](docs/adr/0005-close-priority-compliance-gaps.md), Proposed): CTL-016..019 + template AI System Inventory, AI Impact Assessment (gồm hồ sơ DLCN, chuyển xuyên biên giới, FRIA), Data Card; thông báo pháp lý trong incident report; register thêm DLCN/exit plan/trần chi phí
 - [ ] v1.0 — Pilot trên ≥ 2 dự án khác stack & ngành, ổn định hợp đồng Core/Adapter
 
 ## 9. Lưu ý quan trọng

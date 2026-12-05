@@ -44,7 +44,7 @@ Tệp này hướng dẫn Claude Code (và các AI agent khác) khi làm việc 
 - **Ngắn gọn, kiểm chứng được:** ưu tiên bảng/checklist; mỗi yêu cầu có tiêu chí đạt/không đạt.
 - **Link tương đối**, anchor phải tồn tại (script kiểm tra).
 - **Thuật ngữ nhất quán** theo `docs/glossary.md`. Thuật ngữ mới → thêm vào glossary.
-- **Mã định danh:** POL (policy), CTL (control), RULE (luật tự động), G0–G7 (gate), RSK (rủi ro), AC (agent contract), DP-<PACK> (control của domain pack), GAP (khoảng trống tuân thủ), REV (biên bản Legal review), AUR, WVR, REQ, PRM.
+- **Mã định danh:** POL (policy), CTL (control), RULE (luật tự động), G0–G7 (gate), RSK (rủi ro), AC (agent contract), DP-<PACK> (control của domain pack), GAP (khoảng trống tuân thủ), REV (biên bản Legal review), AIS (hệ thống AI trong sản phẩm), AIA (đánh giá tác động), DS (data card), AUR, WVR, REQ, PRM.
 
 ## 5. Quy trình làm việc khi sửa framework
 
@@ -88,5 +88,5 @@ Sub-agent (`.claude/agents/`, đăng ký ở `governance/policies/agent-contract
 ## 8. Việc chưa làm / cần xác nhận
 
 - Ánh xạ tuân thủ: ma trận theo điều khoản (Draft) cho NIST AI RMF, Luật 91/2025, NIST SSDF, OWASP LLM/Agentic, EU AI Act, ISO/IEC 42001 (`governance/compliance/`); Nghị định 356/2025 và EU AI Act chưa đối chiếu bản chính thức; danh mục ISO/IEC 42001 lấy từ nguồn thứ cấp; 19 khoảng trống GAP chờ AI Governance Board quyết định. Không đổi dòng nào sang `Legal-reviewed` — chỉ con người làm việc đó.
-- ADR-0002 (profile lite) và ADR-0004 (policy engine Conftest) đang ở trạng thái Proposed — chờ AI Governance Board duyệt.
+- ADR-0002 (profile lite), ADR-0004 (policy engine Conftest) và ADR-0005 (CTL-016..019 đóng GAP ưu tiên; tiêu chí gate gắn nhãn "Đề xuất ADR-0005" chỉ là khuyến nghị) đang ở trạng thái Proposed — chờ AI Governance Board duyệt.
 - Dashboard metrics chưa tự đo rework, defect escape, SAST theo nhóm AI (cần dữ liệu tracker/scanner của dự án). Văn bản pháp lý trong domain pack public-sector/healthcare đều `TODO(verify)`.

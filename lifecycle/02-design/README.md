@@ -1,6 +1,6 @@
 # 02 — Design (Gate G2)
 
-**Owner:** Architect · **Trạng thái:** Draft · **Version:** 0.2.0
+**Owner:** Architect · **Trạng thái:** Draft · **Version:** 0.9.0
 
 **Mục tiêu:** kiến trúc và quyết định thiết kế được ghi nhận, có threat model cho phần rủi ro cao.
 
@@ -11,6 +11,6 @@
 | **Vai trò của AI** | A1–A2: đề xuất phương án, so sánh trade-off, soạn nháp ADR/diagram, gợi ý threat. Architect quyết định |
 | **Đầu ra** | Architecture doc, ADRs, threat model, data-flow diagram |
 | **Gate** | [G2](../../quality-gates/README.md#g2--design) — Architect + Security |
-| **Templates** | [adr](../../templates/adr.template.md), [threat-model](../../templates/threat-model.template.md) |
+| **Templates** | [adr](../../templates/adr.template.md), [threat-model](../../templates/threat-model.template.md), [ai-impact-assessment](../../templates/ai-impact-assessment.template.md), [ai-data-card](../../templates/ai-data-card.template.md) |
 | **Agent** | `solution-architect`, `security-reviewer` |
 | **Evidence** | CTL-005 |

@@ -34,6 +34,7 @@ if [ "$mode" = "framework" ]; then
     lifecycle/00-initiation/README.md lifecycle/01-requirements/README.md lifecycle/02-design/README.md
     lifecycle/03-implementation/README.md lifecycle/04-verification/README.md lifecycle/05-release/README.md
     lifecycle/06-operations/README.md lifecycle/07-retirement/README.md
+    templates/ai-system-inventory.template.md templates/ai-impact-assessment.template.md templates/ai-data-card.template.md
     quality-gates/README.md templates/README.md prompts/README.md evals/README.md evals/selftest.sh evals/_lib/results.py
     evals/test-effectiveness/run.py evals/prompt-injection/run.py
     adapters/README.md domain-packs/README.md

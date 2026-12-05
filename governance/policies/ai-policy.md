@@ -1,6 +1,6 @@
 # AI Policy — Sử dụng AI trong SDLC
 
-**Mã:** POL-001 · **Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.2.0
+**Mã:** POL-001 · **Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.9.0
 
 ## 1. Phạm vi
 Áp dụng cho mọi hoạt động trong SDLC (từ Initiation tới Retirement) có sử dụng công cụ AI/LLM/agent, bởi nhân sự nội bộ, nhà thầu và đối tác.
@@ -17,7 +17,7 @@
 | POL-106 | Agent hoạt động trong **Autonomy Level** được cấp, tối đa A3; A4 chỉ khi có waiver hợp lệ ([autonomy-levels.md](autonomy-levels.md)). | `.claude/settings.json`, hook, waiver |
 | POL-107 | Không dùng AI để đưa ra **quyết định tự động có hiệu lực pháp lý/an toàn** về con người nếu không có con người thẩm định (T4). | Risk assessment |
 | POL-108 | Rủi ro bản quyền/license của code do AI sinh phải được kiểm tra (SCA/license scan). | Scan report |
-| POL-109 | Sự cố liên quan AI (rò rỉ dữ liệu, output độc hại, hành vi agent ngoài phạm vi) báo cáo trong **24 giờ**. | Incident record |
+| POL-109 | Sự cố liên quan AI (rò rỉ dữ liệu, output độc hại, hành vi agent ngoài phạm vi) báo cáo nội bộ trong **24 giờ**. Báo nội bộ **không** thay thế nghĩa vụ thông báo cơ quan nhà nước/chủ thể dữ liệu theo luật (vd. Luật 91/2025 Đ23: 72 giờ từ khi phát hiện) — Legal đánh giá ngay theo mục 6 incident report (CTL-019, đề xuất ADR-0005). | Incident record |
 | POL-110 | Nhân sự được **đào tạo** về dùng AI an toàn trước khi được cấp quyền. | [Training log](../../templates/training-log.template.md) |
 | POL-111 | Bằng chứng được **lưu giữ** theo thời hạn của tổ chức (mặc định tối thiểu 3 năm — `TODO(verify)` theo pháp luật/hợp đồng). | Retention schedule |
 | POL-112 | Ngoại lệ chỉ hợp lệ khi có **waiver** có thời hạn, người duyệt và biện pháp bù trừ. | [exceptions](../exceptions/README.md) |

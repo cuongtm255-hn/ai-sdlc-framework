@@ -1,11 +1,13 @@
 # Glossary
 
-**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.8.0
+**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.9.0
 
 | Thuật ngữ | Nghĩa |
 |---|---|
 | **ADR** | Architecture Decision Record — ghi nhận quyết định thiết kế |
+| **AIA** | Mã đánh giá tác động (AI impact assessment, CTL-017): `AIA-<năm>-<số>` |
 | **AI Disclosure** | Khai báo trong PR/tài liệu về việc có dùng AI hay không (POL-104) |
+| **AIS** | Mã hệ thống AI trong sản phẩm trong AI System Inventory (CTL-016): `AIS-<số>` |
 | **AI Steward** | Người vận hành framework tại một dự án |
 | **AI Usage Record (AUR)** | Bản ghi việc dùng AI đáng kể: ai, công cụ, mục đích, cách xác minh. Mã `AUR-<năm>-<số>` |
 | **Audit log** | Bản ghi tự động hoạt động của agent (`.ai-audit/*.jsonl`), đã che secret; tóm tắt bằng `audit-summary.sh` |
@@ -16,6 +18,7 @@
 | **Control (CTL)** | Biện pháp kiểm soát có ID, truy vết tới gate và bằng chứng |
 | **DAST** | Dynamic Application Security Testing — kiểm thử bảo mật khi ứng dụng chạy |
 | **Data class (D0–D4)** | Mức phân loại dữ liệu |
+| **Data card (DS)** | Mô tả một tập dữ liệu dùng cho AI — nguồn, cơ sở pháp lý, chất lượng, nguồn gốc (CTL-018): `DS-<số>` |
 | **DLP** | Data Loss Prevention — ngăn rò rỉ dữ liệu |
 | **DORA metrics** | 4 chỉ số delivery: deployment frequency, lead time, change failure rate, MTTR |
 | **Drift** | Thay đổi hành vi/chất lượng của model theo thời gian hoặc khi đổi version |

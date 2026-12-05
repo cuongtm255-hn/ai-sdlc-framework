@@ -1,6 +1,6 @@
 # Compliance Mapping
 
-**Owner:** Compliance / Legal · **Trạng thái:** Draft — *chỉ dẫn, chưa được Legal xác nhận* · **Version:** 0.8.0
+**Owner:** Compliance / Legal · **Trạng thái:** Draft — *chỉ dẫn, chưa được Legal xác nhận* · **Version:** 0.9.0
 
 > ⚠️ Bảng dưới liên hệ **ở mức chủ đề** giữa chuẩn/regulation và control của framework. Ma trận **theo từng điều khoản** (bản Draft) có ở [compliance/](compliance/README.md) cho NIST AI RMF, Luật Bảo vệ dữ liệu cá nhân 2025, NIST SSDF, OWASP LLM/Agentic, EU AI Act và ISO/IEC 42001; mọi điểm `TODO(verify)` phải được Compliance/Legal xác nhận (theo khu vực pháp lý & ngành) trước khi dùng làm bằng chứng audit chính thức.
 
@@ -53,6 +53,10 @@ Phân biệt hai đối tượng điều chỉnh:
 | CTL-013 | Quản lý ngoại lệ có thời hạn | all | all | Waiver records | ISO 42001 |
 | CTL-014 | Đào tạo & nhận thức | all | G0 | [Training log](../templates/training-log.template.md) | ISO 42001, 27001 |
 | CTL-015 | **Sản phẩm có AI:** phân loại rủi ro hệ thống AI theo luật áp dụng; minh bạch với người dùng (thông báo đang tương tác với AI, nhãn nội dung do AI tạo nếu luật yêu cầu); cơ chế giám sát/can thiệp của con người; ghi log hoạt động | 01–06 | G1,G2,G4,G6 | NFR, thiết kế, eval report, log | EU AI Act, luật AI tại VN, NIST AI RMF |
+| CTL-016 | **(Đề xuất ADR-0005)** Danh mục hệ thống AI trong sản phẩm + phân loại rủi ro theo luật áp dụng | 01–06 | G1,G6 | [AI System Inventory](../templates/ai-system-inventory.template.md) | NIST AI RMF GOVERN 1.6, ISO 42001 A.4.2, Luật 91 Đ30.4, EU AI Act Art. 6 |
+| CTL-017 | **(Đề xuất ADR-0005)** Đánh giá tác động: hệ thống AI tới con người/xã hội, hồ sơ ĐGTĐ xử lý DLCN và chuyển DLCN xuyên biên giới, FRIA | 00–02, 06 | G0,G2,G6 | [AI Impact Assessment](../templates/ai-impact-assessment.template.md) | ISO 42001 6.1.4/A.5, Luật 91 Đ20–22, EU AI Act Art. 27 |
+| CTL-018 | **(Đề xuất ADR-0005)** Data card cho dữ liệu dùng cho AI (huấn luyện, eval, RAG, bộ nhớ agent) | 02–04 | G2,G4 | [AI Data Card](../templates/ai-data-card.template.md) | ISO 42001 A.7, EU AI Act Art. 10, OWASP LLM04 |
+| CTL-019 | **(Đề xuất ADR-0005)** Thông báo pháp lý khi có sự cố (cơ quan nhà nước, chủ thể dữ liệu) trong thời hạn luật, do con người gửi | 06 | G6 | [Incident report §6](../templates/incident-report.template.md) | Luật 91 Đ23, EU AI Act Art. 73, ISO 42001 A.8.4 |
 
 ## 4. Việc cần xác nhận
 - [ ] Legal xác nhận luật/regulation áp dụng theo thị trường mục tiêu (EU, Việt Nam, khác).

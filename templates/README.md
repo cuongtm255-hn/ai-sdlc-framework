@@ -1,6 +1,6 @@
 # Templates
 
-**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.2.0
+**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.9.0
 
 Biểu mẫu chuẩn (`*.template.md`). Sao chép vào dự án, bỏ đuôi `.template`, điền đầy đủ.
 
@@ -14,6 +14,9 @@ Biểu mẫu chuẩn (`*.template.md`). Sao chép vào dự án, bỏ đuôi `.t
 | [traceability-matrix](traceability-matrix.template.md) | 01 → 05 | `docs/traceability-matrix.md` |
 | [adr](adr.template.md) | 02 | `docs/adr/` |
 | [threat-model](threat-model.template.md) | 02 | `docs/security/` |
+| [ai-system-inventory](ai-system-inventory.template.md) | 01 → 06 (sản phẩm có AI; CTL-016, đề xuất ADR-0005) | `docs/ai-system-inventory.md` |
+| [ai-impact-assessment](ai-impact-assessment.template.md) | 00–02, rà soát ở 06 (CTL-017, đề xuất ADR-0005) | `docs/ai-impact/AIA-<năm>-<số>.md` |
+| [ai-data-card](ai-data-card.template.md) | 02–04 (CTL-018, đề xuất ADR-0005) | `docs/ai-data/DS-<số>.md` |
 | [ai-usage-record](ai-usage-record.template.md) | Mọi giai đoạn (T3/T4 theo POL-104 §3) | `docs/ai-usage/AUR-<năm>-<số>.md` |
 | [test-plan](test-plan.template.md) | 04 | `docs/` |
 | [release-record](release-record.template.md) | 05 | `docs/releases/` |

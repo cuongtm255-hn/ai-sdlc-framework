@@ -1,6 +1,6 @@
 # 06 — Operations (Gate G6)
 
-**Owner:** DevOps/SRE Lead · **Trạng thái:** Draft · **Version:** 0.2.0
+**Owner:** DevOps/SRE Lead · **Trạng thái:** Draft · **Version:** 0.9.0
 
 **Mục tiêu:** vận hành ổn định, phát hiện sớm sự cố/drift, học hỏi liên tục.
 
@@ -11,7 +11,7 @@
 | **Vai trò của AI** | A1–A2: phân tích log/alert, đề xuất root cause, soạn postmortem. Hành động trên production do con người thực hiện |
 | **Đầu ra** | Dashboard, incident reports, postmortem, metrics, risk register cập nhật |
 | **Gate** | [G6](../../quality-gates/README.md#g6--operations) — DevOps/SRE Lead (định kỳ hàng quý) |
-| **Templates** | [incident-report](../../templates/incident-report.template.md) |
+| **Templates** | [incident-report](../../templates/incident-report.template.md) (mục 6: thông báo pháp lý), [ai-system-inventory](../../templates/ai-system-inventory.template.md) |
 | **Evidence** | CTL-011 |
 
 ## Metrics

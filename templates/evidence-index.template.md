@@ -20,3 +20,7 @@
 | Decommission record | CTL-012 | G7 | | Sponsor | |
 | Waivers | CTL-013 | all | `docs/waivers/` | AI Steward | |
 | Sản phẩm có AI: minh bạch, giám sát con người, log | CTL-015 | G1,G2,G4,G6 | | PO / Architect | |
+| AI System Inventory (đề xuất ADR-0005) | CTL-016 | G1,G6 | `docs/ai-system-inventory.md` | PO | |
+| Đánh giá tác động AI / DLCN / chuyển xuyên biên giới (đề xuất ADR-0005) | CTL-017 | G0,G2,G6 | `docs/ai-impact/` | PO / DPO | |
+| Data card (đề xuất ADR-0005) | CTL-018 | G2,G4 | `docs/ai-data/` | Data owner | |
+| Thông báo pháp lý sự cố (đề xuất ADR-0005) | CTL-019 | G6 | `docs/incidents/` (mục 6) | Legal | |

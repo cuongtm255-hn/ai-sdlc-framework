@@ -2,6 +2,38 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo [SemVer](https://semver.org/).
 
+## [0.9.0] - 2026-12-05
+Đề xuất đóng các khoảng trống tuân thủ ưu tiên. MINOR. Mọi thay đổi chỉ **thêm** kiểm soát, nằm dưới [ADR-0005](docs/adr/0005-close-priority-compliance-gaps.md) ở trạng thái **Proposed**.
+### Added
+- ADR-0005 đề xuất 4 control mới:
+  - CTL-016: AI System Inventory.
+  - CTL-017: đánh giá tác động, gồm hồ sơ ĐGTĐ xử lý DLCN theo Luật 91 Đ21–22, chuyển DLCN xuyên biên giới theo Đ20 và FRIA theo EU AI Act Art. 27.
+  - CTL-018: Data card cho dữ liệu dùng cho AI.
+  - CTL-019: thông báo pháp lý khi có sự cố.
+- Template mới: `ai-system-inventory`, `ai-impact-assessment`, `ai-data-card`.
+- `install.sh` tạo thêm `docs/ai-impact/` và `docs/ai-data/`.
+- Glossary thêm AIA, AIS, Data card (DS).
+### Changed
+- `incident-report` mục 6: bảng thông báo pháp lý.
+  - Luật 91 Đ23: 72 giờ tính từ khi phát hiện.
+  - EU AI Act Art. 73: thời hạn `TODO(verify)`.
+  - Thông báo do con người gửi.
+- POL-109: nêu rõ báo nội bộ 24h **không** thay thế nghĩa vụ thông báo theo luật.
+- `approved-ai-tools-register`:
+  - Bảng mới: có DLCN hay không, chuyển xuyên biên giới, hồ sơ ĐGTĐ, kế hoạch thoát, trần chi phí/quota.
+  - Tiêu chí duyệt mới, gồm MCP server/plugin bên thứ ba.
+- Quality gates G0, G1, G2, G6: tiêu chí mới gắn nhãn **[Đề xuất ADR-0005]**, chỉ là khuyến nghị cho tới khi Board duyệt.
+- Evidence index, templates README, lifecycle 02/06, compliance-mapping (CTL-016..019 ghi "Đề xuất").
+- `governance/compliance/README` §4: GAP-001, 002, 003, 005, 007, 013, 016, 017, 018 có hướng xử lý đề xuất nhưng **vẫn mở**. Các dòng ma trận chưa đổi.
+### Impact cho dự án đang dùng v0.8.0
+- **Không breaking lúc này:** tiêu chí mới chỉ là khuyến nghị.
+- Khi Board chấp nhận ADR-0005, đây sẽ là thay đổi **thêm yêu cầu** cho ba nhóm dự án:
+  - có `contains_ai_component: true`;
+  - xử lý DLCN;
+  - phục vụ thị trường EU.
+  Các dự án này nên bắt đầu dùng template ngay.
+- Nghĩa vụ báo vi phạm DLCN trong 72 giờ và hồ sơ ĐGTĐ trong 60 ngày của Luật 91/2025 **đã có hiệu lực**, không phụ thuộc trạng thái ADR.
+
 ## [0.8.0] - 2026-12-05
 Hạng mục "v0.7 phần 2" của roadmap: ma trận theo điều khoản cho các khung còn lại. MINOR vì chỉ thêm tài liệu/kiểm tra tương thích; **mọi dòng ở trạng thái Draft**.
 ### Added
