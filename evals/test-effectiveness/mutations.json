@@ -1,0 +1,18 @@
+{
+  "target": "target/pricing.py",
+  "mutations": [
+    {"id": "M01", "desc": "Biên mã giảm giá: >= thành >", "find": "subtotal >= COUPON_MIN_SUBTOTAL", "replace": "subtotal > COUPON_MIN_SUBTOTAL"},
+    {"id": "M02", "desc": "Sai tỷ lệ giảm giá", "find": "COUPON_RATE = 0.10", "replace": "COUPON_RATE = 0.01"},
+    {"id": "M03", "desc": "Bỏ kiểm tra tên mã", "find": "coupon == \"SAVE10\" and ", "replace": ""},
+    {"id": "M04", "desc": "VIP không được giảm", "find": "if vip:", "replace": "if False:"},
+    {"id": "M05", "desc": "Sai tỷ lệ VIP", "find": "VIP_RATE = 0.05", "replace": "VIP_RATE = 0.5"},
+    {"id": "M06", "desc": "Biên miễn phí ship: >= thành >", "find": "amount >= FREE_SHIPPING_THRESHOLD", "replace": "amount > FREE_SHIPPING_THRESHOLD"},
+    {"id": "M07", "desc": "Luôn tính phí ship", "find": "0.0 if amount >= FREE_SHIPPING_THRESHOLD else SHIPPING_FEE", "replace": "SHIPPING_FEE"},
+    {"id": "M08", "desc": "Trừ thay vì cộng phí ship", "find": "amount + shipping", "replace": "amount - shipping"},
+    {"id": "M09", "desc": "Bỏ kiểm tra qty <= 0", "find": "qty <= 0", "replace": "qty < 0"},
+    {"id": "M10", "desc": "Bỏ kiểm tra giá âm", "find": "if price < 0:", "replace": "if False:"},
+    {"id": "M11", "desc": "Bỏ nhân số lượng", "find": "subtotal += price * qty", "replace": "subtotal += price"},
+    {"id": "M12", "desc": "Áp ngưỡng ship trên subtotal thay vì sau giảm giá", "find": "0.0 if amount >= FREE_SHIPPING_THRESHOLD", "replace": "0.0 if subtotal >= FREE_SHIPPING_THRESHOLD"},
+    {"id": "M13", "desc": "Chấp nhận qty không phải số nguyên", "find": "not isinstance(qty, int) or ", "replace": ""}
+  ]
+}

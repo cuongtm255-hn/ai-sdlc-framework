@@ -5,7 +5,9 @@
       "Bash(git diff:*)",
       "Bash(git log:*)",
       "Bash(bash automation/validate-framework.sh:*)",
-      "Bash(bash .ai-sdlc/automation/validate-framework.sh:*)"
+      "Bash(bash .ai-sdlc/automation/validate-framework.sh:*)",
+      "Bash(bash automation/audit-summary.sh:*)",
+      "Bash(bash .ai-sdlc/automation/audit-summary.sh:*)"
     ],
     "ask": [
       "Bash(git commit:*)",
@@ -36,6 +38,37 @@
           {
             "type": "command",
             "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.sh\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/audit-log.sh\""
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/audit-log.sh\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/audit-log.sh\""
           }
         ]
       }

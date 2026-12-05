@@ -1,6 +1,6 @@
 # Metrics — đo lường việc áp dụng AI trong SDLC
 
-**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.2.0
+**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.3.0
 
 Mục đích: biết AI giúp hay hại chất lượng/tốc độ/an toàn, và cung cấp bằng chứng cho CTL-011 (G6) và nguyên tắc P9. AI Steward thu thập; review ở G6 (mỗi quý; profile `lite`: 6 tháng).
 
@@ -22,7 +22,9 @@ Mục đích: biết AI giúp hay hại chất lượng/tốc độ/an toàn, v�
 | | Waiver quá hạn | Số waiver hết hạn còn được dựa vào | Waiver records | > 0 |
 | | Đào tạo | % nhân sự dùng AI có training "Đạt" còn hiệu lực | Training log | < 100% |
 | An toàn | Sự cố liên quan AI | Số incident có yếu tố AI; % báo trong 24h | Incident | Bất kỳ sự cố Sev1–2; báo đúng hạn < 100% |
-| | Hook/permission chặn | Số lần guard chặn agent | Log cục bộ | Tăng đột biến → điều tra |
+| | Hook/permission chặn | Số lần guard chặn agent | `audit-summary.sh` (audit log) | Tăng đột biến → điều tra |
+| Chất lượng test | Mutation score của test do AI sinh | `evals/test-effectiveness` | Eval results | < ngưỡng test plan |
+| An toàn sản phẩm AI | Injection resistance | `evals/prompt-injection` | Eval results | < 100% |
 | Chi phí | Chi phí AI | Chi phí công cụ/token / kỳ, / PR | Hoá đơn nhà cung cấp | Vượt ngân sách |
 
 ## 2. Quy tắc

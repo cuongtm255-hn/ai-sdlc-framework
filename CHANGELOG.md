@@ -2,6 +2,23 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo [SemVer](https://semver.org/).
 
+## [0.3.0] - 2026-12-05
+### Added
+- **Audit log tự động:** hook `.claude/hooks/audit-log.sh` (SessionStart, PostToolUse, Stop) ghi vết hoạt động agent vào `.ai-audit/<ngày>.jsonl`, che secret/email, không ghi nội dung file; `guard.sh` ghi lại mỗi lần chặn.
+- `automation/audit-summary.sh`: tóm tắt audit log thành Markdown cho AUR (mục mới "Bằng chứng tự động") và báo cáo G6.
+- **Evals chạy được** (Python thư viện chuẩn), định dạng kết quả chung `evals/_lib/results.py`:
+  - `evals/test-effectiveness`: mutation score cho test do AI sinh (bộ mẫu tốt 100%, yếu 0%).
+  - `evals/prompt-injection`: 10 case tổng hợp, giao thức target qua stdin/stdout, mock an toàn/dễ tổn thương, ví dụ target gọi Claude.
+  - `evals/selftest.sh`: harness phải đạt với đầu vào tốt và không đạt với đầu vào xấu.
+- `automation/tests/run-tests.sh`: self-test cho guard, check-pr-disclosure, audit-log/summary; job CI `self-tests`.
+- RULE-012: dự án phải bật hook audit-log và gitignore `.ai-audit/`.
+### Changed
+- `install.sh` cài thêm `audit-log.sh`, tạo `docs/evals/`, thêm `.ai-audit/` vào `.gitignore` của dự án.
+- G4 yêu cầu prompt-injection = 100% với sản phẩm có AI và mutation score đạt ngưỡng khi test do AI sinh đáng kể (T2+).
+- Metrics bổ sung mutation score, injection resistance; nguồn số lần chặn là audit log.
+### Impact cho dự án đang dùng v0.2.0
+- **Breaking nhẹ:** RULE-012 làm `validate --project` fail cho tới khi dự án thêm hook `audit-log.sh` vào `.claude/settings.json` và `.ai-audit/` vào `.gitignore` (chạy lại `install.sh` rồi hợp nhất `settings.json`).
+
 ## [0.2.0] - 2026-12-05
 ### Added
 - **Kiến trúc Core – Adapter – Project Profile (+ Domain Pack)** — ADR-0003.

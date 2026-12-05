@@ -10,7 +10,13 @@ input=$(cat)
 
 tool=$(printf '%s' "$input" | grep -oE '"tool_name"[[:space:]]*:[[:space:]]*"[^"]*"' | head -1 | sed -E 's/.*"([^"]*)"$/\1/')
 
-block() { echo "AI-SDLC guard: chặn $tool — $1. Nếu thật sự cần, con người tự thực hiện hoặc xin waiver." >&2; exit 2; }
+block() {
+  # Ghi vết lần chặn vào audit log (nếu hook audit-log có mặt); không ảnh hưởng quyết định chặn
+  audit="$(dirname "$0")/audit-log.sh"
+  [ -f "$audit" ] && printf '%s' "$input" | bash "$audit" --blocked "$1" >/dev/null 2>&1
+  echo "AI-SDLC guard: chặn $tool — $1. Nếu thật sự cần, con người tự thực hiện hoặc xin waiver." >&2
+  exit 2
+}
 
 # Chuỗi cần soi: Bash → command; công cụ file → file_path/path
 case "$tool" in

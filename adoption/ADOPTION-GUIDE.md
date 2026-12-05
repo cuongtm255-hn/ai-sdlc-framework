@@ -1,6 +1,6 @@
 # Hướng dẫn áp dụng framework vào dự án
 
-**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.2.0
+**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.3.0
 
 ## 1. Bố cục chuẩn tại dự án đích
 
@@ -13,7 +13,8 @@
 ├── project-profile.yaml       # hồ sơ dự án
 └── docs/
     ├── evidence-index.md  risk-register.md
-    ├── gates/  ai-usage/  waivers/
+    ├── gates/  ai-usage/  waivers/  evals/
+.ai-audit/                     # audit log thô của agent — gitignore, không commit
 ```
 
 Framework luôn nằm ở **`.ai-sdlc/`** để mọi đường dẫn trong agents, commands, CI và CLAUDE.md đều nhất quán. `.claude/` và `.github/` phải ở gốc vì công cụ chỉ đọc ở đó.
@@ -64,6 +65,6 @@ Luôn **pin theo tag**; `project-profile.yaml` → `framework.version` phải kh
 - [ ] `CLAUDE.md` dự án hoàn thiện
 - [ ] AI Steward được chỉ định; nhân sự đã đào tạo
 - [ ] Công cụ AI thuộc danh mục duyệt
-- [ ] `.claude/settings.json` có deny-list + hook `guard.sh`
+- [ ] `.claude/settings.json` có deny-list + hook `guard.sh` + hook `audit-log.sh`; `.ai-audit/` trong `.gitignore`
 - [ ] CI `compliance` + `ai-disclosure` là required checks
 - [ ] G0 đã được duyệt

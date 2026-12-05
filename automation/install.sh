@@ -27,6 +27,7 @@ echo "Cài AI-SDLC Framework v$version"
 for f in "$fw"/.claude/agents/*.md;   do place "$f" ".claude/agents/$(basename "$f")"; done
 for f in "$fw"/.claude/commands/*.md; do place "$f" ".claude/commands/$(basename "$f")"; done
 place "$fw/.claude/hooks/guard.sh"  ".claude/hooks/guard.sh"
+place "$fw/.claude/hooks/audit-log.sh" ".claude/hooks/audit-log.sh"
 place "$fw/.claude/settings.json"   ".claude/settings.json"
 place "$fw/.github/PULL_REQUEST_TEMPLATE.md" ".github/PULL_REQUEST_TEMPLATE.md"
 place "$fw/adoption/project-kit/workflows/ai-sdlc.yml" ".github/workflows/ai-sdlc.yml"
@@ -41,8 +42,14 @@ else
   skipped+=("project-profile.yaml")
 fi
 
-mkdir -p docs/ai-usage docs/gates docs/waivers
-touch docs/ai-usage/.gitkeep docs/gates/.gitkeep docs/waivers/.gitkeep
+mkdir -p docs/ai-usage docs/gates docs/waivers docs/evals
+touch docs/ai-usage/.gitkeep docs/gates/.gitkeep docs/waivers/.gitkeep docs/evals/.gitkeep
+
+# Audit log thô không được commit (chỉ commit bản tóm tắt đã rà soát)
+if ! grep -qxF '.ai-audit/' .gitignore 2>/dev/null; then
+  printf '\n# AI-SDLC: audit log thô của agent (không commit)\n.ai-audit/\n' >> .gitignore
+  echo "  + .gitignore: .ai-audit/"
+fi
 
 if [ ${#skipped[@]} -gt 0 ]; then
   echo

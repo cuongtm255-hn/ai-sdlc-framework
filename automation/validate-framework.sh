@@ -34,11 +34,12 @@ if [ "$mode" = "framework" ]; then
     lifecycle/00-initiation/README.md lifecycle/01-requirements/README.md lifecycle/02-design/README.md
     lifecycle/03-implementation/README.md lifecycle/04-verification/README.md lifecycle/05-release/README.md
     lifecycle/06-operations/README.md lifecycle/07-retirement/README.md
-    quality-gates/README.md templates/README.md prompts/README.md evals/README.md
+    quality-gates/README.md templates/README.md prompts/README.md evals/README.md evals/selftest.sh evals/_lib/results.py
+    evals/test-effectiveness/run.py evals/prompt-injection/run.py
     adapters/README.md domain-packs/README.md
-    .claude/settings.json .claude/README.md .claude/hooks/guard.sh .claude/agents .claude/commands
+    .claude/settings.json .claude/README.md .claude/hooks/guard.sh .claude/hooks/audit-log.sh .claude/agents .claude/commands
     .github/PULL_REQUEST_TEMPLATE.md .github/workflows/validate.yml
-    automation/install.sh automation/check-pr-disclosure.sh
+    automation/install.sh automation/check-pr-disclosure.sh automation/audit-summary.sh
     adoption/ADOPTION-GUIDE.md adoption/project-profile.template.yaml
     adoption/templates/CLAUDE.project.md adoption/project-kit/workflows/ai-sdlc.yml
     docs/framework-governance.md docs/glossary.md docs/adr
@@ -46,9 +47,9 @@ if [ "$mode" = "framework" ]; then
 else
   required=(
     .ai-sdlc/VERSION project-profile.yaml CLAUDE.md
-    .claude/settings.json .claude/hooks/guard.sh
+    .claude/settings.json .claude/hooks/guard.sh .claude/hooks/audit-log.sh
     .github/PULL_REQUEST_TEMPLATE.md
-    docs/evidence-index.md docs/risk-register.md docs/ai-usage docs/gates docs/waivers
+    docs/evidence-index.md docs/risk-register.md docs/ai-usage docs/gates docs/waivers docs/evals
   )
 fi
 for p in "${required[@]}"; do
@@ -191,6 +192,8 @@ if [ "$mode" = "project" ]; then
   done
 
   grep -q 'guard.sh' .claude/settings.json 2>/dev/null || err "RULE-011: .claude/settings.json chưa khai báo hook guard.sh"
+  grep -q 'audit-log.sh' .claude/settings.json 2>/dev/null || err "RULE-012: .claude/settings.json chưa khai báo hook audit-log.sh"
+  grep -qE '^/?\.ai-audit/?$' .gitignore 2>/dev/null || err "RULE-012: .gitignore chưa loại trừ .ai-audit/"
 fi
 
 # ---------------------------------------------------------------------------

@@ -20,4 +20,5 @@
 2. Người mở PR phải **hiểu và giải thích được** mọi dòng; không merge code mà không ai hiểu.
 3. Kiểm tra dependency do AI gợi ý có thật, đúng tên (chống package hallucination/typosquatting).
 4. Không dán secrets/dữ liệu D3+ vào prompt.
-5. Test do AI sinh phải được kiểm chứng là *thực sự* bắt lỗi (không chỉ pass).
+5. Test do AI sinh phải được kiểm chứng là *thực sự* bắt lỗi (không chỉ pass) — dùng [evals/test-effectiveness](../../evals/test-effectiveness/README.md) hoặc công cụ mutation testing của stack.
+6. PR có AI đáng kể ở T3+: đính kèm tóm tắt audit log (`audit-summary.sh --branch <nhánh>`) vào AUR.

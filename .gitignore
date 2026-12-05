@@ -15,3 +15,7 @@ Thumbs.db
 # Local AI audit logs (không commit log thô; commit evidence đã rà soát vào governance/audit/)
 .ai-audit/
 *.log
+
+# Kết quả eval chạy thử trong repo framework (dự án commit kết quả vào docs/evals/)
+evals/*/results/
+__pycache__/

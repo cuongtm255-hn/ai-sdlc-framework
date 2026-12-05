@@ -13,7 +13,8 @@
 | AI Usage Records (T3/T4) | CTL-006 | G3 | `docs/ai-usage/` | Dev | |
 | PR approvals | CTL-007 | G3 | (VCS) | Tech Lead | |
 | Scan reports | CTL-008 | G3/G4 | (CI artifacts) | Tech Lead | |
-| Test & eval reports | CTL-009 | G4 | | QA Lead | |
+| Test reports | CTL-009 | G4 | | QA Lead | |
+| Eval results (mutation, prompt injection…) | CTL-009, CTL-011 | G4/G6 | `docs/evals/` | QA Lead / Security | |
 | Release record, SBOM | CTL-010 | G5 | `docs/releases/` | Release Manager | |
 | Metrics, monitoring, incidents | CTL-011 | G6 | `docs/incidents/`, dashboard | DevOps/SRE Lead | |
 | Decommission record | CTL-012 | G7 | | Sponsor | |

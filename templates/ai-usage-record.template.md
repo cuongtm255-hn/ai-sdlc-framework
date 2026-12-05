@@ -28,6 +28,9 @@
 - Cách xác minh (test, đọc code, so với nguồn): 
 - Vấn đề phát hiện & cách xử lý: 
 
+## Bằng chứng tự động (audit log)
+<!-- Dán output của: bash .ai-sdlc/automation/audit-summary.sh --branch <nhánh>  (đã rà soát, không chứa dữ liệu nhạy cảm) -->
+
 ## Cam kết
 - [ ] Không có secrets/dữ liệu vượt mức cho phép trong ngữ cảnh
 - [ ] License/bản quyền đã kiểm tra (nếu là code)

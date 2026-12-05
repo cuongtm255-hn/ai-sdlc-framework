@@ -11,6 +11,6 @@
 | **Vai trò của AI** | A2–A3: sinh test case, dữ liệu test tổng hợp, phân tích log lỗi. Kết quả cuối do QA xác nhận |
 | **Đầu ra** | Test report, eval report, defect log, traceability cập nhật |
 | **Gate** | [G4](../../quality-gates/README.md#g4--verification) — QA Lead |
-| **Templates** | [test-plan](../../templates/test-plan.template.md); xem [evals/](../../evals/README.md) |
+| **Templates** | [test-plan](../../templates/test-plan.template.md); evals chạy được: [test-effectiveness](../../evals/test-effectiveness/README.md), [prompt-injection](../../evals/prompt-injection/README.md) |
 | **Agent** | `qa-engineer` |
 | **Evidence** | CTL-008, CTL-009 |

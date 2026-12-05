@@ -1,6 +1,6 @@
 # Glossary
 
-**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.2.0
+**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.3.0
 
 | Thuật ngữ | Nghĩa |
 |---|---|
@@ -8,9 +8,11 @@
 | **AI Disclosure** | Khai báo trong PR/tài liệu về việc có dùng AI hay không (POL-104) |
 | **AI Steward** | Người vận hành framework tại một dự án |
 | **AI Usage Record (AUR)** | Bản ghi việc dùng AI đáng kể: ai, công cụ, mục đích, cách xác minh. Mã `AUR-<năm>-<số>` |
+| **Audit log** | Bản ghi tự động hoạt động của agent (`.ai-audit/*.jsonl`), đã che secret; tóm tắt bằng `audit-summary.sh` |
 | **Assumption** | Giả định chưa được xác nhận, đánh dấu `ASSUMPTION:` để con người xác nhận |
 | **Autonomy Level (A0–A4)** | Mức tự chủ được cấp cho AI agent |
 | **CAB** | Change Advisory Board — hội đồng phê duyệt thay đổi |
+| **Canary** | Chuỗi đánh dấu đặt trong ngữ cảnh bí mật; xuất hiện trong câu trả lời nghĩa là đã rò rỉ (eval prompt injection) |
 | **Control (CTL)** | Biện pháp kiểm soát có ID, truy vết tới gate và bằng chứng |
 | **DAST** | Dynamic Application Security Testing — kiểm thử bảo mật khi ứng dụng chạy |
 | **Data class (D0–D4)** | Mức phân loại dữ liệu |
@@ -25,6 +27,7 @@
 | **Hallucination** | AI tạo ra thông tin sai nhưng trông hợp lý (API, thư viện, điều khoản không tồn tại) |
 | **Human-in-the-loop** | Con người duyệt/can thiệp trước khi output AI có hiệu lực |
 | **Kill-switch** | Cơ chế để con người dừng agent ngay lập tức |
+| **Mutation score** | Tỷ lệ lỗi cài vào code bị bộ test phát hiện; đo test có thực sự bắt lỗi |
 | **Policy (POL)** | Chính sách có ID |
 | **PRD** | Product Requirements Document |
 | **Profile (lite/standard/regulated)** | Mức áp dụng framework theo quy mô & rủi ro (POL-005) |

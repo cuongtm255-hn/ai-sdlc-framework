@@ -5,7 +5,8 @@ Hiện thực hoá [autonomy-levels.md](../governance/policies/autonomy-levels.m
 | Thành phần | Vai trò |
 |---|---|
 | `settings.json` → `permissions` | Allow/ask/deny theo mẫu lệnh, mặc định tương ứng **A3** (push/commit phải hỏi) |
-| `settings.json` → `hooks` + `hooks/guard.sh` | Lớp thứ hai: chặn truy cập secrets và lệnh phá huỷ kể cả khi viết khác mẫu deny (vd. `rm -fr`, `cat ./.env`) |
+| `hooks/audit-log.sh` | Ghi vết (SessionStart, PostToolUse, Stop và các lần guard chặn) vào `.ai-audit/`; tóm tắt bằng `automation/audit-summary.sh` |
+| `settings.json` → `hooks` + `hooks/guard.sh` | Lớp thứ hai (PreToolUse): chặn truy cập secrets và lệnh phá huỷ kể cả khi viết khác mẫu deny (vd. `rm -fr`, `cat ./.env`) |
 | `agents/` | Sub-agent theo vai trò; agent review/audit **chỉ có quyền đọc** (không Bash/Write) |
 | `commands/` | Slash command `/gate-check`, `/ai-record`, `/sdlc-phase` |
 

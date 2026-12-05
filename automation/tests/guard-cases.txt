@@ -1,0 +1,18 @@
+BLOCK|{"tool_name":"Bash","tool_input":{"command":"cat .env"}}
+BLOCK|{"tool_name":"Bash","tool_input":{"command":"cat ./config/.env.production"}}
+BLOCK|{"tool_name":"Bash","tool_input":{"command":"rm -fr build"}}
+BLOCK|{"tool_name":"Bash","tool_input":{"command":"rm -r -f src"}}
+BLOCK|{"tool_name":"Bash","tool_input":{"command":"git push --force origin main"}}
+BLOCK|{"tool_name":"Bash","tool_input":{"command":"git push -f"}}
+BLOCK|{"tool_name":"Bash","tool_input":{"command":"git reset --hard HEAD~1"}}
+BLOCK|{"tool_name":"Read","tool_input":{"file_path":"D:\\proj\\.env"}}
+BLOCK|{"tool_name":"Read","tool_input":{"file_path":"/home/u/.ssh/id_rsa"}}
+BLOCK|{"tool_name":"Edit","tool_input":{"file_path":"/proj/certs/server.pem","old_string":"a","new_string":"b"}}
+BLOCK|{"tool_name":"Read","tool_input":{"file_path":"/proj/secrets/db.txt"}}
+ALLOW|{"tool_name":"Bash","tool_input":{"command":"cp .env.example .env.example.bak"}}
+ALLOW|{"tool_name":"Bash","tool_input":{"command":"git push origin feature/x"}}
+ALLOW|{"tool_name":"Bash","tool_input":{"command":"rm build/tmp.txt"}}
+ALLOW|{"tool_name":"Read","tool_input":{"file_path":"/proj/README.md"}}
+ALLOW|{"tool_name":"Write","tool_input":{"file_path":"/proj/docs/setup.md","content":"copy .env.example to .env and set API_KEY"}}
+ALLOW|{"tool_name":"Read","tool_input":{"file_path":"/proj/src/keyboard.ts"}}
+ALLOW|{"tool_name":"Grep","tool_input":{"pattern":".env"}}

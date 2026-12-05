@@ -60,7 +60,7 @@ Stack và ngành là **hai trục độc lập**: dự án ngân hàng có thể
 | P3 | **Traceability** | Requirement ⇄ Design ⇄ Code ⇄ Test ⇄ Release ⇄ AI Usage Record. |
 | P4 | **Data-aware** | Phân loại dữ liệu quyết định cái gì được đưa vào AI. Secrets không bao giờ. |
 | P5 | **Least privilege** | Agent theo Agent Contract; mức tự chủ (A0–A4) được cấp tường minh. |
-| P6 | **Evidence by default** | Bằng chứng sinh ra như một phần của công việc, không làm bù sau. |
+| P6 | **Evidence by default** | Bằng chứng sinh ra như một phần của công việc (audit log tự động, eval results), không làm bù sau. |
 | P7 | **Verify, don't trust** | Output của AI là *đề xuất chưa tin cậy* cho tới khi qua review + test. |
 | P8 | **Transparency** | AI Disclosure trong mọi PR (CI kiểm tra), tài liệu, release notes. |
 | P9 | **Continuous improvement** | Metrics, retrospective, framework có version. |
@@ -81,9 +81,10 @@ ai-sdlc-framework/
 ├── lifecycle/00..07/          # CORE – 8 giai đoạn SDLC
 ├── quality-gates/             # CORE – G0–G7
 ├── templates/                 # CORE – 14 biểu mẫu
-├── prompts/ · evals/          # CORE – thư viện prompt, đánh giá output AI
-├── .claude/                   # CORE – agents, commands, hooks/guard.sh, settings
-├── automation/                # CORE – install.sh, validate-framework.sh, check-pr-disclosure.sh
+├── prompts/                   # CORE – thư viện prompt
+├── evals/                     # CORE – eval chạy được: test-effectiveness, prompt-injection (+ selftest)
+├── .claude/                   # CORE – agents, commands, hooks (guard.sh, audit-log.sh), settings
+├── automation/                # CORE – install, validate, check-pr-disclosure, audit-summary, tests/
 ├── .github/                   # CI của repo framework + PR template
 │
 ├── adapters/                  # STACK ADAPTERS: java-spring, node-typescript, dotnet
@@ -133,6 +134,8 @@ Sau đó đặt job `compliance` và `ai-disclosure` làm required checks, rồi
 ### Phát triển chính framework
 ```bash
 bash automation/validate-framework.sh   # cấu trúc, link/anchor, header, agent contract, secrets
+bash automation/tests/run-tests.sh      # self-test guard, disclosure check, audit log
+bash evals/selftest.sh                  # self-test eval harness (không gọi model)
 ```
 Mọi thay đổi đi qua PR, cập nhật CHANGELOG và VERSION (SemVer). Xem [docs/framework-governance.md](docs/framework-governance.md).
 
@@ -140,7 +143,8 @@ Mọi thay đổi đi qua PR, cập nhật CHANGELOG và VERSION (SemVer). Xem [
 
 - [x] v0.1 — Khung cấu trúc, governance cốt lõi, 8 giai đoạn, gates, templates, agents, CI cơ bản
 - [x] v0.2 — Core – Adapter – Profile; Agent Contract; Policy Rules thi hành bằng CI; AI disclosure check; hook guard; profile lite/standard/regulated; luật VN
-- [ ] v0.3 — Hook audit-log tự động; evals mẫu chạy được; thêm adapter (Python, mobile) và pack (public-sector, healthcare)
+- [x] v0.3 (phần 1) — Hook audit-log tự động + `audit-summary.sh`; evals chạy được (mutation score, prompt injection); self-test trong CI
+- [ ] v0.3 (phần 2) — Thêm adapter (Python, mobile) và pack (public-sector, healthcare)
 - [ ] v0.4 — Chuyển Policy Rules sang policy engine chuyên dụng (OPA/Conftest) giữ nguyên ID luật; dashboard metrics
 - [ ] v0.5 — Bản đồ tuân thủ chi tiết theo điều khoản, được Legal/Compliance xác nhận
 - [ ] v1.0 — Pilot trên ≥ 2 dự án khác stack & ngành, ổn định hợp đồng Core/Adapter

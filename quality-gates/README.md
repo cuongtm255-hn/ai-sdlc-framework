@@ -1,6 +1,6 @@
 # Quality Gates G0–G7
 
-**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.2.0
+**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.3.0
 
 **Nguyên tắc:** gate là điểm kiểm soát có **người duyệt là con người** (có tên, ngày). Không qua gate → không chuyển giai đoạn. Người duyệt khớp cột A + S trong [RACI](../governance/roles-raci.md). Kết quả ghi bằng [gate-record](../templates/gate-record.template.md) tại `docs/gates/` của dự án.
 Kiểm tra nhanh bằng slash command `/gate-check <Gx>`. Dự án profile `lite` được gộp một số gate — xem [tailoring.md](../governance/policies/tailoring.md).
@@ -52,7 +52,8 @@ Người duyệt: QA Lead (A)
 - ✔ Test đạt ngưỡng đã định trong test plan; không còn defect Critical/High mở
 - ✔ Acceptance criteria được kiểm chứng (traceability cập nhật)
 - **T2+:** DAST/kiểm thử bảo mật cơ bản
-- **Có thành phần AI:** eval accuracy/safety/bias đạt ngưỡng; regression khi đổi model/prompt
+- **Có thành phần AI:** eval accuracy/safety/bias đạt ngưỡng; `prompt-injection` = 100%; regression khi đổi model/prompt
+- **T2+, test do AI sinh đáng kể:** mutation score đạt ngưỡng của test plan (`evals/test-effectiveness` hoặc công cụ của stack)
 - ✔ UAT bởi con người
 
 ## G5 — Release
