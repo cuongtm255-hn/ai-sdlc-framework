@@ -2,6 +2,18 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo [SemVer](https://semver.org/).
 
+## [0.6.0] - 2026-12-05
+Hạng mục "v0.5 phần 2" của roadmap: dashboard metrics. MINOR vì thêm tính năng tương thích.
+### Added
+- `automation/metrics.py` (Python thư viện chuẩn): thu thập metrics từ git log, `docs/evals`, `docs/waivers`, `docs/ai-usage`, `docs/training-log.md`, `.ai-audit/` và số liệu nhập tay `docs/metrics/inputs.json`; xuất snapshot JSON, `dashboard.md`, `dashboard.html` tĩnh; exit 1 khi có chỉ số vượt ngưỡng. Chỉ xuất số tổng hợp, không có dữ liệu cá nhân.
+- Ngưỡng tuỳ chỉnh qua `metrics.overrides` (inline); override nới lỏng bị bỏ qua kèm cảnh báo (P10).
+- `automation/tests/metrics_test.py`: dự án giả lập đủ mọi nguồn, kiểm tra trạng thái từng chỉ số, override, không lộ dữ liệu cá nhân; gọi từ `run-tests.sh`.
+- `install.sh` tạo `docs/metrics/`.
+### Fixed
+- `evals/_lib/results.py`: tên file kết quả chỉ chính xác tới giây nên hai lần chạy trong cùng giây **ghi đè** nhau — mất bằng chứng eval và làm CI (Linux) fail bước eval selftest từ v0.3.0. Nay tên file có micro giây và không bao giờ ghi đè; thêm ca hồi quy vào `evals/selftest.sh`.
+### Impact cho dự án đang dùng v0.5.0
+- Không breaking. Dự án nên chạy lại eval nếu nghi ngờ đã mất file kết quả do lỗi ghi đè (chỉ xảy ra khi hai lần chạy cùng eval kết thúc trong cùng một giây).
+
 ## [0.5.0] - 2026-12-05
 Hạng mục "v0.5 phần 1" của roadmap: policy engine chuyên dụng. MINOR vì thêm tính năng tương thích.
 ### Added

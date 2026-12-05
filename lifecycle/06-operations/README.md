@@ -15,4 +15,4 @@
 | **Evidence** | CTL-011 |
 
 ## Metrics
-DORA + chỉ số riêng cho AI (mức áp dụng, rework, defect escape, tuân thủ disclosure, sự cố, chi phí) — định nghĩa, cách đo và ngưỡng ở [governance/metrics.md](../../governance/metrics.md).
+DORA + chỉ số riêng cho AI (mức áp dụng, rework, defect escape, tuân thủ disclosure, sự cố, chi phí) — định nghĩa, cách đo và ngưỡng ở [governance/metrics.md](../../governance/metrics.md). Sinh dashboard cho review G6: `python .ai-sdlc/automation/metrics.py` ([§3](../../governance/metrics.md#3-thu-thập-tự-động--dashboard-automationmetricspy)).

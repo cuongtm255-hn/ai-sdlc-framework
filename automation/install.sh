@@ -42,8 +42,8 @@ else
   skipped+=("project-profile.yaml")
 fi
 
-mkdir -p docs/ai-usage docs/gates docs/waivers docs/evals
-touch docs/ai-usage/.gitkeep docs/gates/.gitkeep docs/waivers/.gitkeep docs/evals/.gitkeep
+mkdir -p docs/ai-usage docs/gates docs/waivers docs/evals docs/metrics
+touch docs/ai-usage/.gitkeep docs/gates/.gitkeep docs/waivers/.gitkeep docs/evals/.gitkeep docs/metrics/.gitkeep
 
 # Audit log thô không được commit (chỉ commit bản tóm tắt đã rà soát)
 if ! grep -qxF '.ai-audit/' .gitignore 2>/dev/null; then

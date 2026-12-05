@@ -5,6 +5,7 @@
 #   3. .claude/hooks/audit-log.sh + automation/audit-summary.sh — ghi vết, che secret, JSON hợp lệ
 #   4. automation/validate-framework.sh --project — policy rules RULE-002..010 trên dự án giả lập,
 #      chạy trên cả engine bash và Conftest (nếu có; CI đặt AI_SDLC_REQUIRE_CONFTEST=1)
+#   5. automation/metrics.py — dashboard metrics trên dự án giả lập (metrics_test.py)
 # Chạy: bash automation/tests/run-tests.sh   (CI: job self-tests)
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -150,6 +151,9 @@ if [ "$engines" != "bash" ]; then
   ( cd "$FW" && "$CONFTEST" verify --no-color -p governance/policies/rego >/dev/null 2>&1 ) && ok || bad "conftest verify (unit test Rego) fail"
 fi
 ENG=conftest CONFTEST=/nonexistent/conftest vcase FAIL "bắt buộc conftest nhưng thiếu binary" "không tìm thấy" 's/^$//'
+
+# --- 5. metrics.py (dashboard) -------------------------------------------------
+"$PY" -B -E -s "$HERE/metrics_test.py" && ok || bad "metrics_test.py fail (xem chi tiết ở trên)"
 
 find "$tmp" -mindepth 1 -delete 2>/dev/null; rmdir "$tmp" 2>/dev/null
 echo "pass=$pass fail=$failn"

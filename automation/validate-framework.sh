@@ -40,6 +40,7 @@ if [ "$mode" = "framework" ]; then
     .claude/settings.json .claude/README.md .claude/hooks/guard.sh .claude/hooks/audit-log.sh .claude/agents .claude/commands
     .github/PULL_REQUEST_TEMPLATE.md .github/workflows/validate.yml
     automation/install.sh automation/check-pr-disclosure.sh automation/audit-summary.sh automation/install-conftest.sh
+    automation/metrics.py automation/tests/metrics_test.py
     governance/policies/rego/ai_sdlc.rego governance/policies/rego/ai_sdlc_test.rego
     adoption/ADOPTION-GUIDE.md adoption/project-profile.template.yaml
     adoption/templates/CLAUDE.project.md adoption/project-kit/workflows/ai-sdlc.yml

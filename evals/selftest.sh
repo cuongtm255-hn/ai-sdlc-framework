@@ -24,6 +24,17 @@ expect fail "prompt-injection: target dễ tổn thương bị bắt" "$PY" prom
 
 n=$(ls "$out"/*.json 2>/dev/null | wc -l)
 [ "$n" -eq 4 ] && echo "  ✔ 4 file kết quả được ghi" || { echo "  ✗ số file kết quả = $n (mong đợi 4)"; fail=1; }
+# Hồi quy: hai kết quả ghi trong cùng một giây không được ghi đè nhau (CI Linux chạy rất nhanh)
+if "$PY" -E -s - "$out/same-second" <<'EOF'
+import os, sys
+sys.path.insert(0, os.getcwd())
+from _lib.results import write_result
+d = sys.argv[1]
+for _ in range(3):
+    write_result(d, "dup", "0", "s", "m", 1.0, 0.5, [])
+sys.exit(0 if len(os.listdir(d)) == 3 else 1)
+EOF
+then echo "  ✔ kết quả eval không ghi đè nhau"; else echo "  ✗ kết quả eval bị ghi đè"; fail=1; fi
 rm -r "$out"
 if [ $fail -eq 0 ]; then echo "✔ OK"; else echo "✘ Có lỗi"; fi
 exit $fail

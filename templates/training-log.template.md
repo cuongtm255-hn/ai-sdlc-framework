@@ -12,4 +12,4 @@
 
 | Họ tên | Vai trò | Khoá học / Version tài liệu | Ngày | Hình thức (lớp/e-learning) | Kết quả (Đạt/Không) | Hết hạn (tái đào tạo) | Người xác nhận |
 |---|---|---|---|---|---|---|---|
-| | | AI-SDLC v0.5.0 | | | | | |
+| | | AI-SDLC v0.6.0 | | | | | |

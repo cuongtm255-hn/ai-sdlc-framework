@@ -76,6 +76,7 @@ Tệp này hướng dẫn Claude Code (và các AI agent khác) khi làm việc 
 | Self-test eval harness | `bash evals/selftest.sh` |
 | Chạy eval | `python evals/<eval>/run.py …` (xem `evals/README.md`) |
 | Tóm tắt audit log của agent | `bash automation/audit-summary.sh [--session|--branch|--since]` |
+| Dashboard metrics (G6) | `python automation/metrics.py [--since … --until …]` → `docs/metrics/` |
 | Kiểm tra tiêu chí một gate | `/gate-check <G0..G7>` |
 | Tạo AI Usage Record | `/ai-record` |
 | Xem hướng dẫn giai đoạn | `/sdlc-phase <tên-giai-đoạn>` |
@@ -86,4 +87,4 @@ Sub-agent (`.claude/agents/`, đăng ký ở `governance/policies/agent-contract
 
 - Ánh xạ tuân thủ (`governance/compliance-mapping.md`, domain packs) mới ở mức chủ đề, nhiều điểm `TODO(verify)`; cần Legal/Compliance xác nhận trước khi dùng cho audit chính thức.
 - ADR-0002 (profile lite) và ADR-0004 (policy engine Conftest) đang ở trạng thái Proposed — chờ AI Governance Board duyệt.
-- Dashboard metrics: roadmap v0.5 phần 2. Văn bản pháp lý trong domain pack public-sector/healthcare đều `TODO(verify)`.
+- Dashboard metrics chưa tự đo rework, defect escape, SAST theo nhóm AI (cần dữ liệu tracker/scanner của dự án). Văn bản pháp lý trong domain pack public-sector/healthcare đều `TODO(verify)`.

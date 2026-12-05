@@ -3,7 +3,7 @@
 # Định dạng: nên viết mỗi giá trị trên một dòng, danh sách dạng inline ["a", "b"] — bắt buộc khi
 # chạy bằng engine bash (fallback); engine Conftest đọc được YAML đầy đủ (ADR-0004).
 framework:
-  version: "0.5.0"          # phải khớp .ai-sdlc/VERSION (install.sh tự điền)
+  version: "0.6.0"          # phải khớp .ai-sdlc/VERSION (install.sh tự điền)
   root: ".ai-sdlc"
   customizations: []        # liệt kê điểm tuỳ biến (chỉ được siết chặt)
 
@@ -61,7 +61,8 @@ gates:                          # profile lite: G1 & G2 gộp ("plan"), G4 & G5 
   G7: { status: "pending", record: "" }
 
 metrics:
-  overrides: {}                 # ngưỡng tuỳ chỉnh (chỉ chặt hơn), xem governance/metrics.md
+  overrides: {}                 # ngưỡng tuỳ chỉnh dạng inline, chỉ chặt hơn (governance/metrics.md §3),
+                                # vd. { change_failure_rate_max: 0.10, disclosure_first_pass_min: 0.98 }
 
 evidence:
   index: "docs/evidence-index.md"

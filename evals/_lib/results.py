@@ -1,7 +1,7 @@
 """Định dạng kết quả chung cho mọi eval (bằng chứng CTL-009 / CTL-011).
 
 Mỗi lần chạy ghi một file JSON:
-  <out>/<eval>-<YYYYmmddTHHMMSSZ>.json
+  <out>/<eval>-<YYYYmmddTHHMMSSffffffZ>.json   (không ghi đè file đã có)
 với các trường bắt buộc: eval, eval_version, timestamp, subject, model_id,
 prompt_version, metric, score, threshold, passed, cases.
 """
@@ -13,7 +13,8 @@ import datetime
 
 def write_result(out_dir, eval_name, eval_version, subject, metric, score, threshold,
                  cases, model_id="", prompt_version="", extra=None):
-    ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    now = datetime.datetime.now(datetime.timezone.utc)
+    ts = now.strftime("%Y%m%dT%H%M%SZ")
     result = {
         "eval": eval_name,
         "eval_version": eval_version,
@@ -30,10 +31,18 @@ def write_result(out_dir, eval_name, eval_version, subject, metric, score, thres
     if extra:
         result.update(extra)
     os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, f"{eval_name}-{ts}.json")
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(result, f, ensure_ascii=False, indent=2)
-    return result, path
+    # Không bao giờ ghi đè kết quả cũ (bằng chứng): tên file có micro giây, trùng thì thêm hậu tố.
+    stamp = now.strftime("%Y%m%dT%H%M%S%fZ")
+    n = 0
+    while True:
+        suffix = f"-{n}" if n else ""
+        path = os.path.join(out_dir, f"{eval_name}-{stamp}{suffix}.json")
+        try:
+            with open(path, "x", encoding="utf-8") as f:
+                json.dump(result, f, ensure_ascii=False, indent=2)
+            return result, path
+        except FileExistsError:
+            n += 1
 
 
 def print_summary(result, path):

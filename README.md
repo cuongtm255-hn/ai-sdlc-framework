@@ -77,7 +77,7 @@ ai-sdlc-framework/
 │   ├── policies/              # POL-001 AI Policy · 002 Data Classification · 003 Risk Tiering
 │   │                          # 004 Autonomy · 005 Tailoring · 006 Agent Contract · 007 Policy Rules
 │   │   └── rego/              # RULE-002..010 bằng Rego (OPA/Conftest) + unit test
-│   ├── roles-raci.md · risk-register.md · compliance-mapping.md · metrics.md
+│   ├── roles-raci.md · risk-register.md · compliance-mapping.md · metrics.md (+ automation/metrics.py)
 │   ├── exceptions/            # Quy trình waiver
 │   └── audit/                 # Bằng chứng & hướng dẫn audit
 ├── lifecycle/00..07/          # CORE – 8 giai đoạn SDLC
@@ -148,7 +148,7 @@ Mọi thay đổi đi qua PR, cập nhật CHANGELOG và VERSION (SemVer). Xem [
 - [x] v0.3 (phần 1) — Hook audit-log tự động + `audit-summary.sh`; evals chạy được (mutation score, prompt injection); self-test trong CI
 - [x] v0.4 (v0.3 phần 2) — Adapter python, mobile; domain pack public-sector, healthcare; guard chặn khoá ký ứng dụng
 - [x] v0.5 (phần 1) — Policy Rules chạy bằng OPA/Conftest (Rego + unit test), giữ nguyên ID luật, bash làm fallback ([ADR-0004](docs/adr/0004-policy-engine-conftest.md))
-- [ ] v0.5 (phần 2) — Dashboard metrics (thu thập từ audit log, evals, waiver, AUR, git)
+- [x] v0.6 (v0.5 phần 2) — Dashboard metrics tĩnh (`automation/metrics.py`: git, evals, waiver, AUR, training, audit log + số liệu nhập tay)
 - [ ] v0.6 — Bản đồ tuân thủ chi tiết theo điều khoản, được Legal/Compliance xác nhận
 - [ ] v1.0 — Pilot trên ≥ 2 dự án khác stack & ngành, ổn định hợp đồng Core/Adapter
 
