@@ -20,3 +20,4 @@ Biểu mẫu chuẩn (`*.template.md`). Sao chép vào dự án, bỏ đuôi `.t
 | [incident-report](incident-report.template.md) | 06 | `docs/incidents/` |
 | [waiver](waiver.template.md) | Khi cần ngoại lệ | `docs/waivers/` |
 | [evidence-index](evidence-index.template.md) | Mọi giai đoạn | `docs/evidence-index.md` |
+| [compliance-review](compliance-review.template.md) | Khi Legal xác nhận ma trận tuân thủ | `governance/compliance/reviews/REV-<năm>-<số>.md` |

@@ -24,4 +24,4 @@ Sàn: profile `regulated`, project Tier ≥ T3, giả định có dữ liệu D3
 ## Văn bản tham chiếu (`TODO(verify)` với Legal)
 - PCI DSS (nếu xử lý dữ liệu thẻ)
 - Quy định của Ngân hàng Nhà nước Việt Nam về an toàn hệ thống thông tin trong hoạt động ngân hàng (vd. Thông tư 09/2020/TT-NHNN và văn bản sửa đổi)
-- Nghị định 13/2023/NĐ-CP, Luật Bảo vệ dữ liệu cá nhân 2025
+- Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP (thay Nghị định 13/2023/NĐ-CP từ 01/01/2026) — xem [ma trận điều khoản](../../governance/compliance/vn-bvdlcn-2025.md)

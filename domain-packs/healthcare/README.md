@@ -23,5 +23,5 @@ Sàn: profile `regulated`, project Tier ≥ T3, giả định dữ liệu sức 
 - Nhân viên y tế tin tưởng quá mức vào gợi ý của AI (automation bias)
 
 ## Văn bản & chuẩn tham chiếu (`TODO(verify)` với Legal/bộ phận quản lý chất lượng)
-- Việt Nam: Luật Khám bệnh, chữa bệnh 2023; quy định về hồ sơ bệnh án điện tử (vd. Thông tư 46/2018/TT-BYT và văn bản thay thế); quy định về quản lý trang thiết bị y tế; Nghị định 13/2023/NĐ-CP, Luật Bảo vệ dữ liệu cá nhân 2025
+- Việt Nam: Luật Khám bệnh, chữa bệnh 2023; quy định về hồ sơ bệnh án điện tử (vd. Thông tư 46/2018/TT-BYT và văn bản thay thế); quy định về quản lý trang thiết bị y tế; Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP (thay Nghị định 13/2023/NĐ-CP từ 01/01/2026) — xem [ma trận điều khoản](../../governance/compliance/vn-bvdlcn-2025.md)
 - Quốc tế (khi sản phẩm hướng tới thị trường tương ứng): IEC 62304 (vòng đời phần mềm thiết bị y tế), ISO 14971 (quản lý rủi ro thiết bị y tế), HIPAA (Hoa Kỳ), EU MDR và EU AI Act cho thiết bị y tế có AI

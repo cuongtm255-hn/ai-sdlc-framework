@@ -2,6 +2,20 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo [SemVer](https://semver.org/).
 
+## [0.7.0] - 2026-12-05
+Bắt đầu hạng mục roadmap "bản đồ tuân thủ theo điều khoản". MINOR vì thêm tài liệu/công cụ tương thích; **mọi ma trận ở trạng thái Draft**, chưa được Legal xác nhận.
+### Added
+- `governance/compliance/`: phương pháp, định dạng 7 cột, quy trình xác nhận (chỉ con người đổi sang `Legal-reviewed (REV-…)`), danh sách khoảng trống GAP-001..009.
+- Ma trận **NIST AI RMF 1.0**: đủ 72 subcategory, đối chiếu bản PDF chính thức NIST AI 100-1 (46 Đủ · 20 Một phần · 5 Khoảng trống · 1 Ngoài phạm vi).
+- Ma trận **Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15**: đủ 39 điều, đối chiếu toàn văn PDF chính thức trên Cổng TTĐT Chính phủ; phần Nghị định 356/2025/NĐ-CP để `TODO(verify)` (chưa đọc được bản chính thức).
+- `automation/compliance-check.py` (chạy trong `validate-framework.sh`) + `compliance_test.py` (15 ca lỗi cài vào); template `compliance-review` (biên bản REV).
+- Glossary: GAP, REV.
+### Changed
+- **Nghị định 13/2023/NĐ-CP đã được thay bằng Nghị định 356/2025/NĐ-CP từ 01/01/2026** (theo nhiều nguồn thứ cấp; `TODO(verify)` bản chính thức): cập nhật compliance-mapping, 4 domain pack, `project-profile.template.yaml` (`standards`).
+- Roadmap: hạng mục bản đồ tuân thủ đánh số lại thành v0.7 (trước ghi trùng v0.6).
+### Impact cho dự án đang dùng v0.6.0
+- Không breaking (không đổi policy/gate/rule). Dự án có dữ liệu cá nhân tại Việt Nam nên rà soát các GAP-001 (dùng dịch vụ AI nước ngoài với DLCN = chuyển xuyên biên giới), GAP-002 (báo vi phạm 72h), GAP-003 (hồ sơ đánh giá tác động) cùng Legal **ngay**, không chờ framework bổ sung control.
+
 ## [0.6.0] - 2026-12-05
 Hạng mục "v0.5 phần 2" của roadmap: dashboard metrics. MINOR vì thêm tính năng tương thích.
 ### Added

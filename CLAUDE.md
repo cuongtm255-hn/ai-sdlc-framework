@@ -21,6 +21,7 @@ Tệp này hướng dẫn Claude Code (và các AI agent khác) khi làm việc 
 | Cần thêm/sửa… | Đặt ở | Thuộc |
 |---|---|---|
 | Chính sách, vai trò, rủi ro, tuân thủ, metrics | `governance/` (policy: `governance/policies/`, mã POL-xxx) | Core |
+| Ma trận tuân thủ theo điều khoản | `governance/compliance/<khung>.md` (7 cột, mọi dòng `Draft` tới khi Legal xác nhận) | Core |
 | Luật kiểm tra tự động | `governance/policies/policy-rules.md` (RULE-xxx) + `governance/policies/rego/` (Rego + test) + fallback bash trong `automation/validate-framework.sh` — sửa cả hai bản | Core |
 | Mô tả một giai đoạn SDLC | `lifecycle/NN-<phase>/README.md` | Core |
 | Tiêu chí cổng chất lượng | `quality-gates/` | Core |
@@ -43,7 +44,7 @@ Tệp này hướng dẫn Claude Code (và các AI agent khác) khi làm việc 
 - **Ngắn gọn, kiểm chứng được:** ưu tiên bảng/checklist; mỗi yêu cầu có tiêu chí đạt/không đạt.
 - **Link tương đối**, anchor phải tồn tại (script kiểm tra).
 - **Thuật ngữ nhất quán** theo `docs/glossary.md`. Thuật ngữ mới → thêm vào glossary.
-- **Mã định danh:** POL (policy), CTL (control), RULE (luật tự động), G0–G7 (gate), RSK (rủi ro), AC (agent contract), DP-<PACK> (control của domain pack), AUR, WVR, REQ, PRM.
+- **Mã định danh:** POL (policy), CTL (control), RULE (luật tự động), G0–G7 (gate), RSK (rủi ro), AC (agent contract), DP-<PACK> (control của domain pack), GAP (khoảng trống tuân thủ), REV (biên bản Legal review), AUR, WVR, REQ, PRM.
 
 ## 5. Quy trình làm việc khi sửa framework
 
@@ -76,6 +77,7 @@ Tệp này hướng dẫn Claude Code (và các AI agent khác) khi làm việc 
 | Self-test eval harness | `bash evals/selftest.sh` |
 | Chạy eval | `python evals/<eval>/run.py …` (xem `evals/README.md`) |
 | Tóm tắt audit log của agent | `bash automation/audit-summary.sh [--session|--branch|--since]` |
+| Kiểm tra ma trận tuân thủ | `python automation/compliance-check.py` |
 | Dashboard metrics (G6) | `python automation/metrics.py [--since … --until …]` → `docs/metrics/` |
 | Kiểm tra tiêu chí một gate | `/gate-check <G0..G7>` |
 | Tạo AI Usage Record | `/ai-record` |
@@ -85,6 +87,6 @@ Sub-agent (`.claude/agents/`, đăng ký ở `governance/policies/agent-contract
 
 ## 8. Việc chưa làm / cần xác nhận
 
-- Ánh xạ tuân thủ (`governance/compliance-mapping.md`, domain packs) mới ở mức chủ đề, nhiều điểm `TODO(verify)`; cần Legal/Compliance xác nhận trước khi dùng cho audit chính thức.
+- Ánh xạ tuân thủ: ma trận theo điều khoản (Draft) mới có cho NIST AI RMF và Luật 91/2025 (`governance/compliance/`); Nghị định 356/2025 chưa đối chiếu bản chính thức; 9 khoảng trống GAP chờ AI Governance Board quyết định. Không đổi dòng nào sang `Legal-reviewed` — chỉ con người làm việc đó.
 - ADR-0002 (profile lite) và ADR-0004 (policy engine Conftest) đang ở trạng thái Proposed — chờ AI Governance Board duyệt.
 - Dashboard metrics chưa tự đo rework, defect escape, SAST theo nhóm AI (cần dữ liệu tracker/scanner của dự án). Văn bản pháp lý trong domain pack public-sector/healthcare đều `TODO(verify)`.

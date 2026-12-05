@@ -1,6 +1,6 @@
 # Glossary
 
-**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.5.0
+**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.7.0
 
 | Thuật ngữ | Nghĩa |
 |---|---|
@@ -23,6 +23,7 @@
 | **Eval** | Bài đánh giá có ngưỡng đạt cho output của AI |
 | **Evidence** | Bằng chứng tuân thủ truy vết được |
 | **Framework root** | Nơi chứa framework: `.ai-sdlc/` ở dự án đích, thư mục gốc ở repo framework |
+| **GAP** | Khoảng trống tuân thủ: điều khoản chưa có control đáp ứng (`GAP-NNN`, governance/compliance/README §4) |
 | **Gate (G0–G7)** | Cổng chất lượng có người duyệt giữa các giai đoạn |
 | **Hallucination** | AI tạo ra thông tin sai nhưng trông hợp lý (API, thư viện, điều khoản không tồn tại) |
 | **Human-in-the-loop** | Con người duyệt/can thiệp trước khi output AI có hiệu lực |
@@ -33,6 +34,7 @@
 | **PRD** | Product Requirements Document |
 | **Profile (lite/standard/regulated)** | Mức áp dụng framework theo quy mô & rủi ro (POL-005) |
 | **Prompt injection** | Nội dung bên thứ ba chứa chỉ thị nhằm điều khiển AI làm việc ngoài ý người dùng |
+| **REV** | Biên bản Legal/Compliance xác nhận ma trận tuân thủ (`REV-YYYY-NNN`) |
 | **PRM** | Mã prompt trong thư viện prompt: `PRM-<phase>-<slug>` |
 | **REQ** | Mã yêu cầu: `REQ-<số>` |
 | **Risk Tier (T1–T4)** | Hạng rủi ro của việc dùng AI cho một tác vụ |

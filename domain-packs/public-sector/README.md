@@ -27,5 +27,5 @@ Sàn: profile `regulated`, project Tier ≥ T3, giả định có dữ liệu D3
 - Luật An ninh mạng 2018 và Nghị định 53/2022/NĐ-CP (lưu trữ dữ liệu tại Việt Nam)
 - Luật An toàn thông tin mạng 2015; Nghị định 85/2016/NĐ-CP về bảo đảm an toàn hệ thống thông tin theo cấp độ và Thông tư 12/2022/TT-BTTTT hướng dẫn
 - Luật Bảo vệ bí mật nhà nước 2018
-- Nghị định 13/2023/NĐ-CP, Luật Bảo vệ dữ liệu cá nhân 2025
+- Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP (thay Nghị định 13/2023/NĐ-CP từ 01/01/2026) — xem [ma trận điều khoản](../../governance/compliance/vn-bvdlcn-2025.md)
 - Các quy định về chuyển đổi số, dịch vụ công trực tuyến và quy định về trí tuệ nhân tạo hiện hành

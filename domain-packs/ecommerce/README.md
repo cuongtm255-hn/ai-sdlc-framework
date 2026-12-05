@@ -23,4 +23,4 @@ Sàn: profile `standard`, project Tier ≥ T2, giả định dữ liệu D2 ([pa
 ## Văn bản tham chiếu (`TODO(verify)` với Legal)
 - PCI DSS (giới hạn phạm vi qua cổng thanh toán)
 - Quy định về thương mại điện tử và bảo vệ quyền lợi người tiêu dùng tại thị trường mục tiêu
-- Nghị định 13/2023/NĐ-CP, Luật Bảo vệ dữ liệu cá nhân 2025
+- Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP (thay Nghị định 13/2023/NĐ-CP từ 01/01/2026) — xem [ma trận điều khoản](../../governance/compliance/vn-bvdlcn-2025.md)

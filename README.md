@@ -78,6 +78,7 @@ ai-sdlc-framework/
 │   │                          # 004 Autonomy · 005 Tailoring · 006 Agent Contract · 007 Policy Rules
 │   │   └── rego/              # RULE-002..010 bằng Rego (OPA/Conftest) + unit test
 │   ├── roles-raci.md · risk-register.md · compliance-mapping.md · metrics.md (+ automation/metrics.py)
+│   ├── compliance/            # Ma trận theo điều khoản (NIST AI RMF, Luật BVDLCN 2025), GAP, biên bản Legal review
 │   ├── exceptions/            # Quy trình waiver
 │   └── audit/                 # Bằng chứng & hướng dẫn audit
 ├── lifecycle/00..07/          # CORE – 8 giai đoạn SDLC
@@ -149,7 +150,7 @@ Mọi thay đổi đi qua PR, cập nhật CHANGELOG và VERSION (SemVer). Xem [
 - [x] v0.4 (v0.3 phần 2) — Adapter python, mobile; domain pack public-sector, healthcare; guard chặn khoá ký ứng dụng
 - [x] v0.5 (phần 1) — Policy Rules chạy bằng OPA/Conftest (Rego + unit test), giữ nguyên ID luật, bash làm fallback ([ADR-0004](docs/adr/0004-policy-engine-conftest.md))
 - [x] v0.6 (v0.5 phần 2) — Dashboard metrics tĩnh (`automation/metrics.py`: git, evals, waiver, AUR, training, audit log + số liệu nhập tay)
-- [ ] v0.6 — Bản đồ tuân thủ chi tiết theo điều khoản, được Legal/Compliance xác nhận
+- [~] v0.7 — Ma trận tuân thủ theo điều khoản: **Draft** cho NIST AI RMF và Luật BVDLCN 91/2025 + kiểm tra tự động; chờ Legal xác nhận và các khung còn lại (ISO/IEC 42001, EU AI Act, OWASP LLM, SSDF)
 - [ ] v1.0 — Pilot trên ≥ 2 dự án khác stack & ngành, ổn định hợp đồng Core/Adapter
 
 ## 9. Lưu ý quan trọng

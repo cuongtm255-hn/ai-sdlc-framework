@@ -41,6 +41,7 @@ if [ "$mode" = "framework" ]; then
     .github/PULL_REQUEST_TEMPLATE.md .github/workflows/validate.yml
     automation/install.sh automation/check-pr-disclosure.sh automation/audit-summary.sh automation/install-conftest.sh
     automation/metrics.py automation/tests/metrics_test.py
+    automation/compliance-check.py automation/tests/compliance_test.py governance/compliance/README.md
     governance/policies/rego/ai_sdlc.rego governance/policies/rego/ai_sdlc_test.rego
     adoption/ADOPTION-GUIDE.md adoption/project-profile.template.yaml
     adoption/templates/CLAUDE.project.md adoption/project-kit/workflows/ai-sdlc.yml
@@ -124,6 +125,13 @@ if [ "$mode" = "framework" ]; then
               adapters domain-packs \
             -name '*.md' -not -path 'docs/adr/*' -not -path 'adoption/templates/*' \
             -not -name 'claude-rules.md' -print0)
+
+  PYB=$(command -v python3 || command -v python)
+  if [ -n "$PYB" ]; then
+    "$PYB" -B automation/compliance-check.py || err "ma trận tuân thủ (governance/compliance) có lỗi"
+  else
+    err "cần Python 3 để kiểm tra ma trận tuân thủ"
+  fi
 
   for a in .claude/agents/*.md; do
     name=$(grep -E '^name:' "$a" | head -1 | sed -E 's/^name:[[:space:]]*//')
