@@ -1,0 +1,5 @@
+id: public-sector
+version: 0.1.0
+min_profile: regulated
+min_project_tier: T3
+min_data_class_assumed: D3

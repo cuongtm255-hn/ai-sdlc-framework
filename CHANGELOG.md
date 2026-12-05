@@ -2,6 +2,19 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo [SemVer](https://semver.org/).
 
+## [0.4.0] - 2026-12-05
+Hoàn tất hạng mục "v0.3 phần 2" của roadmap; đánh số MINOR vì thêm tính năng tương thích (docs/framework-governance.md).
+### Added
+- Adapter `python` (FastAPI/Django/Flask, data & ML: ruff, mypy, pytest, Bandit, pip-audit; quy tắc notebook, pickle, migration).
+- Adapter `mobile` (Android, iOS, Flutter, React Native: OWASP MASVS, MobSF; quy tắc khoá ký, secure storage, manifest/plist là T3; release theo giai đoạn).
+- Domain pack `public-sector` (DP-PUB-001..008: cấp độ an toàn HTTT, dữ liệu trong nước, cấm bí mật nhà nước vào AI, quyết định hành chính là T4).
+- Domain pack `healthcare` (DP-HLT-001..007: SaMD, dữ liệu sức khoẻ D3, chức năng lâm sàng là T4, HL7/FHIR/DICOM, nhật ký truy cập hồ sơ).
+### Changed
+- `guard.sh`, `settings.json`, `.gitignore`: chặn thêm khoá ký/chứng chỉ (`*.jks`, `*.keystore`, `*.p12`, `*.pfx`, `*.mobileprovision`); thêm 5 test.
+- Roadmap: policy engine/dashboard chuyển sang v0.5, bản đồ tuân thủ chi tiết sang v0.6.
+### Impact cho dự án đang dùng v0.3.0
+- Không breaking. Guard chặn thêm loại file — dự án nào cần thao tác các file này phải để con người tự làm.
+
 ## [0.3.0] - 2026-12-05
 ### Added
 - **Audit log tự động:** hook `.claude/hooks/audit-log.sh` (SessionStart, PostToolUse, Stop) ghi vết hoạt động agent vào `.ai-audit/<ngày>.jsonl`, che secret/email, không ghi nội dung file; `guard.sh` ghi lại mỗi lần chặn.

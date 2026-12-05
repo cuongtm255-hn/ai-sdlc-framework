@@ -1,6 +1,6 @@
 # Stack Adapters
 
-**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.2.0
+**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.4.0
 
 Adapter chuyển các yêu cầu **trung lập công nghệ** của Core thành lệnh, công cụ và quy tắc cụ thể của một stack. Dự án chọn một hoặc nhiều adapter trong `project-profile.yaml` → `adapters` (vd. frontend React + backend Java).
 
@@ -26,5 +26,7 @@ Mỗi adapter là một thư mục `adapters/<id>/` gồm:
 | [java-spring](java-spring/README.md) | Java / Spring Boot (Maven hoặc Gradle) | |
 | [node-typescript](node-typescript/README.md) | React (frontend) / NestJS (backend), TypeScript | |
 | [dotnet](dotnet/README.md) | .NET (hiện đại) và .NET Framework (legacy) | Có hướng dẫn riêng cho legacy |
+| [python](python/README.md) | Python — FastAPI / Django / Flask, data & ML | Quy tắc riêng cho notebook, model ML |
+| [mobile](mobile/README.md) | Android, iOS, Flutter, React Native | OWASP MASVS; bảo vệ khoá ký ứng dụng |
 
 Thêm adapter mới: sao chép một thư mục có sẵn, sửa 3 file, thêm dòng vào bảng trên, chạy `validate-framework.sh`.

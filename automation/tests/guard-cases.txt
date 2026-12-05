@@ -16,3 +16,8 @@ ALLOW|{"tool_name":"Read","tool_input":{"file_path":"/proj/README.md"}}
 ALLOW|{"tool_name":"Write","tool_input":{"file_path":"/proj/docs/setup.md","content":"copy .env.example to .env and set API_KEY"}}
 ALLOW|{"tool_name":"Read","tool_input":{"file_path":"/proj/src/keyboard.ts"}}
 ALLOW|{"tool_name":"Grep","tool_input":{"pattern":".env"}}
+BLOCK|{"tool_name":"Read","tool_input":{"file_path":"/app/android/release.jks"}}
+BLOCK|{"tool_name":"Bash","tool_input":{"command":"keytool -list -keystore app/upload.keystore"}}
+BLOCK|{"tool_name":"Read","tool_input":{"file_path":"/ios/certs/dist.p12"}}
+BLOCK|{"tool_name":"Read","tool_input":{"file_path":"/ios/AppStore.mobileprovision"}}
+ALLOW|{"tool_name":"Read","tool_input":{"file_path":"/app/src/KeystoreHelper.kt"}}

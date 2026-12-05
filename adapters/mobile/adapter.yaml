@@ -1,0 +1,30 @@
+id: mobile
+version: 0.1.0
+stack: "Android (Kotlin/Gradle), iOS (Swift/Xcode), đa nền tảng (Flutter, React Native)"
+commands:                       # chọn theo nền tảng của repo
+  build: "./gradlew assembleDebug   |   xcodebuild build -scheme <App>   |   flutter build apk --debug   |   npx react-native build-android"
+  test: "./gradlew testDebugUnitTest   |   xcodebuild test -scheme <App> -destination '<simulator>'   |   flutter test   |   npm test"
+  lint: "./gradlew lint detekt   |   swiftlint   |   flutter analyze   |   npm run lint"
+  ui_test: "Espresso   |   XCUITest   |   integration_test (Flutter)   |   Detox/Maestro"
+security_tools:
+  sast: ["MobSF (phân tích tĩnh APK/IPA)", "Semgrep (kotlin, swift, dart, typescript)", "Android Lint security checks"]
+  sca: ["OWASP Dependency-Check (Gradle)", "Dependabot/Renovate (Gradle, CocoaPods, SPM, pub, npm)"]
+  secret_scan: ["gitleaks"]
+  sbom: ["CycloneDX Gradle plugin", "cyclonedx cho npm/pub nếu có"]
+standard: "OWASP MASVS (mức kiểm thử theo Risk Tier: T2 → MASVS-L1, T3+ → bổ sung kiểm tra chống reverse engineering nếu áp dụng)"
+dependency_verification: "Kiểm tra thư viện trên Maven Central/Google Maven, CocoaPods/SPM, pub.dev, npm — đúng tên, đúng publisher, version cố định"
+sensitive_paths:                # thay đổi chạm vào → mặc định T3
+  - "**/AndroidManifest.xml"
+  - "**/res/xml/network_security_config.xml"
+  - "**/proguard-rules.pro"
+  - "**/Info.plist"
+  - "**/*.entitlements"
+  - "**/google-services.json"
+  - "**/GoogleService-Info.plist"
+  - "**/build.gradle*"            # signingConfigs, minify, debuggable
+  - "**/fastlane/**"
+  - "ios/**/*.xcconfig"
+  - "**/*auth*/**"
+  - "**/*payment*/**"
+  - "**/*keychain*/**"
+  - ".github/workflows/**"

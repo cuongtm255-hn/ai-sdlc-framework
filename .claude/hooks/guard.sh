@@ -30,7 +30,7 @@ esac
 # Bỏ qua file mẫu không chứa secret thật
 cleaned=$(printf '%s' "$subject" | sed -E 's/\.env\.(example|sample|template)//g')
 
-if printf '%s' "$cleaned" | grep -Eq '(^|[/\\ "'"'"'=])\.env([."'"'"' ]|$)|\.env\.[A-Za-z0-9_-]+|\.pem([" ]|$)|\.key([" ]|$)|id_rsa|id_ed25519|(^|[/\\ "])secrets[/\\]'; then
+if printf '%s' "$cleaned" | grep -Eq '(^|[/\\ "'"'"'=])\.env([."'"'"' ]|$)|\.env\.[A-Za-z0-9_-]+|\.(pem|key|jks|keystore|p12|pfx|mobileprovision)([" ]|$)|id_rsa|id_ed25519|(^|[/\\ "])secrets[/\\]'; then
   block "truy cập file secrets"
 fi
 

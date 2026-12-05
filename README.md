@@ -26,14 +26,15 @@
                 │ chỉ được THÊM kiểm soát, không nới Core                │
 ┌───────────────▼──────────┐ ┌──────────────▼───────────┐ ┌─────────────▼────────────┐
 │ STACK ADAPTER            │ │ STACK ADAPTER            │ │ STACK ADAPTER            │
-│ java-spring              │ │ node-typescript          │ │ dotnet (+ legacy)        │
-│ lệnh, SAST/SCA, vùng T3  │ │ (React / NestJS)         │ │                          │
+│ java-spring · python     │ │ node-typescript          │ │ dotnet (+ legacy)        │
+│ lệnh, SAST/SCA, vùng T3  │ │ (React / NestJS)         │ │ mobile (Android/iOS/…)   │
 └───────────────┬──────────┘ └──────────────┬───────────┘ └─────────────┬────────────┘
                 └───────────── chọn 1..n ───┼──────────────────────────┘
                                             │        ┌────────────────────────────────┐
                                             │        │ DOMAIN PACK (tuỳ chọn, chọn 1) │
                                             │◄───────│ banking · ecommerce ·          │
-                                            │        │ enterprise-legacy              │
+                                            │        │ enterprise-legacy ·            │
+                                            │        │ public-sector · healthcare     │
                                             │        └────────────────────────────────┘
                               ┌─────────────▼──────────────┐
                               │ PROJECT PROFILE            │  project-profile.yaml
@@ -87,8 +88,8 @@ ai-sdlc-framework/
 ├── automation/                # CORE – install, validate, check-pr-disclosure, audit-summary, tests/
 ├── .github/                   # CI của repo framework + PR template
 │
-├── adapters/                  # STACK ADAPTERS: java-spring, node-typescript, dotnet
-├── domain-packs/              # DOMAIN PACKS: banking, ecommerce, enterprise-legacy
+├── adapters/                  # STACK ADAPTERS: java-spring, node-typescript, dotnet, python, mobile
+├── domain-packs/              # DOMAIN PACKS: banking, ecommerce, enterprise-legacy, public-sector, healthcare
 │
 ├── adoption/                  # Hướng dẫn áp dụng, project-profile template, CLAUDE.md mẫu, workflow dự án
 └── docs/                      # Tài liệu về chính framework, glossary, ADRs
@@ -144,9 +145,9 @@ Mọi thay đổi đi qua PR, cập nhật CHANGELOG và VERSION (SemVer). Xem [
 - [x] v0.1 — Khung cấu trúc, governance cốt lõi, 8 giai đoạn, gates, templates, agents, CI cơ bản
 - [x] v0.2 — Core – Adapter – Profile; Agent Contract; Policy Rules thi hành bằng CI; AI disclosure check; hook guard; profile lite/standard/regulated; luật VN
 - [x] v0.3 (phần 1) — Hook audit-log tự động + `audit-summary.sh`; evals chạy được (mutation score, prompt injection); self-test trong CI
-- [ ] v0.3 (phần 2) — Thêm adapter (Python, mobile) và pack (public-sector, healthcare)
-- [ ] v0.4 — Chuyển Policy Rules sang policy engine chuyên dụng (OPA/Conftest) giữ nguyên ID luật; dashboard metrics
-- [ ] v0.5 — Bản đồ tuân thủ chi tiết theo điều khoản, được Legal/Compliance xác nhận
+- [x] v0.4 (v0.3 phần 2) — Adapter python, mobile; domain pack public-sector, healthcare; guard chặn khoá ký ứng dụng
+- [ ] v0.5 — Chuyển Policy Rules sang policy engine chuyên dụng (OPA/Conftest) giữ nguyên ID luật; dashboard metrics
+- [ ] v0.6 — Bản đồ tuân thủ chi tiết theo điều khoản, được Legal/Compliance xác nhận
 - [ ] v1.0 — Pilot trên ≥ 2 dự án khác stack & ngành, ổn định hợp đồng Core/Adapter
 
 ## 9. Lưu ý quan trọng

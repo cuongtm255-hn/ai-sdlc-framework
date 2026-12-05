@@ -1,0 +1,28 @@
+id: python
+version: 0.1.0
+stack: "Python 3.10+ — FastAPI / Django / Flask, data & ML scripts; pip, Poetry hoặc uv"
+commands:                       # dùng công cụ quản lý gói của repo (lockfile quyết định)
+  install: "pip install -r requirements.txt   |   poetry install --no-root   |   uv sync --frozen"
+  test: "pytest -q"
+  lint: "ruff check . && ruff format --check ."
+  typecheck: "mypy ."
+  coverage: "pytest --cov (pytest-cov)"
+security_tools:
+  sast: ["Bandit", "Semgrep (ruleset python, django, flask)"]
+  sca: ["pip-audit", "Dependabot/Renovate"]
+  secret_scan: ["gitleaks"]
+  sbom: ["cyclonedx-py"]
+dependency_verification: "Kiểm tra package tồn tại trên PyPI/index nội bộ, đúng tên (typosquatting rất phổ biến trên PyPI), pin version trong lockfile"
+sensitive_paths:                # thay đổi chạm vào → mặc định T3
+  - "**/settings.py"
+  - "**/settings/**"
+  - "**/auth/**"
+  - "**/security/**"
+  - "**/permissions.py"
+  - "**/middleware*.py"
+  - "**/migrations/**"           # Django
+  - "alembic/versions/**"        # SQLAlchemy/Alembic
+  - "**/*payment*/**"
+  - "**/models/*.pkl"            # model ML đã huấn luyện (pickle chạy được code khi load)
+  - "Dockerfile"
+  - ".github/workflows/**"

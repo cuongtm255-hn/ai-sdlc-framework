@@ -85,4 +85,4 @@ Sub-agent (`.claude/agents/`, đăng ký ở `governance/policies/agent-contract
 
 - Ánh xạ tuân thủ (`governance/compliance-mapping.md`, domain packs) mới ở mức chủ đề, nhiều điểm `TODO(verify)`; cần Legal/Compliance xác nhận trước khi dùng cho audit chính thức.
 - ADR-0002 (profile lite) đang ở trạng thái Proposed — chờ AI Governance Board duyệt.
-- Adapter Python/mobile, domain pack public-sector/healthcare: roadmap v0.3 (phần 2). Policy engine chuyên dụng, dashboard metrics: v0.4.
+- Policy engine chuyên dụng (OPA/Conftest), dashboard metrics: roadmap v0.5. Văn bản pháp lý trong domain pack public-sector/healthcare đều `TODO(verify)`.

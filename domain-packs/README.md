@@ -1,6 +1,6 @@
 # Domain Packs
 
-**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.2.0
+**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.4.0
 
 Domain pack gói các **kiểm soát bổ sung theo ngành/bối cảnh nghiệp vụ** (ngân hàng, thương mại điện tử, doanh nghiệp có hệ thống cũ…). Domain pack **độc lập với stack**: một dự án ngân hàng có thể dùng Java hoặc .NET. Dự án chọn tối đa một pack chính trong `project-profile.yaml` → `domain_pack` (có thể để trống).
 
@@ -24,3 +24,5 @@ Mỗi pack là thư mục `domain-packs/<id>/` gồm:
 | [banking](banking/README.md) | Ngân hàng, tài chính, ví điện tử | profile `regulated`, ≥ T3 |
 | [ecommerce](ecommerce/README.md) | Thương mại điện tử, cần delivery nhanh | profile `standard`, ≥ T2 |
 | [enterprise-legacy](enterprise-legacy/README.md) | Doanh nghiệp, tích hợp/hiện đại hoá hệ thống cũ | profile `standard`, ≥ T2 |
+| [public-sector](public-sector/README.md) | Cơ quan nhà nước, dịch vụ công, nhà thầu cho khu vực công | profile `regulated`, ≥ T3, dữ liệu D3 |
+| [healthcare](healthcare/README.md) | Bệnh viện, hồ sơ bệnh án điện tử, telehealth, phần mềm hỗ trợ lâm sàng | profile `regulated`, ≥ T3, dữ liệu D3 |

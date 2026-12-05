@@ -2,7 +2,7 @@
 # Được kiểm tra bởi: bash .ai-sdlc/automation/validate-framework.sh --project (luật RULE-xxx, POL-007)
 # Định dạng: mỗi giá trị trên một dòng; danh sách dạng inline ["a", "b"].
 framework:
-  version: "0.3.0"          # phải khớp .ai-sdlc/VERSION (install.sh tự điền)
+  version: "0.4.0"          # phải khớp .ai-sdlc/VERSION (install.sh tự điền)
   root: ".ai-sdlc"
   customizations: []        # liệt kê điểm tuỳ biến (chỉ được siết chặt)
 
@@ -31,8 +31,8 @@ risk:
   contains_ai_component: false  # sản phẩm có thành phần AI/LLM? (CTL-015)
   regulated_domain: []          # ví dụ: finance, health, public-sector
 
-adapters: ["java-spring"]       # ≥1 stack adapter trong .ai-sdlc/adapters/ (vd. "node-typescript", "dotnet")
-domain_pack: ""                 # tuỳ chọn: banking | ecommerce | enterprise-legacy (.ai-sdlc/domain-packs/)
+adapters: ["java-spring"]       # ≥1 stack adapter: java-spring | node-typescript | dotnet | python | mobile
+domain_pack: ""                 # tuỳ chọn: banking | ecommerce | enterprise-legacy | public-sector | healthcare
 
 ai_tools:                       # chỉ công cụ trong Approved AI Tools Register
   - name: "Claude Code"
