@@ -14,8 +14,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0              # cần lịch sử để so hợp đồng adapter/pack với baseline
       - name: Validate structure, links, headers, secrets
         run: bash automation/validate-framework.sh
+      - name: Adapter/pack contract — no loosening vs baseline (ADR-0006, P10)
+        # Ngoại lệ có chủ đích: dòng "Allow-Loosening: ADR-NNNN" trong mô tả PR (hoặc commit message khi push);
+        # ADR phải tồn tại trong docs/adr/. Không dùng biến cố định của repo để tránh ngoại lệ thường trực.
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          HEAD_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          allow=$(printf '%s\n%s\n' "$PR_BODY" "$HEAD_MSG" | tr -d '\r' \
+            | sed -n 's/^Allow-Loosening:[[:space:]]*\(ADR-[0-9]\{4\}\)[[:space:]]*$/\1/p' | head -n 1)
+          AI_SDLC_ALLOW_LOOSENING="$allow" python3 -B automation/contract-check.py --baseline-ref "$BASE"
 
   self-tests:
     runs-on: ubuntu-latest

@@ -1,5 +1,6 @@
+contract_version: 1             # hợp đồng adapter v1 (ADR-0006) — đổi giá trị là breaking
 id: node-typescript
-version: 0.1.0
+version: 0.2.0
 stack: "TypeScript — React (frontend), NestJS (backend); npm/pnpm/yarn"
 commands:                       # dùng package manager của repo (lockfile quyết định)
   install: "npm ci   |   pnpm install --frozen-lockfile"

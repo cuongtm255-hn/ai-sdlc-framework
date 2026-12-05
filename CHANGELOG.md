@@ -2,6 +2,31 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo [SemVer](https://semver.org/).
 
+## [0.10.0] - 2026-12-05
+Chuẩn bị v1.0: ổn định hợp đồng Core/Adapter/Pack và bộ pilot. MINOR. **Chưa phải v1.0**: v1.0 cần ≥ 2 pilot thật và quyết định của Board ([adoption/pilot §5](adoption/pilot/README.md#5-tiêu-chí-thoát-để-phát-hành-v10)).
+### Added
+- [ADR-0006](docs/adr/0006-stable-contracts-v1.md) (Proposed):
+  - hợp đồng adapter/pack **v1** (khoá bắt buộc);
+  - giao diện công khai của Core;
+  - chính sách SemVer từ v1.0;
+  - tiêu chí phát hành v1.0.
+- `automation/contract-check.py` (thư viện chuẩn), chạy trong `validate-framework.sh`:
+  - Kiểm tra schema adapter.yaml/pack.yaml và file kèm theo.
+  - Với `--baseline-ref`/`--baseline-dir`: chặn xoá adapter/pack, bỏ `sensitive_paths`, hạ sàn pack, đổi `contract_version`, đổi nội dung mà không tăng version.
+  - Ngoại lệ chỉ khi có ADR (`Allow-Loosening: ADR-NNNN` trong mô tả PR).
+- CI `validate`: so hợp đồng với commit gốc của PR hoặc commit trước khi push (`fetch-depth: 0`).
+- `automation/tests/contract_test.py` (18 ca).
+- `run-tests.sh` §8: ma trận tương thích. Mỗi adapter ghép với một domain pack (sàn đọc từ pack.yaml, có thành phần AI) và chạy riêng không pack; tất cả phải cài và `validate --project` pass. Adapter/pack mới tự được thêm vào ma trận.
+- `adoption/pilot/README.md`: tiêu chí chọn dự án, mốc P0–P4, tiêu chí thành công S1–S8 đo được, friction log, tiêu chí thoát v1.0.
+- Template `pilot-report`.
+- Glossary: Contract version, Pilot (PLT).
+### Changed
+- Mọi `adapter.yaml`/`pack.yaml` thêm `contract_version: 1`, version 0.1.0 → 0.2.0. Không đổi nội dung kiểm soát.
+- README adapters/domain-packs mô tả hợp đồng v1. ADOPTION-GUIDE §6 thêm cam kết tương thích từ v1.0.
+### Impact cho dự án đang dùng v0.9.0
+- Không breaking. RULE-008/009 không đổi; dự án không phải sửa `project-profile.yaml`.
+- Tổ chức có adapter/pack nội bộ cần thêm `contract_version: 1` và đủ khoá bắt buộc nếu muốn chạy `contract-check.py`.
+
 ## [0.9.0] - 2026-12-05
 Đề xuất đóng các khoảng trống tuân thủ ưu tiên. MINOR. Mọi thay đổi chỉ **thêm** kiểm soát, nằm dưới [ADR-0005](docs/adr/0005-close-priority-compliance-gaps.md) ở trạng thái **Proposed**.
 ### Added

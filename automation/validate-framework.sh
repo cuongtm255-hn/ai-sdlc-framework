@@ -43,6 +43,7 @@ if [ "$mode" = "framework" ]; then
     automation/install.sh automation/check-pr-disclosure.sh automation/audit-summary.sh automation/install-conftest.sh
     automation/metrics.py automation/tests/metrics_test.py
     automation/compliance-check.py automation/tests/compliance_test.py governance/compliance/README.md
+    automation/contract-check.py automation/tests/contract_test.py adoption/pilot/README.md templates/pilot-report.template.md
     governance/policies/rego/ai_sdlc.rego governance/policies/rego/ai_sdlc_test.rego
     adoption/ADOPTION-GUIDE.md adoption/project-profile.template.yaml
     adoption/templates/CLAUDE.project.md adoption/project-kit/workflows/ai-sdlc.yml
@@ -130,6 +131,7 @@ if [ "$mode" = "framework" ]; then
   PYB=$(command -v python3 || command -v python)
   if [ -n "$PYB" ]; then
     "$PYB" -B automation/compliance-check.py || err "ma trận tuân thủ (governance/compliance) có lỗi"
+    "$PYB" -B automation/contract-check.py || err "hợp đồng adapter/domain pack (ADR-0006) có lỗi"
   else
     err "cần Python 3 để kiểm tra ma trận tuân thủ"
   fi

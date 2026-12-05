@@ -1,5 +1,6 @@
+contract_version: 1             # hợp đồng domain pack v1 (ADR-0006) — đổi giá trị là breaking
 id: ecommerce
-version: 0.1.0
+version: 0.2.0
 min_profile: standard
 min_project_tier: T2
 min_data_class_assumed: D2

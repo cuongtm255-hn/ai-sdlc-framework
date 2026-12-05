@@ -1,6 +1,6 @@
 # Hướng dẫn áp dụng framework vào dự án
 
-**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.5.0
+**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.10.0
 
 ## 1. Bố cục chuẩn tại dự án đích
 
@@ -53,6 +53,8 @@ Luôn **pin theo tag**; `project-profile.yaml` → `framework.version` phải kh
 - **Không sửa trong `.ai-sdlc/`** (sẽ mất khi nâng cấp). Ghi tuỳ biến trong `project-profile.yaml` → `framework.customizations` và tài liệu của dự án (`docs/`).
 
 ## 6. Nâng cấp framework
+Từ v1.0, giao diện công khai của Core (schema profile, ID POL/CTL/RULE/gate, bố cục `.ai-sdlc/`, hợp đồng adapter/pack v1) chỉ thay đổi breaking ở bản MAJOR ([ADR-0006](../docs/adr/0006-stable-contracts-v1.md)). Dự án tham gia pilot: xem [pilot/](pilot/README.md).
+
 1. Đọc CHANGELOG từ version hiện tại tới version mới; xác định breaking change (MAJOR).
 2. Trên branch: cập nhật `.ai-sdlc/` (mục 2) → chạy lại `install.sh` (chỉ thêm file mới) → so sánh `.claude/`, `.github/` với bản trong `.ai-sdlc/` và hợp nhất.
 3. Cập nhật `framework.version` trong profile; chạy validate `--project`.

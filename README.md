@@ -93,7 +93,7 @@ ai-sdlc-framework/
 ├── adapters/                  # STACK ADAPTERS: java-spring, node-typescript, dotnet, python, mobile
 ├── domain-packs/              # DOMAIN PACKS: banking, ecommerce, enterprise-legacy, public-sector, healthcare
 │
-├── adoption/                  # Hướng dẫn áp dụng, project-profile template, CLAUDE.md mẫu, workflow dự án
+├── adoption/                  # Hướng dẫn áp dụng, project-profile template, CLAUDE.md mẫu, workflow dự án, pilot/ (kế hoạch pilot v1.0)
 └── docs/                      # Tài liệu về chính framework, glossary, ADRs
 ```
 
@@ -153,7 +153,8 @@ Mọi thay đổi đi qua PR, cập nhật CHANGELOG và VERSION (SemVer). Xem [
 - [x] v0.7 — Ma trận tuân thủ theo điều khoản (**Draft**) cho NIST AI RMF và Luật BVDLCN 91/2025 + kiểm tra tự động
 - [x] v0.8 (v0.7 phần 2) — Ma trận **Draft** cho NIST SSDF, OWASP LLM 2025 + Agentic 2026, EU AI Act (sau Digital Omnibus), ISO/IEC 42001; GAP-010..019. Chờ Legal xác nhận; ISO/IEC 42001 cần đối chiếu bản chuẩn
 - [x] v0.9 — Đề xuất đóng GAP ưu tiên ([ADR-0005](docs/adr/0005-close-priority-compliance-gaps.md), Proposed): CTL-016..019 + template AI System Inventory, AI Impact Assessment (gồm hồ sơ DLCN, chuyển xuyên biên giới, FRIA), Data Card; thông báo pháp lý trong incident report; register thêm DLCN/exit plan/trần chi phí
-- [ ] v1.0 — Pilot trên ≥ 2 dự án khác stack & ngành, ổn định hợp đồng Core/Adapter
+- [x] v0.10 (chuẩn bị v1.0) — Hợp đồng Adapter/Pack v1 có `contract_version` + `contract-check.py` chặn nới lỏng so với bản trước trong CI; ma trận tương thích mọi adapter × pack; [kế hoạch pilot](adoption/pilot/README.md) + pilot report ([ADR-0006](docs/adr/0006-stable-contracts-v1.md), Proposed)
+- [ ] v1.0 — Pilot trên ≥ 2 dự án khác stack & ngành (cần dự án thật — tiêu chí thoát ở [adoption/pilot §5](adoption/pilot/README.md#5-tiêu-chí-thoát-để-phát-hành-v10))
 
 ## 9. Lưu ý quan trọng
 

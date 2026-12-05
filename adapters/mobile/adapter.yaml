@@ -1,5 +1,6 @@
+contract_version: 1             # hợp đồng adapter v1 (ADR-0006) — đổi giá trị là breaking
 id: mobile
-version: 0.1.0
+version: 0.2.0
 stack: "Android (Kotlin/Gradle), iOS (Swift/Xcode), đa nền tảng (Flutter, React Native)"
 commands:                       # chọn theo nền tảng của repo
   build: "./gradlew assembleDebug   |   xcodebuild build -scheme <App>   |   flutter build apk --debug   |   npx react-native build-android"

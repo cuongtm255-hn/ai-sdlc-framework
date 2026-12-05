@@ -3,7 +3,7 @@
 # Định dạng: nên viết mỗi giá trị trên một dòng, danh sách dạng inline ["a", "b"] — bắt buộc khi
 # chạy bằng engine bash (fallback); engine Conftest đọc được YAML đầy đủ (ADR-0004).
 framework:
-  version: "0.9.0"          # phải khớp .ai-sdlc/VERSION (install.sh tự điền)
+  version: "0.10.0"          # phải khớp .ai-sdlc/VERSION (install.sh tự điền)
   root: ".ai-sdlc"
   customizations: []        # liệt kê điểm tuỳ biến (chỉ được siết chặt)
 

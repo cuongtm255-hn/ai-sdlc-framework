@@ -1,6 +1,6 @@
 # Glossary
 
-**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.9.0
+**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.10.0
 
 | Thuật ngữ | Nghĩa |
 |---|---|
@@ -15,6 +15,7 @@
 | **Autonomy Level (A0–A4)** | Mức tự chủ được cấp cho AI agent |
 | **CAB** | Change Advisory Board — hội đồng phê duyệt thay đổi |
 | **Canary** | Chuỗi đánh dấu đặt trong ngữ cảnh bí mật; xuất hiện trong câu trả lời nghĩa là đã rò rỉ (eval prompt injection) |
+| **Contract version** | Phiên bản hợp đồng adapter/domain pack (`contract_version`, hiện là 1 — ADR-0006); đổi là breaking |
 | **Control (CTL)** | Biện pháp kiểm soát có ID, truy vết tới gate và bằng chứng |
 | **DAST** | Dynamic Application Security Testing — kiểm thử bảo mật khi ứng dụng chạy |
 | **Data class (D0–D4)** | Mức phân loại dữ liệu |
@@ -34,6 +35,7 @@
 | **Human-in-the-loop** | Con người duyệt/can thiệp trước khi output AI có hiệu lực |
 | **Kill-switch** | Cơ chế để con người dừng agent ngay lập tức |
 | **Mutation score** | Tỷ lệ lỗi cài vào code bị bộ test phát hiện; đo test có thực sự bắt lỗi |
+| **Pilot (PLT)** | Chạy thử framework trên dự án thật trước v1.0; báo cáo `PLT-<năm>-<số>` ([adoption/pilot](../adoption/pilot/README.md)) |
 | **Policy (POL)** | Chính sách có ID |
 | **Policy engine** | Công cụ thi hành Policy Rules (RULE-xxx) bằng máy: OPA/Conftest với luật Rego, fallback bash (POL-007, ADR-0004) |
 | **PRD** | Product Requirements Document |

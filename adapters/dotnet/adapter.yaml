@@ -1,5 +1,6 @@
+contract_version: 1             # hợp đồng adapter v1 (ADR-0006) — đổi giá trị là breaking
 id: dotnet
-version: 0.1.0
+version: 0.2.0
 stack: ".NET 8+ (SDK-style) và .NET Framework 4.x (legacy)"
 commands:
   build: "dotnet build -warnaserror   |   legacy: msbuild /p:Configuration=Release"

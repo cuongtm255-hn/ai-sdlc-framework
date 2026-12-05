@@ -29,7 +29,7 @@ Tệp này hướng dẫn Claude Code (và các AI agent khác) khi làm việc 
 | Prompt / eval | `prompts/`, `evals/` | Core |
 | Sub-agent / slash command / hook | `.claude/agents/` (đăng ký trong agent-contract.md §2), `.claude/commands/`, `.claude/hooks/` | Core |
 | Script | `automation/` | Core |
-| Hỗ trợ một stack công nghệ | `adapters/<id>/` (adapter.yaml, README.md, claude-rules.md) | Adapter |
+| Hỗ trợ một stack công nghệ | `adapters/<id>/` (adapter.yaml theo hợp đồng v1 — ADR-0006, README.md, claude-rules.md); đổi nội dung ⇒ tăng `version` | Adapter |
 | Kiểm soát theo ngành | `domain-packs/<id>/` (pack.yaml, README.md) | Domain Pack |
 | Hướng dẫn/mẫu cho dự án đích | `adoption/` | Adoption |
 | Quyết định thiết kế framework | `docs/adr/NNNN-<slug>.md` | Docs |
@@ -44,7 +44,7 @@ Tệp này hướng dẫn Claude Code (và các AI agent khác) khi làm việc 
 - **Ngắn gọn, kiểm chứng được:** ưu tiên bảng/checklist; mỗi yêu cầu có tiêu chí đạt/không đạt.
 - **Link tương đối**, anchor phải tồn tại (script kiểm tra).
 - **Thuật ngữ nhất quán** theo `docs/glossary.md`. Thuật ngữ mới → thêm vào glossary.
-- **Mã định danh:** POL (policy), CTL (control), RULE (luật tự động), G0–G7 (gate), RSK (rủi ro), AC (agent contract), DP-<PACK> (control của domain pack), GAP (khoảng trống tuân thủ), REV (biên bản Legal review), AIS (hệ thống AI trong sản phẩm), AIA (đánh giá tác động), DS (data card), AUR, WVR, REQ, PRM.
+- **Mã định danh:** POL (policy), CTL (control), RULE (luật tự động), G0–G7 (gate), RSK (rủi ro), AC (agent contract), DP-<PACK> (control của domain pack), GAP (khoảng trống tuân thủ), REV (biên bản Legal review), AIS (hệ thống AI trong sản phẩm), AIA (đánh giá tác động), DS (data card), PLT (pilot report), AUR, WVR, REQ, PRM.
 
 ## 5. Quy trình làm việc khi sửa framework
 
@@ -78,6 +78,7 @@ Tệp này hướng dẫn Claude Code (và các AI agent khác) khi làm việc 
 | Chạy eval | `python evals/<eval>/run.py …` (xem `evals/README.md`) |
 | Tóm tắt audit log của agent | `bash automation/audit-summary.sh [--session|--branch|--since]` |
 | Kiểm tra ma trận tuân thủ | `python automation/compliance-check.py` |
+| Kiểm tra hợp đồng adapter/pack (v1) | `python automation/contract-check.py [--baseline-ref <ref>]` |
 | Dashboard metrics (G6) | `python automation/metrics.py [--since … --until …]` → `docs/metrics/` |
 | Kiểm tra tiêu chí một gate | `/gate-check <G0..G7>` |
 | Tạo AI Usage Record | `/ai-record` |
@@ -88,5 +89,6 @@ Sub-agent (`.claude/agents/`, đăng ký ở `governance/policies/agent-contract
 ## 8. Việc chưa làm / cần xác nhận
 
 - Ánh xạ tuân thủ: ma trận theo điều khoản (Draft) cho NIST AI RMF, Luật 91/2025, NIST SSDF, OWASP LLM/Agentic, EU AI Act, ISO/IEC 42001 (`governance/compliance/`); Nghị định 356/2025 và EU AI Act chưa đối chiếu bản chính thức; danh mục ISO/IEC 42001 lấy từ nguồn thứ cấp; 19 khoảng trống GAP chờ AI Governance Board quyết định. Không đổi dòng nào sang `Legal-reviewed` — chỉ con người làm việc đó.
-- ADR-0002 (profile lite), ADR-0004 (policy engine Conftest) và ADR-0005 (CTL-016..019 đóng GAP ưu tiên; tiêu chí gate gắn nhãn "Đề xuất ADR-0005" chỉ là khuyến nghị) đang ở trạng thái Proposed — chờ AI Governance Board duyệt.
+- ADR-0002 (profile lite), ADR-0004 (policy engine Conftest) ADR-0006 (hợp đồng adapter/pack v1, tiêu chí phát hành v1.0) và ADR-0005 (CTL-016..019 đóng GAP ưu tiên; tiêu chí gate gắn nhãn "Đề xuất ADR-0005" chỉ là khuyến nghị) đang ở trạng thái Proposed — chờ AI Governance Board duyệt.
+- v1.0 cần ≥ 2 pilot thật ([adoption/pilot](adoption/pilot/README.md)); AI không được tự tuyên bố v1.0 hay điền kết luận pilot thay con người.
 - Dashboard metrics chưa tự đo rework, defect escape, SAST theo nhóm AI (cần dữ liệu tracker/scanner của dự án). Văn bản pháp lý trong domain pack public-sector/healthcare đều `TODO(verify)`.

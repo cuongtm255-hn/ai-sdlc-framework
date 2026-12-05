@@ -159,6 +159,32 @@ ENG=conftest CONFTEST=/nonexistent/conftest vcase FAIL "bắt buộc conftest nh
 # --- 6. compliance-check.py (ma trận tuân thủ) ------------------------------
 "$PY" -B -E -s "$HERE/compliance_test.py" && ok || bad "compliance_test.py fail (xem chi tiết ở trên)"
 
+# --- 7. contract-check.py (hợp đồng adapter/pack v1, ADR-0006) -------------
+"$PY" -B -E -s "$HERE/contract_test.py" && ok || bad "contract_test.py fail (xem chi tiết ở trên)"
+
+# --- 8. Ma trận tương thích: mọi adapter × mọi domain pack cài & validate được ----
+# Mỗi adapter ghép với một pack (vòng tròn) + một dự án không pack; profile điền theo sàn đọc từ pack.yaml.
+# Đây cũng là "pilot mô phỏng": hai tổ hợp khác stack & ngành phải chạy được trước khi pilot thật.
+echo "== Ma trận adapter × domain pack (--project) =="
+ENG=bash
+mapfile -t ADS < <(cd "$FW/adapters" && ls -d */ | tr -d /)
+mapfile -t PKS < <(cd "$FW/domain-packs" && ls -d */ | tr -d /)
+i=0
+for ad in "${ADS[@]}"; do
+  pk=${PKS[$(( i % ${#PKS[@]} ))]}; i=$((i+1))
+  pf="$FW/domain-packs/$pk/pack.yaml"
+  minp=$(sed -n 's/^min_profile:[[:space:]]*\([a-z]*\).*/\1/p' "$pf")
+  mint=$(sed -n 's/^min_project_tier:[[:space:]]*T\([1-4]\).*/\1/p' "$pf")
+  mind=$(sed -n 's/^min_data_class_assumed:[[:space:]]*D\([0-3]\).*/\1/p' "$pf")
+  tier=$mint; prof=$minp
+  [ "$prof" = lite ] && prof=standard
+  [ "$tier" -ge 3 ] && prof=regulated
+  aut=A3; [ "$tier" -ge 3 ] && aut=A2; [ "$tier" -ge 4 ] && aut=A1
+  vcase PASS "$ad + $pk ($prof, T$tier, D$mind, AI component)" "" \
+    "s/adapters: \[\"java-spring\"\]/adapters: [\"$ad\"]/; s/domain_pack: \"\"/domain_pack: \"$pk\"/; s/profile: \"standard\"/profile: \"$prof\"/; s/project_tier: \"T2\"/project_tier: \"T$tier\"/; s/max_data_class: \"D1\"/max_data_class: \"D$mind\"/; s/max_autonomy: \"A3\"/max_autonomy: \"$aut\"/; s/contains_ai_component: false/contains_ai_component: true/"
+  vcase PASS "$ad không pack" "" "s/adapters: \[\"java-spring\"\]/adapters: [\"$ad\"]/"
+done
+
 find "$tmp" -mindepth 1 -delete 2>/dev/null; rmdir "$tmp" 2>/dev/null
 echo "pass=$pass fail=$failn"
 if [ $failn -eq 0 ]; then echo "✔ OK"; else echo "✘ Có lỗi"; fi
