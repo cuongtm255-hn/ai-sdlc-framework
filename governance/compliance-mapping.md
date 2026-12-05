@@ -1,8 +1,8 @@
 # Compliance Mapping
 
-**Owner:** Compliance / Legal · **Trạng thái:** Draft — *chỉ dẫn, chưa được Legal xác nhận* · **Version:** 0.7.0
+**Owner:** Compliance / Legal · **Trạng thái:** Draft — *chỉ dẫn, chưa được Legal xác nhận* · **Version:** 0.8.0
 
-> ⚠️ Bảng dưới liên hệ **ở mức chủ đề** giữa chuẩn/regulation và control của framework. Ma trận **theo từng điều khoản** (bản Draft) có ở [compliance/](compliance/README.md) cho NIST AI RMF và Luật Bảo vệ dữ liệu cá nhân 2025; các khung còn lại chưa có; mọi điểm `TODO(verify)` phải được Compliance/Legal xác nhận (theo khu vực pháp lý & ngành) trước khi dùng làm bằng chứng audit chính thức.
+> ⚠️ Bảng dưới liên hệ **ở mức chủ đề** giữa chuẩn/regulation và control của framework. Ma trận **theo từng điều khoản** (bản Draft) có ở [compliance/](compliance/README.md) cho NIST AI RMF, Luật Bảo vệ dữ liệu cá nhân 2025, NIST SSDF, OWASP LLM/Agentic, EU AI Act và ISO/IEC 42001; mọi điểm `TODO(verify)` phải được Compliance/Legal xác nhận (theo khu vực pháp lý & ngành) trước khi dùng làm bằng chứng audit chính thức.
 
 Phân biệt hai đối tượng điều chỉnh:
 - **(Q) Quy trình** — việc *dùng AI để phát triển* phần mềm (mọi dự án).
@@ -12,13 +12,13 @@ Phân biệt hai đối tượng điều chỉnh:
 
 | Khung | Đối tượng | Control framework liên quan |
 |---|---|---|
-| ISO/IEC 42001 (AI Management System) | Q + S | POL-001, RACI, risk register, audit, cải tiến liên tục, tài liệu hoá sử dụng AI (CTL-006) |
+| ISO/IEC 42001 (AI Management System) | Q + S | POL-001, RACI, risk register, audit, cải tiến liên tục, tài liệu hoá sử dụng AI (CTL-006). Ma trận điều 4–10 + Annex A (danh mục `TODO(verify)`): [compliance/iso-iec-42001.md](compliance/iso-iec-42001.md) |
 | NIST AI RMF 1.0 (Govern, Map, Measure, Manage) | Q + S | Govern → `governance/`; Map → G0 & risk tiering; Measure → `evals/`, metrics; Manage → G5–G6, incident. Ma trận 72 subcategory: [compliance/nist-ai-rmf.md](compliance/nist-ai-rmf.md) |
-| EU AI Act | **Chủ yếu S** | Phân loại rủi ro hệ thống AI của sản phẩm (risk-tiering §3) → CTL-015; minh bạch với người dùng cuối và giám sát con người trong sản phẩm → CTL-015, NFR ở G1, evals ở G4. POL-104 (disclosure nội bộ) **không** thay thế nghĩa vụ minh bạch của Act. `TODO(verify)` phạm vi áp dụng (thị trường EU), vai trò provider/deployer, mốc hiệu lực |
+| EU AI Act | **Chủ yếu S** | Phân loại rủi ro hệ thống AI của sản phẩm (risk-tiering §3) → CTL-015; minh bạch với người dùng cuối và giám sát con người trong sản phẩm → CTL-015, NFR ở G1, evals ở G4. POL-104 (disclosure nội bộ) **không** thay thế nghĩa vụ minh bạch của Act. Đã sửa bởi Regulation (EU) 2026/1744 (lùi mốc high-risk). Ma trận theo điều: [compliance/eu-ai-act.md](compliance/eu-ai-act.md) (`TODO(verify)` với Official Journal) |
 | ISO/IEC 27001 / 27002 | Q + S | Data classification, least privilege, secret scan, incident, retention |
-| NIST SP 800-218 (SSDF) | Q | Giai đoạn 02–05, SAST/DAST, SCA, review, threat model |
+| NIST SP 800-218 (SSDF) | Q | Giai đoạn 02–05, SAST/DAST, SCA, review, threat model. Ma trận 42 task: [compliance/nist-ssdf.md](compliance/nist-ssdf.md) |
 | ISO/IEC/IEEE 12207 | Q | Khung 8 giai đoạn `lifecycle/` |
-| OWASP Top 10 for LLM Applications | S (và agent trong Q) | RSK-005, threat model TM-001..005, evals an toàn, `security-reviewer` |
+| OWASP Top 10 for LLM Applications (2025) + Agentic Applications (2026) | S (và agent trong Q) | RSK-005, threat model TM-001..005, evals an toàn, `security-reviewer`. Ma trận: [compliance/owasp-llm-agentic.md](compliance/owasp-llm-agentic.md) |
 | SOC 2 (Trust Services Criteria) | Q + S | Change management G5, giám sát G6, bằng chứng audit |
 | GDPR | Q + S | Data classification, DPO, privacy impact, residency. `TODO(verify)` khi xử lý dữ liệu người ở EU |
 
@@ -56,7 +56,7 @@ Phân biệt hai đối tượng điều chỉnh:
 
 ## 4. Việc cần xác nhận
 - [ ] Legal xác nhận luật/regulation áp dụng theo thị trường mục tiêu (EU, Việt Nam, khác).
-- [ ] Map chi tiết tới điều khoản/Annex: **đã có bản Draft** cho NIST AI RMF và Luật 91/2025 ([compliance/](compliance/README.md)) — chờ Legal xác nhận; còn ISO/IEC 42001, EU AI Act, OWASP LLM, SSDF, luật VN khác.
-- [ ] AI Governance Board quyết định xử lý các khoảng trống GAP-001..009 ([compliance/README §4](compliance/README.md#4-khoảng-trống-gap)).
+- [ ] Map chi tiết tới điều khoản/Annex: **đã có bản Draft** cho NIST AI RMF, Luật 91/2025, SSDF, OWASP LLM/Agentic, EU AI Act, ISO/IEC 42001 ([compliance/](compliance/README.md)) — chờ Legal xác nhận; ISO/IEC 42001 cần người có bản chuẩn đối chiếu danh mục; còn luật VN khác, GDPR.
+- [ ] AI Governance Board quyết định xử lý các khoảng trống GAP-001..019 ([compliance/README §4](compliance/README.md#4-khoảng-trống-gap)).
 - [ ] Thời hạn lưu giữ bằng chứng theo luật & hợp đồng (POL-111).
 - [ ] Với khu vực công: xác định cấp độ an toàn hệ thống thông tin và yêu cầu kèm theo.

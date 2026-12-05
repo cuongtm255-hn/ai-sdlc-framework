@@ -1,6 +1,6 @@
 # Glossary
 
-**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.7.0
+**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.8.0
 
 | Thuật ngữ | Nghĩa |
 |---|---|
@@ -22,9 +22,11 @@
 | **Đáng kể (significant)** | Mức đóng góp của AI kích hoạt yêu cầu AUR — định nghĩa ở POL-104 §3 |
 | **Eval** | Bài đánh giá có ngưỡng đạt cho output của AI |
 | **Evidence** | Bằng chứng tuân thủ truy vết được |
+| **FRIA** | Fundamental Rights Impact Assessment — đánh giá tác động tới quyền cơ bản mà một số deployer hệ thống AI rủi ro cao phải làm theo EU AI Act Art. 27 (GAP-017) |
 | **Framework root** | Nơi chứa framework: `.ai-sdlc/` ở dự án đích, thư mục gốc ở repo framework |
 | **GAP** | Khoảng trống tuân thủ: điều khoản chưa có control đáp ứng (`GAP-NNN`, governance/compliance/README §4) |
 | **Gate (G0–G7)** | Cổng chất lượng có người duyệt giữa các giai đoạn |
+| **GPAI** | General-Purpose AI model — mô hình AI đa dụng theo EU AI Act (Chương V); nghĩa vụ thuộc provider của mô hình |
 | **Hallucination** | AI tạo ra thông tin sai nhưng trông hợp lý (API, thư viện, điều khoản không tồn tại) |
 | **Human-in-the-loop** | Con người duyệt/can thiệp trước khi output AI có hiệu lực |
 | **Kill-switch** | Cơ chế để con người dừng agent ngay lập tức |
@@ -43,5 +45,7 @@
 | **SAST** | Static Application Security Testing — phân tích mã nguồn tĩnh |
 | **SBOM** | Software Bill of Materials |
 | **SCA** | Software Composition Analysis — quét dependency, lỗ hổng, license |
+| **SoA** | Statement of Applicability — tuyên bố áp dụng control Annex A theo ISO/IEC 42001 (6.1.3); ma trận `iso-iec-42001.md` là khung soạn, chưa phải SoA chính thức |
+| **SSDF** | Secure Software Development Framework — NIST SP 800-218 (PO, PS, PW, RV) |
 | **SoD** | Segregation of Duties — tách biệt nhiệm vụ |
 | **Waiver (WVR)** | Ngoại lệ có thời hạn, có người duyệt & biện pháp bù trừ |

@@ -2,6 +2,21 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo [SemVer](https://semver.org/).
 
+## [0.8.0] - 2026-12-05
+Hạng mục "v0.7 phần 2" của roadmap: ma trận theo điều khoản cho các khung còn lại. MINOR vì chỉ thêm tài liệu/kiểm tra tương thích; **mọi dòng ở trạng thái Draft**.
+### Added
+- Ma trận **NIST SP 800-218 SSDF v1.1**: 42 task đang hiệu lực (bỏ các task "Moved to"), trích trực tiếp từ PDF chính thức (18 Đủ · 18 Một phần · 5 Khoảng trống · 1 Ngoài phạm vi).
+- Ma trận **OWASP Top 10 for LLM Applications 2025** + **Top 10 for Agentic Applications 2026** (7 Đủ · 11 Một phần · 2 Khoảng trống), kèm bảng đối chiếu mã sang LLM Top 10 bản 2026.
+- Ma trận **EU AI Act** (Regulation (EU) 2024/1689, đã sửa bởi Regulation (EU) 2026/1744 — Digital Omnibus): đủ Art. 1–113 + 4a, 60a, 75a–75d, bảng mốc áp dụng sau Omnibus. `TODO(verify)` với Official Journal.
+- Ma trận **ISO/IEC 42001:2023**: điều 4–10 + 38 control Annex A. Danh mục lấy từ nguồn thứ cấp (bản chuẩn có bản quyền) → `TODO(verify)` toàn bộ.
+- GAP-010..019: công bố lỗ hổng, toàn vẹn bản phát hành, cấu hình an toàn mặc định, giới hạn tiêu thụ LLM, RAG/vector store, hồ sơ high-risk EU AI Act, báo cáo sự cố nghiêm trọng EU AI Act, đánh giá tác động hệ thống AI, quản trị dữ liệu cho AI, danh tính/quyền của agent.
+- `compliance-check.py`: cho phép nhiều marker `completeness` trong một file; thêm `nist-ssdf-1.1`, `owasp-llm-2025`, `owasp-agentic-2026`, `eu-ai-act` (hỗ trợ dải `Art. 28–39`, `Art. 75a–75d`), `iso-42001-clauses`, `iso-42001-annex-a`; báo mã lạ cho mọi khung liệt kê được. `compliance_test.py` thêm 11 ca lỗi.
+- Glossary: FRIA, GPAI, SoA, SSDF.
+### Impact cho dự án đang dùng v0.7.0
+- Không breaking (không đổi policy/gate/rule).
+- Dự án phục vụ thị trường EU nên cùng Legal xác định vai trò provider/deployer và nhóm rủi ro ngay. Lưu ý **Art. 50** (minh bạch) đã áp dụng từ 02/08/2026, và **Art. 18** yêu cầu lưu tài liệu 10 năm, dài hơn mức mặc định 3 năm của POL-111.
+- Dự án có LLM/agent trong sản phẩm nên xem GAP-013 (giới hạn tiêu thụ) và GAP-014 (RAG).
+
 ## [0.7.0] - 2026-12-05
 Bắt đầu hạng mục roadmap "bản đồ tuân thủ theo điều khoản". MINOR vì thêm tài liệu/công cụ tương thích; **mọi ma trận ở trạng thái Draft**, chưa được Legal xác nhận.
 ### Added

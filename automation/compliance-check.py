@@ -9,7 +9,10 @@ Kiểm tra:
   - mọi ID trong cột Control tồn tại trong framework (CTL, POL, RULE, DP, AC, RSK, GAP, G0–G7)
   - "Đủ"/"Một phần" có ít nhất một control; "Khoảng trống" có GAP-xxx
   - "Legal-reviewed (REV-YYYY-NNN)" phải có biên bản <dir>/reviews/REV-YYYY-NNN.md
-  - ma trận khai báo <!-- completeness: ... --> phải đủ điều khoản (NIST AI RMF: 72; Luật 91/2025: Điều 1–39)
+  - ma trận khai báo <!-- completeness: ... --> (có thể nhiều) phải đủ điều khoản và không có mã lạ:
+    nist-ai-rmf-1.0 (72) · vn-91-2025 (Điều 1–39) · nist-ssdf-1.1 (42 task) · owasp-llm-2025 (LLM01–10)
+    owasp-agentic-2026 (ASI01–10) · eu-ai-act (Art. 1–113 + 4a, 60a, 75a–d; cho phép dải "Art. 28–39", "Art. 75a–75d")
+    iso-42001-clauses (4.1–10.2) · iso-42001-annex-a (38 control)
 Exit: 0 đạt · 1 có lỗi.
 """
 import argparse
@@ -32,8 +35,68 @@ NIST_COUNTS = {
 }
 
 
+SSDF_TASKS = {  # NIST SP 800-218 v1.1, Table 1 — 42 task (PW.3.x, PW.4.3, PW.4.5, PW.5.2 đã "Moved to")
+    "PO": {1: 3, 2: 3, 3: 3, 4: 2, 5: 2},
+    "PS": {1: 1, 2: 1, 3: 2},
+    "PW": {1: 3, 2: 1, 4: [1, 2, 4], 5: 1, 6: 2, 7: 2, 8: 2, 9: 2},
+    "RV": {1: 3, 2: 2, 3: 4},
+}
+# ISO/IEC 42001:2023 — TODO(verify) với bản chính thức (bản quyền ISO; danh sách lấy từ nguồn thứ cấp)
+ISO42001_ANNEX_A = {2: [2, 3, 4], 3: [2, 3], 4: [2, 3, 4, 5, 6], 5: [2, 3, 4, 5],
+                    6: ["1.2", "1.3", "2.2", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8"],
+                    7: [2, 3, 4, 5, 6], 8: [2, 3, 4, 5], 9: [2, 3, 4], 10: [2, 3, 4]}
+ISO42001_CLAUSES = ["4.1", "4.2", "4.3", "4.4", "5.1", "5.2", "5.3", "6.1.1", "6.1.2", "6.1.3", "6.1.4",
+                    "6.2", "6.3", "7.1", "7.2", "7.3", "7.4", "7.5", "8.1", "8.2", "8.3", "8.4",
+                    "9.1", "9.2", "9.3", "10.1", "10.2"]
+# EU AI Act — Regulation (EU) 2024/1689, đã sửa bởi Regulation (EU) 2026/1744 (thêm 4a, 60a, 75a–75d)
+EU_AI_ACT_ARTICLES = {str(n) for n in range(1, 114)} | {"4a", "60a", "75a", "75b", "75c", "75d"}
+EU_ART_RE = re.compile(r"^Art\. (\d+)([a-z]?)(?:\(\d+\))?(?:–(\d+)([a-z]?))?$")
+
+
 def expected_nist():
     return {f"{fn} {c}.{s}" for fn, cats in NIST_COUNTS.items() for c, n in cats.items() for s in range(1, n + 1)}
+
+
+def expected_ssdf():
+    out = set()
+    for grp, practices in SSDF_TASKS.items():
+        for p, n in practices.items():
+            for t in (n if isinstance(n, list) else range(1, n + 1)):
+                out.add(f"{grp}.{p}.{t}")
+    return out
+
+
+def eu_articles(code):
+    m = EU_ART_RE.match(code)
+    if not m:
+        return None
+    start, letter, end, end_letter = m.groups()
+    if not end:
+        return {start + letter}
+    if letter or end_letter:  # dải chữ trong cùng một điều, vd. "Art. 75a–75d"
+        if start != end or not (letter and end_letter) or letter > end_letter:
+            return None
+        return {start + chr(c) for c in range(ord(letter), ord(end_letter) + 1)}
+    return {str(n) for n in range(int(start), int(end) + 1)} if int(start) < int(end) else None
+
+
+# marker → (tập điều khoản bắt buộc, hàm code → tập khoá hoặc None, nhãn khi thiếu, có cấm mã lạ không)
+COMPLETENESS = {
+    "nist-ai-rmf-1.0": (expected_nist(), lambda c: {c}, "subcategory NIST", True),
+    "vn-91-2025": ({str(n) for n in range(1, 40)},
+                   lambda c: {m.group(1)} if (m := re.match(r"^Đ(\d+)(?:\.|$)", c)) else None, "Điều", False),
+    "nist-ssdf-1.1": (expected_ssdf(), lambda c: {c}, "task SSDF", True),
+    "owasp-llm-2025": ({f"LLM{n:02d}" for n in range(1, 11)}, lambda c: {c}, "mục OWASP LLM 2025", True),
+    "owasp-agentic-2026": ({f"ASI{n:02d}" for n in range(1, 11)}, lambda c: {c}, "mục OWASP Agentic 2026", True),
+    "eu-ai-act": (EU_AI_ACT_ARTICLES, eu_articles, "Article EU AI Act", True),
+    "iso-42001-annex-a": ({f"A.{a}.{c}" for a, cs in ISO42001_ANNEX_A.items() for c in cs},
+                          lambda c: {c}, "control Annex A ISO/IEC 42001", True),
+    "iso-42001-clauses": (set(ISO42001_CLAUSES), lambda c: {c}, "điều khoản ISO/IEC 42001", True),
+}
+
+
+def sort_key(k):
+    return [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", k)]
 
 
 def read(path):
@@ -67,8 +130,7 @@ def split_row(line):
 def check_file(path, ids, gaps, review_dir, errors, stats):
     name = os.path.basename(path)
     text = read(path)
-    m = re.search(r"<!--\s*completeness:\s*([\w.-]+)\s*-->", text)
-    completeness = m.group(1) if m else None
+    markers = re.findall(r"<!--\s*completeness:\s*([\w.-]+)\s*-->", text)
     codes, lines = set(), text.splitlines()
     i = 0
     used_gaps = set()
@@ -122,20 +184,26 @@ def check_file(path, ids, gaps, review_dir, errors, stats):
             continue
         i += 1
 
-    if completeness == "nist-ai-rmf-1.0":
-        exp = expected_nist()
-        missing, extra = sorted(exp - codes), sorted(codes - exp)
+    known = [mk for mk in markers if mk in COMPLETENESS]
+    for mk in markers:
+        if mk not in COMPLETENESS:
+            errors.append(f"{name}: completeness '{mk}' không được hỗ trợ")
+    claimed = set()
+    for mk in known:
+        exp, keyfn, label, strict = COMPLETENESS[mk]
+        covered = set()
+        for c in codes:
+            k = keyfn(c)
+            if k and k <= exp:
+                covered |= k
+                claimed.add(c)
+        missing = sorted(exp - covered, key=sort_key)
         if missing:
-            errors.append(f"{name}: thiếu subcategory NIST: {', '.join(missing)}")
+            errors.append(f"{name}: thiếu {label}: {', '.join(missing)}")
+    if any(COMPLETENESS[mk][3] for mk in known):
+        extra = sorted(codes - claimed, key=sort_key)
         if extra:
-            errors.append(f"{name}: mã không thuộc NIST AI RMF 1.0: {', '.join(extra)}")
-    elif completeness == "vn-91-2025":
-        arts = {int(mm.group(1)) for c in codes for mm in [re.match(r"^Đ(\d+)(?:\.|$)", c)] if mm}
-        missing = sorted(set(range(1, 40)) - arts)
-        if missing:
-            errors.append(f"{name}: thiếu Điều {', '.join(map(str, missing))} của Luật 91/2025/QH15")
-    elif completeness:
-        errors.append(f"{name}: completeness '{completeness}' không được hỗ trợ")
+            errors.append(f"{name}: mã không thuộc văn bản đã khai báo ({', '.join(known)}): {', '.join(extra)}")
     return used_gaps
 
 

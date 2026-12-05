@@ -1,6 +1,6 @@
 # Ma trận tuân thủ theo điều khoản
 
-**Owner:** Compliance / Legal · **Trạng thái:** Draft — *chưa được Legal xác nhận* · **Version:** 0.7.0
+**Owner:** Compliance / Legal · **Trạng thái:** Draft — *chưa được Legal xác nhận* · **Version:** 0.8.0
 
 Thư mục này ánh xạ **từng điều khoản** của chuẩn/văn bản pháp luật tới control của framework, bổ sung cho bảng mức chủ đề ở [compliance-mapping.md](../compliance-mapping.md). Mọi dòng do người soạn (kể cả AI) tạo ra đều ở trạng thái **Draft** cho tới khi Legal/Compliance xác nhận bằng biên bản ([compliance-review template](../../templates/compliance-review.template.md)). Ma trận là **chỉ dẫn**, không phải ý kiến pháp lý.
 
@@ -10,8 +10,12 @@ Thư mục này ánh xạ **từng điều khoản** của chuẩn/văn bản ph
 |---|---|---|---|
 | [nist-ai-rmf.md](nist-ai-rmf.md) | NIST AI RMF 1.0 (NIST AI 100-1), 72 subcategory | Bản PDF chính thức NIST AI 100-1 + AI RMF Playbook | Draft |
 | [vn-bvdlcn-2025.md](vn-bvdlcn-2025.md) | Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 (39 điều); Nghị định 356/2025/NĐ-CP | Luật: bản PDF chính thức trên Cổng TTĐT Chính phủ. Nghị định: **chưa** đối chiếu bản chính thức — `TODO(verify)` | Draft |
+| [nist-ssdf.md](nist-ssdf.md) | NIST SP 800-218 SSDF v1.1, 19 practice / 42 task | Bản PDF chính thức NIST SP 800-218 (Table 1) | Draft |
+| [owasp-llm-agentic.md](owasp-llm-agentic.md) | OWASP Top 10 for LLM Applications 2025 + OWASP Top 10 for Agentic Applications 2026 | Trang chính thức genai.owasp.org (danh mục); nội dung từng mục: `TODO(verify)` | Draft |
+| [eu-ai-act.md](eu-ai-act.md) | EU AI Act — Regulation (EU) 2024/1689, đã sửa bởi Regulation (EU) 2026/1744 (Digital Omnibus) | AI Act Explorer (artificialintelligenceact.eu) — **chưa** đối chiếu Official Journal: `TODO(verify)` | Draft |
+| [iso-iec-42001.md](iso-iec-42001.md) | ISO/IEC 42001:2023 — điều 4–10 và Annex A (38 control) | **Nguồn thứ cấp** (bản chuẩn có bản quyền, chưa có bản chính thức để đối chiếu): `TODO(verify)` toàn bộ | Draft |
 
-Kế tiếp (chưa làm): ISO/IEC 42001 Annex A, EU AI Act, OWASP LLM Top 10, NIST SSDF, Luật An ninh mạng, Luật Công nghiệp công nghệ số.
+Kế tiếp (chưa làm): Luật An ninh mạng, Luật Công nghiệp công nghệ số, GDPR, SP 800-218A (hồ sơ GenAI của SSDF).
 
 ## 2. Định dạng dòng
 
@@ -27,7 +31,7 @@ Mỗi ma trận có bảng với đúng 7 cột:
 | **Mức** | `Đủ` · `Một phần` · `Khoảng trống` (bắt buộc có `GAP-xxx`) · `Ngoài phạm vi` (nghĩa vụ của tổ chức/Nhà nước, framework không thay thế) |
 | **Xác nhận** | `Draft` hoặc `Legal-reviewed (REV-YYYY-NNN)` — chỉ con người (Legal/Compliance) được đổi sang `Legal-reviewed`, kèm biên bản trong `reviews/` |
 
-Kiểm tra tự động: `python automation/compliance-check.py` (chạy trong `validate-framework.sh`) — ID tồn tại, giá trị cột hợp lệ, `Khoảng trống` có GAP, `Legal-reviewed` có biên bản, ma trận NIST đủ 72 subcategory, ma trận Luật 91 đủ Điều 1–39.
+Kiểm tra tự động: `python automation/compliance-check.py` (chạy trong `validate-framework.sh`) — ID tồn tại, giá trị cột hợp lệ, `Khoảng trống` có GAP, `Legal-reviewed` có biên bản, mỗi ma trận khai báo `<!-- completeness: ... -->` phải đủ điều khoản của văn bản và không có mã lạ (NIST AI RMF 72 subcategory, Luật 91 Điều 1–39, SSDF 42 task, OWASP LLM/Agentic 10+10 mục, EU AI Act Art. 1–113 + điều chèn, ISO/IEC 42001 điều 4–10 + 38 control).
 
 ## 3. Quy trình xác nhận
 1. Người soạn (Compliance analyst, có thể dùng AI hỗ trợ — POL-104) cập nhật ma trận, giữ `Draft`, ghi `TODO(verify)` ở chỗ chưa chắc.
@@ -50,3 +54,13 @@ Kiểm tra tự động: `python automation/compliance-check.py` (chạy trong `
 | GAP-007 | Chưa bắt buộc **kế hoạch dự phòng/thoát** khi công cụ, model hoặc dữ liệu AI bên thứ ba lỗi hoặc ngừng | NIST GOVERN 6.2 | Thêm mục exit/contingency plan vào Approved AI Tools Register và risk assessment |
 | GAP-008 | Chưa đánh giá **tác động môi trường** của huấn luyện/vận hành AI | NIST MEASURE 2.12 | Tuỳ chọn; ghi nhận là ngoài phạm vi nếu tổ chức không có yêu cầu |
 | GAP-009 | Chưa có hướng dẫn **người được kiểm tra độc lập** (ngoài đội dự án) tham gia đánh giá rủi ro định kỳ | NIST MEASURE 1.3 | Cho T3/T4: reviewer độc lập ở G2/G4 (có thể là `security-reviewer` + người ngoài nhóm) |
+| GAP-010 | Chưa có **chính sách tiếp nhận và công bố lỗ hổng** (VDP, đầu mối bảo mật, quy trình xử lý báo cáo từ bên ngoài) cho phần mềm đã phát hành | SSDF RV.1.1, RV.1.3 | Thêm mục VDP vào lifecycle 06 và tiêu chí G5 cho sản phẩm phát hành ra ngoài |
+| GAP-011 | Chưa bắt buộc **toàn vẹn bản phát hành**: ký số/hash cho người nhận kiểm tra, lưu trữ bản phát hành và dữ liệu nguồn gốc (provenance) — G5 mới có SBOM | SSDF PS.2.1, PS.3.1, PS.3.2 | Thêm tiêu chí ký/hash + lưu trữ release vào G5; adapter nêu công cụ ký theo stack |
+| GAP-012 | Chưa có **cấu hình an toàn mặc định** (secure baseline) cho sản phẩm và cấu hình build/compiler an toàn được duyệt | SSDF PW.6.1, PW.6.2, PW.9.1, PW.9.2 | Adapter khai báo cờ build an toàn và baseline cấu hình; kiểm tra ở G2/G3 |
+| GAP-013 | Chưa giới hạn **tiêu thụ tài nguyên** của LLM: rate limit, quota, trần chi phí cho tính năng AI trong sản phẩm và cho agent trong SDLC | OWASP LLM10 | NFR bắt buộc ở G1 cho `contains_ai_component`; trần chi phí/phiên trong Approved AI Tools Register |
+| GAP-014 | Chưa có yêu cầu riêng cho **RAG / vector store**: phân quyền theo người dùng khi truy xuất, cô lập tenant, kiểm soát nguồn dữ liệu được nhúng | OWASP LLM08 | Thêm mối đe doạ TM-006 vào threat-model template; tiêu chí G2 khi dùng RAG |
+| GAP-015 | Chưa có **bộ hồ sơ tuân thủ cho hệ thống AI rủi ro cao** theo EU AI Act: hệ thống quản lý chất lượng, tài liệu kỹ thuật (Annex IV), đánh giá sự phù hợp, tuyên bố EU, CE, đăng ký | EU AI Act Art. 8, 11, 16–17, 43, 47–49; ISO/IEC 42001 A.6.2.7 | Domain/regulatory pack "eu-ai-act-high-risk" (chỉ thêm kiểm soát, P10) khi Legal xác định sản phẩm là high-risk |
+| GAP-016 | Chưa có **kế hoạch giám sát sau khi đưa ra thị trường** và **báo cáo sự cố nghiêm trọng** cho cơ quan giám sát thị trường theo EU AI Act (khác báo nội bộ 24h của POL-109) | EU AI Act Art. 20, 72, 73; ISO/IEC 42001 A.8.4 | Gộp với GAP-002 thành một bước "thông báo pháp lý" trong incident report, thời hạn theo luật áp dụng (`TODO(verify)`) |
+| GAP-017 | Chưa có **đánh giá tác động của hệ thống AI** tới cá nhân, nhóm người và xã hội (khác risk assessment dự án và ĐGTĐ xử lý DLCN) | ISO/IEC 42001 6.1.4, 8.4, A.5.2–A.5.5; EU AI Act Art. 27 (FRIA) | Template AI impact assessment, bắt buộc ở G1/G2 cho sản phẩm có AI tác động tới con người |
+| GAP-018 | Chưa quản trị **dữ liệu dùng cho AI** (huấn luyện, tinh chỉnh, đánh giá, RAG, bộ nhớ agent): nguồn thu thập, chất lượng, nguồn gốc, chuẩn bị, chống đầu độc | ISO/IEC 42001 A.7.2–A.7.6; EU AI Act Art. 10; OWASP LLM04, ASI06 | Thêm "data card" cho mỗi tập dữ liệu AI vào G2/G4; liên kết data classification |
+| GAP-019 | Agent chưa có **danh tính và quyền riêng**: chạy bằng credential của người dùng, chưa có token ngắn hạn theo tác vụ, chưa kiểm soát trao đổi giữa các agent | OWASP ASI03, ASI07 | Mở rộng Agent Contract (AC-2/AC-9): credential riêng, tối thiểu quyền, hết hạn theo phiên; ghi vào audit log |

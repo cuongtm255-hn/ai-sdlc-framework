@@ -72,7 +72,7 @@ def main():
     mutate(NIST, "| MAP 1.3 |", "| MAP 1.2 |", "Mã 'MAP 1.2' bị trùng")
     # xoá một dòng NIST → thiếu subcategory
     mutate(NIST, "| MEASURE 2.12 |", "| MEASURE 9.9 |", "thiếu subcategory NIST: MEASURE 2.12")
-    mutate(VN, "| Đ5 |", "| Đ50 |", "thiếu Điều 5")
+    mutate(VN, "| Đ5 |", "| Đ50 |", "thiếu Điều: 5")
     # Legal-reviewed: thiếu biên bản → lỗi; có biên bản → đạt; AI không thể "tự xác nhận" bằng chữ tuỳ ý
     last = "| Một phần | Draft |\n\n## MAP"
     reviewed = "| Một phần | Legal-reviewed (REV-2026-001) |\n\n## MAP"
@@ -80,6 +80,19 @@ def main():
     mutate(NIST, last, reviewed, None, review="REV-2026-001.md")
     mutate(NIST, last, "| Một phần | Approved |\n\n## MAP", "Xác nhận 'Approved' không hợp lệ")
     mutate(NIST, "| Mã | Yêu cầu (tóm tắt) | Q/S | Control |", "| Mã | Yêu cầu | Q/S | Control |", "phải có đúng các cột")
+    # completeness của các khung v0.8
+    SSDF, OWASP, EU, ISO = "nist-ssdf.md", "owasp-llm-agentic.md", "eu-ai-act.md", "iso-iec-42001.md"
+    mutate(SSDF, "| PW.9.2 |", "| PW.3.1 |", "thiếu task SSDF: PW.9.2")  # task "Moved to" không được tính
+    mutate(SSDF, "| PO.5.1 |", "| PO.5.9 |", "mã không thuộc văn bản đã khai báo")
+    mutate(OWASP, "| ASI07 |", "| ASI11 |", "thiếu mục OWASP Agentic 2026: ASI07")
+    mutate(OWASP, "| LLM10 |", "| LLM11 |", "thiếu mục OWASP LLM 2025: LLM10")
+    mutate(EU, "| Art. 28–39 |", "| Art. 28–38 |", "thiếu Article EU AI Act: 39")
+    mutate(EU, "| Art. 28–39 |", "| Art. 39–28 |", "mã không thuộc văn bản đã khai báo")
+    mutate(EU, "| Art. 75a–75d |", "| Art. 75a–75c |", "thiếu Article EU AI Act: 75d")
+    mutate(EU, "| Art. 4a |", "| Article 4a |", "mã không thuộc văn bản đã khai báo")
+    mutate(ISO, "| A.6.2.8 |", "| A.6.2.9 |", "thiếu control Annex A ISO/IEC 42001: A.6.2.8")
+    mutate(ISO, "| 9.2 |", "| 9.4 |", "thiếu điều khoản ISO/IEC 42001: 9.2")
+    mutate(ISO, "<!-- completeness: iso-42001-annex-a -->", "<!-- completeness: iso-9999 -->", "completeness 'iso-9999' không được hỗ trợ")
 
     print(f"compliance: {'OK' if not failures else str(len(failures)) + ' lỗi'}")
     return 1 if failures else 0

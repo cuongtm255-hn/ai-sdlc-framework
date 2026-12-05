@@ -87,6 +87,6 @@ Sub-agent (`.claude/agents/`, đăng ký ở `governance/policies/agent-contract
 
 ## 8. Việc chưa làm / cần xác nhận
 
-- Ánh xạ tuân thủ: ma trận theo điều khoản (Draft) mới có cho NIST AI RMF và Luật 91/2025 (`governance/compliance/`); Nghị định 356/2025 chưa đối chiếu bản chính thức; 9 khoảng trống GAP chờ AI Governance Board quyết định. Không đổi dòng nào sang `Legal-reviewed` — chỉ con người làm việc đó.
+- Ánh xạ tuân thủ: ma trận theo điều khoản (Draft) cho NIST AI RMF, Luật 91/2025, NIST SSDF, OWASP LLM/Agentic, EU AI Act, ISO/IEC 42001 (`governance/compliance/`); Nghị định 356/2025 và EU AI Act chưa đối chiếu bản chính thức; danh mục ISO/IEC 42001 lấy từ nguồn thứ cấp; 19 khoảng trống GAP chờ AI Governance Board quyết định. Không đổi dòng nào sang `Legal-reviewed` — chỉ con người làm việc đó.
 - ADR-0002 (profile lite) và ADR-0004 (policy engine Conftest) đang ở trạng thái Proposed — chờ AI Governance Board duyệt.
 - Dashboard metrics chưa tự đo rework, defect escape, SAST theo nhóm AI (cần dữ liệu tracker/scanner của dự án). Văn bản pháp lý trong domain pack public-sector/healthcare đều `TODO(verify)`.
