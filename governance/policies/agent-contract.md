@@ -1,6 +1,6 @@
 # Agent Contract — hợp đồng chuẩn cho mọi AI agent
 
-**Mã:** POL-006 · **Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.2.0
+**Mã:** POL-006 · **Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.11.0
 
 Mục đích: mọi agent (Claude Code hay công cụ khác) đều tuân theo **cùng một hợp đồng**, bất kể vendor, stack hay dự án. Adapter và dự án chỉ được **thu hẹp** hợp đồng (ít quyền hơn), không được mở rộng.
 
@@ -36,5 +36,16 @@ AC-4 là trần của agent; trần thực tế = min(trần agent, `max_data_cl
 2. Thêm dòng vào bảng §2 (agent của framework) hoặc vào tài liệu dự án (agent riêng của dự án).
 3. `validate-framework.sh` kiểm tra mọi agent trong `.claude/agents/` của framework đều có trong bảng §2.
 
-## 4. Vendor khác
+## 4. Danh tính, credential và giao tiếp giữa agent (đề xuất ADR-0007)
+Khuyến nghị cho tới khi AI Governance Board duyệt [ADR-0007](../../docs/adr/0007-close-technical-security-gaps.md); bổ sung cho AC-2, AC-5, AC-9.
+
+| Tình huống | Yêu cầu |
+|---|---|
+| Agent chạy trên máy người dùng, bằng quyền của người đó | Guard hook + autonomy level giới hạn hành động (RULE-011); không cấp cho phiên agent token rộng hơn tác vụ cần; secrets không vào ngữ cảnh (POL-103) |
+| Agent chạy trên CI, server hoặc môi trường từ xa | **Danh tính riêng** (bot account, service principal, GitHub App), không dùng tài khoản cá nhân; token **ngắn hạn** (OIDC, hết hạn theo job), quyền tối thiểu theo tác vụ; thu hồi ở G7 |
+| MCP server, plugin, agent template bên thứ ba | Nằm trong Approved AI Tools Register: nguồn, version ghim, quyền được cấp đã review (OWASP ASI04) |
+| Agent gọi agent khác (sub-agent, multi-agent) | Output của agent khác là **dữ liệu chưa tin cậy** (AC-5); không chuyển tiếp quyền/credential; hành động không hoàn tác vẫn cần con người duyệt (AC-7) |
+| Truy vết | Audit log ghi danh tính agent và người khởi chạy (RULE-012); token/credential không bao giờ vào log |
+
+## 5. Vendor khác
 Công cụ không phải Claude Code hiện thực hoá cùng hợp đồng bằng cơ chế của nó (rules file, tool allow-list, sandbox). Hợp đồng là chuẩn; cấu hình là chi tiết thực thi.

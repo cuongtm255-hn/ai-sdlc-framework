@@ -1,6 +1,6 @@
 contract_version: 1             # hợp đồng adapter v1 (ADR-0006) — đổi giá trị là breaking
 id: java-spring
-version: 0.2.0
+version: 0.3.0
 stack: "Java 17+ / Spring Boot, Maven hoặc Gradle"
 commands:                       # chọn theo build tool của dự án
   build: "mvn -B verify -DskipTests   |   ./gradlew assemble"
@@ -13,6 +13,16 @@ security_tools:                 # gợi ý; thay bằng công cụ tương đư�
   secret_scan: ["gitleaks"]
   sbom: ["CycloneDX Maven/Gradle plugin"]
 dependency_verification: "Kiểm tra groupId:artifactId:version tồn tại trên Maven Central/registry nội bộ trước khi thêm"
+secure_defaults:                # tuỳ chọn (ADR-0007, CTL-021) — gợi ý; dự án thay bằng biện pháp tương đương
+  - "Spring Security bật mặc định; CSRF bật cho ứng dụng dùng session/cookie"
+  - "Actuator chỉ expose health (management.endpoints.web.exposure.include=health); endpoint khác cần xác thực"
+  - "server.error.include-stacktrace=never; không trả stack trace cho client"
+  - "Cookie phiên Secure + HttpOnly + SameSite"
+  - "Không bật H2 console, devtools ở production"
+release_integrity:              # tuỳ chọn (ADR-0007, CTL-010 mở rộng)
+  - "Checksum + SBOM CycloneDX kèm mỗi bản phát hành; lưu trữ artifact theo version"
+  - "Ký artifact (maven-gpg-plugin) hoặc ký container image (Sigstore cosign); khoá ký ngoài repo"
+  - "Ghim version plugin build; Gradle dependency lock / Maven enforcer"
 sensitive_paths:                # thay đổi chạm vào → mặc định T3
   - "**/security/**"
   - "**/*SecurityConfig*.java"

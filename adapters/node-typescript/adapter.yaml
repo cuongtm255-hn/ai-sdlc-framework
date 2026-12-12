@@ -1,6 +1,6 @@
 contract_version: 1             # hợp đồng adapter v1 (ADR-0006) — đổi giá trị là breaking
 id: node-typescript
-version: 0.2.0
+version: 0.3.0
 stack: "TypeScript — React (frontend), NestJS (backend); npm/pnpm/yarn"
 commands:                       # dùng package manager của repo (lockfile quyết định)
   install: "npm ci   |   pnpm install --frozen-lockfile"
@@ -14,6 +14,16 @@ security_tools:
   secret_scan: ["gitleaks"]
   sbom: ["CycloneDX npm"]
 dependency_verification: "Kiểm tra package tồn tại trên npm, đúng tên (chống typosquatting), số lượt tải/maintainer hợp lý trước khi thêm"
+secure_defaults:                # tuỳ chọn (ADR-0007, CTL-021) — gợi ý; dự án thay bằng biện pháp tương đương
+  - "Security headers bằng helmet (Express/NestJS)"
+  - "NestJS ValidationPipe với whitelist và forbidNonWhitelisted"
+  - "CORS chỉ cho origin được phép; không dùng * khi có credentials"
+  - "React: không dùng dangerouslySetInnerHTML với dữ liệu không tin cậy"
+  - "NODE_ENV=production; không trả stack trace cho client"
+release_integrity:              # tuỳ chọn (ADR-0007, CTL-010 mở rộng)
+  - "Gói npm: npm publish --provenance từ CI"
+  - "Ký container image (Sigstore cosign); checksum + SBOM kèm bản phát hành"
+  - "Commit lockfile; cài bằng npm ci / pnpm install --frozen-lockfile"
 sensitive_paths:
   - "**/auth/**"
   - "**/guards/**"

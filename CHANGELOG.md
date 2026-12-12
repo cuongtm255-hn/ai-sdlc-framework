@@ -2,6 +2,38 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo [SemVer](https://semver.org/).
 
+## [0.11.0] - 2026-12-05
+Phát hành có tag, công cụ pilot, đề xuất đóng khoảng trống bảo mật kỹ thuật. MINOR.
+### Added
+- **Tag phiên bản:** annotated tag `v0.2.0` … `v0.10.0` cho các commit phát hành trước đây. Từ v0.11.0 mỗi bản phát hành có tag; dự án pin theo tag (ADOPTION-GUIDE §2).
+- `automation/release.py`: đóng gói từ tag, gồm tar.gz, zip, SBOM CycloneDX 1.5 (Conftest + GitHub Actions được ghim), `SHA256SUMS` và release notes lấy từ CHANGELOG. Tag phải là annotated tag và khớp `VERSION`, profile template, CHANGELOG.
+- Workflow `.github/workflows/release.yml`: chạy khi push tag `v*.*.*`, hoặc *Run workflow* cho tag cũ. Tạo GitHub Release; bản `v0.*` là pre-release. Workflow không tự tạo tag.
+- `docs/framework-governance.md` §Phát hành: quy trình do con người thực hiện; tag đã push không được di chuyển.
+- `automation/pilot-readiness.py`: kiểm tra mức sẵn sàng P1/G0, gồm:
+  - `validate --project`;
+  - owners của pilot;
+  - `approved_ref`;
+  - risk assessment, training log;
+  - số liệu baseline;
+  - pilot report đã mở.
+- `automation/pilot-compare.py`: chạy `metrics.py` cho kỳ baseline và kỳ pilot, đề xuất Đạt/Không đạt cho S2–S5.
+- [ADR-0007](docs/adr/0007-close-technical-security-gaps.md) (Proposed), xử lý các GAP:
+  - **CTL-020** VDP + template `security-policy` (`SECURITY.md`, nhận cả báo cáo về hành vi AI) — GAP-010;
+  - **CTL-021** cấu hình an toàn mặc định — GAP-012;
+  - mở rộng CTL-010 (toàn vẹn bản phát hành) — GAP-011;
+  - threat model TM-006 (RAG/vector store), TM-007 (bộ nhớ agent), TM-008 (tiêu thụ không giới hạn) — GAP-014;
+  - Agent Contract §4: danh tính và credential của agent, MCP/plugin, giao tiếp giữa agent — GAP-019.
+- Test: `release_test.py`, `pilot_test.py` (gọi từ `run-tests.sh`). Glossary: VDP.
+### Changed
+- 5 adapter thêm khoá tuỳ chọn `secure_defaults` và `release_integrity` (gợi ý theo stack); version 0.2.0 → 0.3.0. Hợp đồng v1 không đổi.
+- Quality gates G0, G2, G5, G6: tiêu chí mới gắn **[Đề xuất ADR-0007]**, chỉ là khuyến nghị cho tới khi Board duyệt.
+- Agent Contract: mục "Vendor khác" chuyển thành §5.
+- Kế hoạch pilot dùng `pilot-readiness.py` (P1) và `pilot-compare.py` (P3); baseline ghi vào `docs/metrics/inputs-baseline.json`.
+- `governance/compliance/README` §4: GAP-010/011/012/014/019 có đề xuất xử lý nhưng vẫn mở; ma trận chưa đổi.
+### Impact cho dự án đang dùng v0.10.0
+- Không breaking. Tiêu chí mới chỉ là khuyến nghị; RULE và hợp đồng không đổi.
+- Dự án nên chuyển sang pin theo tag `v0.11.0` thay vì commit.
+
 ## [0.10.0] - 2026-12-05
 Chuẩn bị v1.0: ổn định hợp đồng Core/Adapter/Pack và bộ pilot. MINOR. **Chưa phải v1.0**: v1.0 cần ≥ 2 pilot thật và quyết định của Board ([adoption/pilot §5](adoption/pilot/README.md#5-tiêu-chí-thoát-để-phát-hành-v10)).
 ### Added

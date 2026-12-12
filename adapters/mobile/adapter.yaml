@@ -1,6 +1,6 @@
 contract_version: 1             # hợp đồng adapter v1 (ADR-0006) — đổi giá trị là breaking
 id: mobile
-version: 0.2.0
+version: 0.3.0
 stack: "Android (Kotlin/Gradle), iOS (Swift/Xcode), đa nền tảng (Flutter, React Native)"
 commands:                       # chọn theo nền tảng của repo
   build: "./gradlew assembleDebug   |   xcodebuild build -scheme <App>   |   flutter build apk --debug   |   npx react-native build-android"
@@ -14,6 +14,15 @@ security_tools:
   sbom: ["CycloneDX Gradle plugin", "cyclonedx cho npm/pub nếu có"]
 standard: "OWASP MASVS (mức kiểm thử theo Risk Tier: T2 → MASVS-L1, T3+ → bổ sung kiểm tra chống reverse engineering nếu áp dụng)"
 dependency_verification: "Kiểm tra thư viện trên Maven Central/Google Maven, CocoaPods/SPM, pub.dev, npm — đúng tên, đúng publisher, version cố định"
+secure_defaults:                # tuỳ chọn (ADR-0007, CTL-021) — gợi ý; dự án thay bằng biện pháp tương đương
+  - "Android: android:debuggable=false, android:allowBackup=false (hoặc quy tắc backup loại dữ liệu nhạy cảm), cleartextTrafficPermitted=false trong Network Security Config"
+  - "iOS: giữ App Transport Security, không dùng NSAllowsArbitraryLoads"
+  - "Dữ liệu nhạy cảm trong Android Keystore / iOS Keychain, không trong SharedPreferences/UserDefaults"
+  - "Bản release: tắt log debug, bật R8/ProGuard (Android)"
+release_integrity:              # tuỳ chọn (ADR-0007, CTL-010 mở rộng)
+  - "Ký ứng dụng bằng khoá quản lý tập trung (Play App Signing / Apple signing); khoá không nằm trong repo"
+  - "Lưu mapping file, SBOM và checksum artifact theo từng build"
+  - "Build release chỉ từ CI, không từ máy cá nhân"
 sensitive_paths:                # thay đổi chạm vào → mặc định T3
   - "**/AndroidManifest.xml"
   - "**/res/xml/network_security_config.xml"

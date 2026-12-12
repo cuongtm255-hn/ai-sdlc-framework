@@ -6,6 +6,7 @@ import contextlib
 import importlib.util
 import io
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -68,8 +69,16 @@ def main():
     print("== contract-check.py ==")
     PY, HL = "adapters/python/adapter.yaml", "domain-packs/healthcare/pack.yaml"
 
-    def bump(root, rel, frm="version: 0.2.0", to="version: 0.3.0"):
-        edit(root, rel, frm, to)
+    def cur_version(rel):
+        with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
+            return re.search(r"^version: (\d+\.\d+\.\d+)", f.read(), re.M).group(1)
+
+    PYV = cur_version(PY)
+
+    def bump(root, rel):
+        v = cur_version(rel)
+        a, b, _ = (int(x) for x in v.split("."))
+        edit(root, rel, f"version: {v}", f"version: {a}.{b + 1}.0")
 
     # hợp đồng thật
     case("hợp đồng thật", lambda r: None, None)
@@ -78,7 +87,7 @@ def main():
     case("thiếu sensitive_paths", lambda r: edit(r, PY, "sensitive_paths:", "paths_nhay_cam:"), "thiếu khoá bắt buộc 'sensitive_paths'")
     case("thiếu commands.test", lambda r: edit(r, PY, '  test: "pytest -q"', '  tests: "pytest -q"'), "thiếu khoá bắt buộc 'commands.test'")
     case("id khác thư mục", lambda r: edit(r, PY, "id: python", "id: py"), "phải trùng tên thư mục")
-    case("version không phải SemVer", lambda r: edit(r, PY, "version: 0.2.0", "version: 0.2"), "không phải SemVer")
+    case("version không phải SemVer", lambda r: edit(r, PY, f"version: {PYV}", "version: 0.2"), "không phải SemVer")
     case("contract_version không hỗ trợ", lambda r: edit(r, PY, "contract_version: 1", "contract_version: 9"), "không được Core hỗ trợ")
     case("thiếu claude-rules.md", lambda r: os.remove(os.path.join(r, "adapters", "python", "claude-rules.md")), "claude-rules.md: thiếu file")
     case("min_profile sai", lambda r: edit(r, HL, "min_profile: regulated", "min_profile: strict"), "min_profile 'strict' không hợp lệ")

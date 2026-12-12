@@ -1,0 +1,50 @@
+name: release
+
+# Tạo GitHub Release từ annotated tag vX.Y.Z: tar.gz + zip (git archive), SBOM CycloneDX, SHA256SUMS, release notes
+# lấy từ CHANGELOG. Người phát hành (con người) tạo và push tag; workflow không tự tạo tag.
+# workflow_dispatch dùng để phát hành lại/bổ sung release cho tag cũ (script release.py của main đọc nội dung tại tag).
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag đã có, vd. v0.10.0"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write               # chỉ job này được tạo release
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0            # cần tag annotated và lịch sử
+      - name: Resolve tag
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_NAME: ${{ github.ref_name }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          tag="$REF_NAME"; [ "$EVENT" = workflow_dispatch ] && tag="$INPUT_TAG"
+          printf '%s' "$tag" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$' || { echo "Tag không hợp lệ: $tag" >&2; exit 1; }
+          git fetch --force --tags origin
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+      - name: Validate framework at tag (push only)
+        if: github.event_name == 'push'
+        run: bash automation/validate-framework.sh
+      - name: Build release artifacts
+        run: python3 -B automation/release.py "$TAG" --out dist --link-base "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$TAG/"
+      - name: Verify checksums
+        run: cd dist && sha256sum -c SHA256SUMS
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pre=""; case "$TAG" in v0.*) pre="--prerelease" ;; esac   # trước v1.0 là pre-release
+          gh release create "$TAG" dist/* --verify-tag $pre \
+            --title "AI-SDLC Framework $TAG" --notes-file dist/RELEASE_NOTES.md

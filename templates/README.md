@@ -1,6 +1,6 @@
 # Templates
 
-**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.10.0
+**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.11.0
 
 Biểu mẫu chuẩn (`*.template.md`). Sao chép vào dự án, bỏ đuôi `.template`, điền đầy đủ.
 
@@ -23,5 +23,6 @@ Biểu mẫu chuẩn (`*.template.md`). Sao chép vào dự án, bỏ đuôi `.t
 | [incident-report](incident-report.template.md) | 06 | `docs/incidents/` |
 | [waiver](waiver.template.md) | Khi cần ngoại lệ | `docs/waivers/` |
 | [evidence-index](evidence-index.template.md) | Mọi giai đoạn | `docs/evidence-index.md` |
+| [security-policy](security-policy.template.md) | 05 (sản phẩm phát hành ra ngoài; CTL-020, đề xuất ADR-0007) | `SECURITY.md` ở gốc repo |
 | [pilot-report](pilot-report.template.md) | Pilot trước v1.0 ([adoption/pilot](../adoption/pilot/README.md)) | `docs/pilot/PLT-<năm>-<số>.md` |
 | [compliance-review](compliance-review.template.md) | Khi Legal xác nhận ma trận tuân thủ | `governance/compliance/reviews/REV-<năm>-<số>.md` |

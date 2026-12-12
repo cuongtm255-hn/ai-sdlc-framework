@@ -24,3 +24,6 @@ Thumbs.db
 # Kết quả eval chạy thử trong repo framework (dự án commit kết quả vào docs/evals/)
 evals/*/results/
 __pycache__/
+
+# Artifact phát hành (automation/release.py)
+dist/

@@ -1,6 +1,6 @@
 # Stack Adapters
 
-**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.10.0
+**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.11.0
 
 Adapter chuyển các yêu cầu **trung lập công nghệ** của Core thành lệnh, công cụ và quy tắc cụ thể của một stack. Dự án chọn một hoặc nhiều adapter trong `project-profile.yaml` → `adapters` (vd. frontend React + backend Java).
 
@@ -9,7 +9,7 @@ Mỗi adapter là một thư mục `adapters/<id>/` gồm:
 
 | File | Nội dung | Ánh xạ tới Core |
 |---|---|---|
-| `adapter.yaml` | **Bắt buộc:** `contract_version: 1`, `id` (= tên thư mục), `version` (SemVer), `stack`, `commands.test`, `commands.lint`, `security_tools.{sast,sca,secret_scan,sbom}`, `dependency_verification`, `sensitive_paths` (≥ 1, đường dẫn mặc định T3). Khoá khác là tuỳ chọn | CTL-007, CTL-008, risk-tiering |
+| `adapter.yaml` | **Bắt buộc:** `contract_version: 1`, `id` (= tên thư mục), `version` (SemVer), `stack`, `commands.test`, `commands.lint`, `security_tools.{sast,sca,secret_scan,sbom}`, `dependency_verification`, `sensitive_paths` (≥ 1, đường dẫn mặc định T3). Khoá tuỳ chọn thường dùng: `secure_defaults` (CTL-021), `release_integrity` (CTL-010) — đề xuất ADR-0007 | CTL-007, CTL-008, risk-tiering |
 | `README.md` | Header chuẩn, mô tả, bước CI gợi ý, Definition of Done cho stack | G3, G4 |
 | `claude-rules.md` | Quy tắc cho AI agent riêng của stack, để chép vào mục 4–6 của `CLAUDE.md` dự án | Agent Contract |
 

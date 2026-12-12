@@ -1,6 +1,6 @@
 contract_version: 1             # hợp đồng adapter v1 (ADR-0006) — đổi giá trị là breaking
 id: dotnet
-version: 0.2.0
+version: 0.3.0
 stack: ".NET 8+ (SDK-style) và .NET Framework 4.x (legacy)"
 commands:
   build: "dotnet build -warnaserror   |   legacy: msbuild /p:Configuration=Release"
@@ -15,6 +15,16 @@ security_tools:
 dependency_verification: "Kiểm tra package tồn tại trên NuGet/feed nội bộ, đúng owner, version cố định"
 legacy:
   characterization_tests_required: true     # xem README mục Legacy
+secure_defaults:                # tuỳ chọn (ADR-0007, CTL-021) — gợi ý; dự án thay bằng biện pháp tương đương
+  - "UseHttpsRedirection + UseHsts ngoài môi trường Development"
+  - "Không bật Developer Exception Page ở production"
+  - "Antiforgery cho form và cookie authentication"
+  - "Cookie Secure + HttpOnly; Data Protection keys lưu bền vững và được bảo vệ"
+  - "Bật .NET analyzers; coi cảnh báo bảo mật (CA2xxx/CA3xxx/CA5xxx) là lỗi khi build release"
+release_integrity:              # tuỳ chọn (ADR-0007, CTL-010 mở rộng)
+  - "Ký gói NuGet (dotnet nuget sign) hoặc Authenticode cho binary; khoá ký ngoài repo"
+  - "Deterministic build + SourceLink"
+  - "Ký container image (Sigstore cosign); checksum + SBOM kèm bản phát hành"
 sensitive_paths:
   - "appsettings*.json"
   - "web.config"

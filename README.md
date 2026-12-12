@@ -154,6 +154,7 @@ Mọi thay đổi đi qua PR, cập nhật CHANGELOG và VERSION (SemVer). Xem [
 - [x] v0.8 (v0.7 phần 2) — Ma trận **Draft** cho NIST SSDF, OWASP LLM 2025 + Agentic 2026, EU AI Act (sau Digital Omnibus), ISO/IEC 42001; GAP-010..019. Chờ Legal xác nhận; ISO/IEC 42001 cần đối chiếu bản chuẩn
 - [x] v0.9 — Đề xuất đóng GAP ưu tiên ([ADR-0005](docs/adr/0005-close-priority-compliance-gaps.md), Proposed): CTL-016..019 + template AI System Inventory, AI Impact Assessment (gồm hồ sơ DLCN, chuyển xuyên biên giới, FRIA), Data Card; thông báo pháp lý trong incident report; register thêm DLCN/exit plan/trần chi phí
 - [x] v0.10 (chuẩn bị v1.0) — Hợp đồng Adapter/Pack v1 có `contract_version` + `contract-check.py` chặn nới lỏng so với bản trước trong CI; ma trận tương thích mọi adapter × pack; [kế hoạch pilot](adoption/pilot/README.md) + pilot report ([ADR-0006](docs/adr/0006-stable-contracts-v1.md), Proposed)
+- [x] v0.11 — Tag phiên bản + workflow GitHub Release (checksum, SBOM); công cụ pilot (`pilot-readiness.py`, `pilot-compare.py`); [ADR-0007](docs/adr/0007-close-technical-security-gaps.md) (Proposed) đề xuất đóng GAP-010/011/012/014/019
 - [ ] v1.0 — Pilot trên ≥ 2 dự án khác stack & ngành (cần dự án thật — tiêu chí thoát ở [adoption/pilot §5](adoption/pilot/README.md#5-tiêu-chí-thoát-để-phát-hành-v10))
 
 ## 9. Lưu ý quan trọng

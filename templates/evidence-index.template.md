@@ -24,3 +24,5 @@
 | Đánh giá tác động AI / DLCN / chuyển xuyên biên giới (đề xuất ADR-0005) | CTL-017 | G0,G2,G6 | `docs/ai-impact/` | PO / DPO | |
 | Data card (đề xuất ADR-0005) | CTL-018 | G2,G4 | `docs/ai-data/` | Data owner | |
 | Thông báo pháp lý sự cố (đề xuất ADR-0005) | CTL-019 | G6 | `docs/incidents/` (mục 6) | Legal | |
+| VDP `SECURITY.md`, xử lý báo cáo lỗ hổng (đề xuất ADR-0007) | CTL-020 | G5,G6 | `SECURITY.md`, tracker riêng tư | Security | |
+| Cấu hình an toàn mặc định (đề xuất ADR-0007) | CTL-021 | G2,G5 | Thiết kế; cấu hình production | Architect / DevOps | |

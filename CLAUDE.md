@@ -79,6 +79,8 @@ Tệp này hướng dẫn Claude Code (và các AI agent khác) khi làm việc 
 | Tóm tắt audit log của agent | `bash automation/audit-summary.sh [--session|--branch|--since]` |
 | Kiểm tra ma trận tuân thủ | `python automation/compliance-check.py` |
 | Kiểm tra hợp đồng adapter/pack (v1) | `python automation/contract-check.py [--baseline-ref <ref>]` |
+| Đóng gói bản phát hành từ tag (thử cục bộ) | `python automation/release.py vX.Y.Z --out dist` — tag do con người tạo/push (docs/framework-governance.md) |
+| Pilot: sẵn sàng G0 / so số liệu baseline–pilot | `python .ai-sdlc/automation/pilot-readiness.py` · `python .ai-sdlc/automation/pilot-compare.py --baseline A:B --pilot C:D` |
 | Dashboard metrics (G6) | `python automation/metrics.py [--since … --until …]` → `docs/metrics/` |
 | Kiểm tra tiêu chí một gate | `/gate-check <G0..G7>` |
 | Tạo AI Usage Record | `/ai-record` |
@@ -89,6 +91,6 @@ Sub-agent (`.claude/agents/`, đăng ký ở `governance/policies/agent-contract
 ## 8. Việc chưa làm / cần xác nhận
 
 - Ánh xạ tuân thủ: ma trận theo điều khoản (Draft) cho NIST AI RMF, Luật 91/2025, NIST SSDF, OWASP LLM/Agentic, EU AI Act, ISO/IEC 42001 (`governance/compliance/`); Nghị định 356/2025 và EU AI Act chưa đối chiếu bản chính thức; danh mục ISO/IEC 42001 lấy từ nguồn thứ cấp; 19 khoảng trống GAP chờ AI Governance Board quyết định. Không đổi dòng nào sang `Legal-reviewed` — chỉ con người làm việc đó.
-- ADR-0002 (profile lite), ADR-0004 (policy engine Conftest) ADR-0006 (hợp đồng adapter/pack v1, tiêu chí phát hành v1.0) và ADR-0005 (CTL-016..019 đóng GAP ưu tiên; tiêu chí gate gắn nhãn "Đề xuất ADR-0005" chỉ là khuyến nghị) đang ở trạng thái Proposed — chờ AI Governance Board duyệt.
+- ADR-0002 (profile lite), ADR-0004 (policy engine Conftest) ADR-0006 (hợp đồng adapter/pack v1, tiêu chí phát hành v1.0), ADR-0007 (CTL-020/021, TM-006/007, danh tính agent — tiêu chí "Đề xuất ADR-0007" chỉ là khuyến nghị) và ADR-0005 (CTL-016..019 đóng GAP ưu tiên; tiêu chí gate gắn nhãn "Đề xuất ADR-0005" chỉ là khuyến nghị) đang ở trạng thái Proposed — chờ AI Governance Board duyệt.
 - v1.0 cần ≥ 2 pilot thật ([adoption/pilot](adoption/pilot/README.md)); AI không được tự tuyên bố v1.0 hay điền kết luận pilot thay con người.
 - Dashboard metrics chưa tự đo rework, defect escape, SAST theo nhóm AI (cần dữ liệu tracker/scanner của dự án). Văn bản pháp lý trong domain pack public-sector/healthcare đều `TODO(verify)`.

@@ -1,6 +1,6 @@
 # Pilot — chạy thử framework trước v1.0
 
-**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.10.0
+**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.11.0
 
 Roadmap v1.0 yêu cầu chạy thử trên **ít nhất 2 dự án khác stack và khác ngành**, đồng thời ổn định hợp đồng Core/Adapter ([ADR-0006](../../docs/adr/0006-stable-contracts-v1.md)). Tài liệu này là kế hoạch chung cho các pilot. Mỗi pilot ghi kết quả vào [pilot report](../../templates/pilot-report.template.md).
 
@@ -21,10 +21,10 @@ AI (kể cả agent trong framework) chỉ hỗ trợ thu thập số liệu và
 
 | Mốc | Thời điểm | Việc | Bằng chứng |
 |---|---|---|---|
-| P0 Chuẩn bị | Tuần 0 | Chọn dự án; thống nhất tiêu chí §3; đo **baseline** (4–8 tuần trước pilot) cho DORA, rework, chi phí | Pilot report §1–§2 |
-| P1 Cài đặt | Tuần 1 | `install.sh`; điền profile; `validate-framework.sh --project` pass; đào tạo; G0 | G0 record; training log |
+| P0 Chuẩn bị | Tuần 0 | Chọn dự án; thống nhất tiêu chí §3; đo **baseline** (4–8 tuần trước pilot) cho DORA, rework, chi phí → `docs/metrics/inputs-baseline.json`; pin framework theo **tag** | Pilot report §1–§2 |
+| P1 Cài đặt | Tuần 1 | `install.sh`; điền profile; `validate-framework.sh --project` pass; đào tạo; `pilot-readiness.py` → SẴN SÀNG; G0 | G0 record; training log; output readiness |
 | P2 Vận hành | Tuần 2–9 | Làm việc thật qua G1→G5 (ít nhất 1 release); ghi **friction log** hằng tuần | Gate records; PR disclosure; AUR; dashboard metrics |
-| P3 Đánh giá | Tuần 10 | Chạy `metrics.py` cho kỳ pilot và kỳ baseline; phỏng vấn đội; hoàn thiện báo cáo | Pilot report đầy đủ |
+| P3 Đánh giá | Tuần 10 | `pilot-compare.py --baseline <kỳ> --pilot <kỳ>` (điền sẵn S2–S5); phỏng vấn đội; hoàn thiện báo cáo | Pilot report đầy đủ; `docs/pilot/pilot-metrics-*.md` |
 | P4 Quyết định | Sau khi đủ ≥ 2 báo cáo | Board xét tiêu chí §5 | Biên bản họp Board |
 
 Độ dài tối thiểu: **8 tuần vận hành** và **≥ 1 release** mỗi dự án (để có số liệu G5–G6).

@@ -162,6 +162,10 @@ ENG=conftest CONFTEST=/nonexistent/conftest vcase FAIL "bắt buộc conftest nh
 # --- 7. contract-check.py (hợp đồng adapter/pack v1, ADR-0006) -------------
 "$PY" -B -E -s "$HERE/contract_test.py" && ok || bad "contract_test.py fail (xem chi tiết ở trên)"
 
+# --- 7b. release.py, pilot-readiness.py, pilot-compare.py ------------------
+"$PY" -B -E -s "$HERE/release_test.py" && ok || bad "release_test.py fail (xem chi tiết ở trên)"
+"$PY" -B -E -s "$HERE/pilot_test.py" && ok || bad "pilot_test.py fail (xem chi tiết ở trên)"
+
 # --- 8. Ma trận tương thích: mọi adapter × mọi domain pack cài & validate được ----
 # Mỗi adapter ghép với một pack (vòng tròn) + một dự án không pack; profile điền theo sàn đọc từ pack.yaml.
 # Đây cũng là "pilot mô phỏng": hai tổ hợp khác stack & ngành phải chạy được trước khi pilot thật.

@@ -1,6 +1,6 @@
 # 05 — Release (Gate G5)
 
-**Owner:** Release Manager · **Trạng thái:** Draft · **Version:** 0.2.0
+**Owner:** Release Manager · **Trạng thái:** Draft · **Version:** 0.11.0
 
 **Mục tiêu:** phát hành có kiểm soát, có thể hoàn tác, có bằng chứng.
 
@@ -11,5 +11,5 @@
 | **Vai trò của AI** | A1–A2: soạn release notes, kiểm tra checklist. **Không tự triển khai production** |
 | **Đầu ra** | Release record, SBOM, release notes, approval |
 | **Gate** | [G5](../../quality-gates/README.md#g5--release) — Release Manager (+ CAB) |
-| **Templates** | [release-record](../../templates/release-record.template.md), [gate-record](../../templates/gate-record.template.md) |
+| **Templates** | [release-record](../../templates/release-record.template.md), [gate-record](../../templates/gate-record.template.md), [security-policy](../../templates/security-policy.template.md) |
 | **Evidence** | CTL-010 |

@@ -1,6 +1,6 @@
 contract_version: 1             # hợp đồng adapter v1 (ADR-0006) — đổi giá trị là breaking
 id: python
-version: 0.2.0
+version: 0.3.0
 stack: "Python 3.10+ — FastAPI / Django / Flask, data & ML scripts; pip, Poetry hoặc uv"
 commands:                       # dùng công cụ quản lý gói của repo (lockfile quyết định)
   install: "pip install -r requirements.txt   |   poetry install --no-root   |   uv sync --frozen"
@@ -14,6 +14,16 @@ security_tools:
   secret_scan: ["gitleaks"]
   sbom: ["cyclonedx-py"]
 dependency_verification: "Kiểm tra package tồn tại trên PyPI/index nội bộ, đúng tên (typosquatting rất phổ biến trên PyPI), pin version trong lockfile"
+secure_defaults:                # tuỳ chọn (ADR-0007, CTL-021) — gợi ý; dự án thay bằng biện pháp tương đương
+  - "Django: DEBUG=False, ALLOWED_HOSTS cụ thể, SECURE_SSL_REDIRECT, SESSION_COOKIE_SECURE, CSRF_COOKIE_SECURE; chạy manage.py check --deploy"
+  - "FastAPI: tắt /docs và /openapi.json ở production nếu API không công khai"
+  - "Flask: không chạy debug=True ở production; SECRET_KEY từ secret store"
+  - "Dùng yaml.safe_load; không load pickle/joblib từ nguồn không tin cậy"
+  - "Container chạy user không phải root"
+release_integrity:              # tuỳ chọn (ADR-0007, CTL-010 mở rộng)
+  - "Gói PyPI: Trusted Publishing (OIDC) từ CI, kèm attestation"
+  - "Requirements ghim hash (pip --require-hashes) hoặc lockfile Poetry/uv"
+  - "Ký container image (Sigstore cosign); checksum + SBOM kèm bản phát hành"
 sensitive_paths:                # thay đổi chạm vào → mặc định T3
   - "**/settings.py"
   - "**/settings/**"

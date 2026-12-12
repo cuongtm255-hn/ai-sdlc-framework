@@ -1,6 +1,6 @@
 # Glossary
 
-**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.10.0
+**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.11.0
 
 | Thuật ngữ | Nghĩa |
 |---|---|
@@ -53,4 +53,5 @@
 | **SoA** | Statement of Applicability — tuyên bố áp dụng control Annex A theo ISO/IEC 42001 (6.1.3); ma trận `iso-iec-42001.md` là khung soạn, chưa phải SoA chính thức |
 | **SSDF** | Secure Software Development Framework — NIST SP 800-218 (PO, PS, PW, RV) |
 | **SoD** | Segregation of Duties — tách biệt nhiệm vụ |
+| **VDP** | Vulnerability Disclosure Policy — chính sách tiếp nhận và công bố lỗ hổng (`SECURITY.md`, CTL-020) |
 | **Waiver (WVR)** | Ngoại lệ có thời hạn, có người duyệt & biện pháp bù trừ |
