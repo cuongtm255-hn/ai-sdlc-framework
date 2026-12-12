@@ -16,11 +16,11 @@
 - Không sửa file trong `.ai-sdlc/` (framework được quản lý theo version).
 
 ## 3. Quy trình khi làm việc
-1. Xác định giai đoạn & Risk Tier của tác vụ → `/sdlc-phase <giai đoạn>` hoặc đọc `.ai-sdlc/lifecycle/<NN-phase>/README.md`.
+1. Xác định Risk Tier của tác vụ (theo `project-profile.yaml` và §6). Giai đoạn SDLC: chạy `/sdlc-phase <giai đoạn>` **một lần mỗi phiên** hoặc khi chuyển giai đoạn — không lặp lại cho từng task.
 2. Làm trên feature branch; PR nhỏ, gắn REQ-ID.
 3. Chạy test/lint/scan cục bộ trước khi báo hoàn thành; báo cáo trung thực kết quả thật.
-4. Điền **AI Disclosure** trong PR (CI kiểm tra) và ghi nhận theo `.ai-sdlc/governance/policies/ai-policy.md` §3 (`/ai-record`).
-5. Kiểm tra gate liên quan bằng `/gate-check <Gx>`; không tuyên bố gate đã đạt.
+4. Điền **AI Disclosure** trong PR (CI kiểm tra) và ghi nhận theo POL-104 bằng `/ai-record` (lệnh đã chứa sẵn bảng quyết định, không cần đọc lại cả `ai-policy.md`).
+5. Gate là mốc của giai đoạn, không phải của từng task: chạy `/gate-check <Gx>` **khi chuẩn bị xin duyệt gate** (với G3: trước khi mở PR cho review, một lần cho cả PR), không chạy sau mỗi function. Không tuyên bố gate đã đạt.
 
 ## 4. Lệnh dự án
 | Mục đích | Lệnh |

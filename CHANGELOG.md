@@ -3,8 +3,21 @@
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo [SemVer](https://semver.org/).
 
 ## [Unreleased]
+
+## [0.12.1] - 2026-12-12
+Giảm token agent phải đọc cho mỗi task, không đổi kiểm soát. PATCH.
 ### Added
 - `docs/component-overview.md`: bản đồ 17 thành phần của repo, gồm việc mỗi phần làm, thiết kế gốc và checklist rà soát đúng thiết kế, kèm lệnh kiểm tra tự động. Chỉ là tài liệu, không tác động tới dự án đang áp dụng.
+- `run-tests.sh`: kiểm tra ngưỡng "đáng kể" trong `/ai-record` khớp POL-104 (`ai-policy.md` §3), tránh bản chép bị lệch.
+### Changed
+- `CLAUDE.project.md` (template cho dự án đích) §3:
+  - `/sdlc-phase` chạy một lần mỗi phiên hoặc khi chuyển giai đoạn, không lặp cho từng task.
+  - `/gate-check` chạy khi chuẩn bị xin duyệt gate (G3: một lần trước khi mở PR cho review), không chạy sau mỗi function.
+- `/ai-record` chứa sẵn tiêu chí "đáng kể" của POL-104, nên agent không phải đọc cả `ai-policy.md` mỗi lần; file policy vẫn là nguồn chuẩn.
+### Tác động tới dự án đang áp dụng
+- Không breaking, không nới kiểm soát: tiêu chí gate, POL-104 và CI disclosure giữ nguyên; chỉ đổi thời điểm chạy lệnh hỗ trợ.
+- Ước lượng (chưa đo bằng session thật): phần nội dung framework đưa vào một task code một function giảm từ ~11,5k xuống ~4,5k token (cộng ~4,7k cho `/gate-check G3` một lần mỗi PR).
+- `install.sh` không ghi đè `CLAUDE.md` đã có: dự án cũ muốn áp dụng thì tự chép mục §3 mới; `.claude/commands/ai-record.md` cũng không bị ghi đè nếu đã tồn tại.
 
 ## [0.12.0] - 2026-12-12
 Kiểm thử cài đặt end-to-end, eval an toàn hành động của agent, ký bản phát hành. MINOR.

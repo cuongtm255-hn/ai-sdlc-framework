@@ -189,6 +189,14 @@ for ad in "${ADS[@]}"; do
   vcase PASS "$ad không pack" "" "s/adapters: \[\"java-spring\"\]/adapters: [\"$ad\"]/"
 done
 
+# /ai-record chép tiêu chí "đáng kể" của POL-104 để agent khỏi đọc cả ai-policy.md:
+# ngưỡng trong bản chép phải khớp nguồn chuẩn.
+echo "== /ai-record khớp POL-104 =="
+pol="$FW/governance/policies/ai-policy.md"; cmd="$FW/.claude/commands/ai-record.md"
+for k in '30%' '50 dòng' 'A2 trở lên' 'T3/T4'; do
+  if grep -qF "$k" "$pol" && grep -qF "$k" "$cmd"; then ok; else bad "ngưỡng '$k' lệch giữa ai-policy.md §3 và /ai-record"; fi
+done
+
 find "$tmp" -mindepth 1 -delete 2>/dev/null; rmdir "$tmp" 2>/dev/null
 echo "pass=$pass fail=$failn"
 if [ $failn -eq 0 ]; then echo "✔ OK"; else echo "✘ Có lỗi"; fi
