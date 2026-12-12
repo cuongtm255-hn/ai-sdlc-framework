@@ -89,6 +89,7 @@ def main(argv=None):
     ap.add_argument("tag")
     ap.add_argument("--out", default="dist")
     ap.add_argument("--repo", default=os.path.dirname(here))
+    ap.add_argument("--attested-repo", help="owner/repo có GitHub artifact attestation cho bản này (release.yml) — thêm lệnh xác minh vào release notes")
     ap.add_argument("--link-base", help="URL gốc để đổi link tương đối trong release notes, vd. https://github.com/<org>/<repo>/blob/<tag>/")
     a = ap.parse_args(argv)
     repo, tag = a.repo, a.tag
@@ -139,6 +140,9 @@ def main(argv=None):
     p = os.path.join(a.out, "RELEASE_NOTES.md")
     with open(p, "w", encoding="utf-8", newline="\n") as f:
         f.write(notes + f"\n---\nCommit `{commit}`. Kiểm tra toàn vẹn: `sha256sum -c SHA256SUMS`.\n")
+        if a.attested_repo:
+            f.write(f"Xác minh nguồn gốc (provenance ký bằng Sigstore, build từ đúng tag trong GitHub Actions): "
+                    f"`gh attestation verify {base}.tar.gz -R {a.attested_repo}`.\n")
     files.append(p)
     lines = []
     for p in files:

@@ -47,6 +47,18 @@ jobs:
       - name: Eval harness selftest (no model calls)
         run: bash evals/selftest.sh
 
+  e2e-install:
+    # Áp dụng framework vào dự án đích giả lập như người dùng thật: install → validate --project → pilot-readiness → metrics
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - name: Install Conftest (pinned, SHA-256 verified)
+        run: |
+          bash automation/install-conftest.sh "$RUNNER_TEMP/bin"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: End-to-end install into a sample project
+        run: bash automation/tests/e2e-install.sh
+
   ai-disclosure:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest

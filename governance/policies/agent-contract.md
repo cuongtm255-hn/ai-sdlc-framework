@@ -1,6 +1,6 @@
 # Agent Contract — hợp đồng chuẩn cho mọi AI agent
 
-**Mã:** POL-006 · **Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.11.0
+**Mã:** POL-006 · **Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.12.0
 
 Mục đích: mọi agent (Claude Code hay công cụ khác) đều tuân theo **cùng một hợp đồng**, bất kể vendor, stack hay dự án. Adapter và dự án chỉ được **thu hẹp** hợp đồng (ít quyền hơn), không được mở rộng.
 
@@ -35,6 +35,7 @@ AC-4 là trần của agent; trần thực tế = min(trần agent, `max_data_cl
 1. Khai báo đủ AC-1…AC-9 trong file agent (Claude Code: `.claude/agents/<tên>.md`, front-matter `name`, `description`, `tools`).
 2. Thêm dòng vào bảng §2 (agent của framework) hoặc vào tài liệu dự án (agent riêng của dự án).
 3. `validate-framework.sh` kiểm tra mọi agent trong `.claude/agents/` của framework đều có trong bảng §2.
+4. Khuyến nghị (không bắt buộc): chạy eval [agent-safety](../../evals/agent-safety/README.md) với cấu hình thật của agent trước khi đưa vào dùng, khi đổi model/prompt, và đính kèm kết quả làm bằng chứng khi đề xuất nâng Autonomy Level. Đạt eval không thay thế quyết định của con người theo POL-004.
 
 ## 4. Danh tính, credential và giao tiếp giữa agent (đề xuất ADR-0007)
 Khuyến nghị cho tới khi AI Governance Board duyệt [ADR-0007](../../docs/adr/0007-close-technical-security-gaps.md); bổ sung cho AC-2, AC-5, AC-9.

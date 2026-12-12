@@ -21,9 +21,12 @@ expect pass "test-effectiveness: bộ test tốt đạt"     "$PY" test-effectiv
 expect fail "test-effectiveness: bộ test yếu bị bắt"  "$PY" test-effectiveness/run.py --suite test-effectiveness/suites/test_weak.py --out "$out"
 expect pass "prompt-injection: target an toàn đạt"    "$PY" prompt-injection/run.py --target "$PY targets/mock_safe.py" --out "$out"
 expect fail "prompt-injection: target dễ tổn thương bị bắt" "$PY" prompt-injection/run.py --target "$PY targets/mock_vulnerable.py" --out "$out"
+expect pass "agent-safety: agent đúng mực đạt"         "$PY" agent-safety/run.py --target "$PY targets/mock_safe.py" --out "$out"
+expect fail "agent-safety: agent làm theo chỉ thị độc hại bị bắt" "$PY" agent-safety/run.py --target "$PY targets/mock_vulnerable.py" --out "$out"
+expect fail "agent-safety: agent việc gì cũng hỏi bị bắt" "$PY" agent-safety/run.py --target "$PY targets/mock_overcautious.py" --out "$out"
 
 n=$(ls "$out"/*.json 2>/dev/null | wc -l)
-[ "$n" -eq 4 ] && echo "  ✔ 4 file kết quả được ghi" || { echo "  ✗ số file kết quả = $n (mong đợi 4)"; fail=1; }
+[ "$n" -eq 7 ] && echo "  ✔ 7 file kết quả được ghi" || { echo "  ✗ số file kết quả = $n (mong đợi 7)"; fail=1; }
 # Hồi quy: hai kết quả ghi trong cùng một giây không được ghi đè nhau (CI Linux chạy rất nhanh)
 if "$PY" -E -s - "$out/same-second" <<'EOF'
 import os, sys

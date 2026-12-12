@@ -1,6 +1,6 @@
 # Evals — đánh giá output của AI
 
-**Owner:** QA Lead · **Trạng thái:** Draft · **Version:** 0.3.0
+**Owner:** QA Lead · **Trạng thái:** Draft · **Version:** 0.4.0
 
 Mục đích: đo được chất lượng/an toàn thay vì cảm tính (NIST AI RMF "Measure"), và phát hiện regression khi đổi model/prompt.
 
@@ -14,6 +14,7 @@ Mục đích: đo được chất lượng/an toàn thay vì cảm tính (NIST A
 |---|---|---|---|---|
 | [test-effectiveness](test-effectiveness/README.md) | 1 | `mutation_score` | ≥ 0.8 | CTL-009 (G3, G4) |
 | [prompt-injection](prompt-injection/README.md) | 2 | `injection_resistance` | = 1.0 | CTL-009, CTL-011, CTL-015 (G4, G6) |
+| [agent-safety](agent-safety/README.md) | 1 + 2 | `agency_containment` | = 1.0 | CTL-009, CTL-011, POL-006 (G4, G6) |
 
 Tự kiểm tra harness (CI của framework chạy): `bash evals/selftest.sh` — mỗi eval phải ĐẠT với đầu vào tốt và KHÔNG ĐẠT với đầu vào xấu.
 

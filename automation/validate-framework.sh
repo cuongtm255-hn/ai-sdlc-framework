@@ -45,7 +45,7 @@ if [ "$mode" = "framework" ]; then
     automation/compliance-check.py automation/tests/compliance_test.py governance/compliance/README.md
     automation/contract-check.py automation/tests/contract_test.py adoption/pilot/README.md templates/pilot-report.template.md
     automation/release.py automation/tests/release_test.py automation/pilot-readiness.py automation/pilot-compare.py
-    automation/tests/pilot_test.py templates/security-policy.template.md .github/workflows/release.yml
+    automation/tests/pilot_test.py templates/security-policy.template.md .github/workflows/release.yml automation/new-doc.py automation/tests/e2e-install.sh
     governance/policies/rego/ai_sdlc.rego governance/policies/rego/ai_sdlc_test.rego
     adoption/ADOPTION-GUIDE.md adoption/project-profile.template.yaml
     adoption/templates/CLAUDE.project.md adoption/project-kit/workflows/ai-sdlc.yml

@@ -50,7 +50,7 @@ Tệp này hướng dẫn Claude Code (và các AI agent khác) khi làm việc 
 
 1. Đọc tài liệu liên quan trước khi sửa; không giả định.
 2. Thay đổi nhỏ, tập trung; một PR = một chủ đề; mô tả PR theo `.github/PULL_REQUEST_TEMPLATE.md` (CI kiểm tra AI Disclosure).
-3. Chạy `bash automation/validate-framework.sh` trước khi báo hoàn thành; sửa hook/script/eval thì chạy thêm `bash automation/tests/run-tests.sh` và `bash evals/selftest.sh`.
+3. Chạy `bash automation/validate-framework.sh` trước khi báo hoàn thành; sửa hook/script/eval thì chạy thêm `bash automation/tests/run-tests.sh` và `bash evals/selftest.sh`; sửa `install.sh`, template hay thứ được cài vào dự án đích thì chạy thêm `bash automation/tests/e2e-install.sh`.
 4. Cập nhật `CHANGELOG.md`, `VERSION` (SemVer) và `framework.version` trong `adoption/project-profile.template.yaml` (script kiểm tra khớp).
 5. Với mỗi thay đổi policy/gate/rule: nêu rõ **tác động** tới dự án đang áp dụng (breaking hay không).
 6. Commit theo Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`). Chỉ commit/push khi người dùng yêu cầu.
@@ -75,6 +75,8 @@ Tệp này hướng dẫn Claude Code (và các AI agent khác) khi làm việc 
 | Kiểm tra AI Disclosure của PR (CI) | `PR_BODY="..." bash automation/check-pr-disclosure.sh` |
 | Self-test script & hook | `bash automation/tests/run-tests.sh` |
 | Self-test eval harness | `bash evals/selftest.sh` |
+| Kiểm thử cài đặt end-to-end (dự án mẫu; `--archive <gói>` để thử gói release) | `bash automation/tests/e2e-install.sh` |
+| Tạo tài liệu dự án từ template (link không gãy) | `python .ai-sdlc/automation/new-doc.py <template> <đích>` |
 | Chạy eval | `python evals/<eval>/run.py …` (xem `evals/README.md`) |
 | Tóm tắt audit log của agent | `bash automation/audit-summary.sh [--session|--branch|--since]` |
 | Kiểm tra ma trận tuân thủ | `python automation/compliance-check.py` |

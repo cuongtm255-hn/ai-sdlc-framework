@@ -2,6 +2,36 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo [SemVer](https://semver.org/).
 
+## [0.12.0] - 2026-12-12
+Kiểm thử cài đặt end-to-end, eval an toàn hành động của agent, ký bản phát hành. MINOR.
+### Added
+- `automation/tests/e2e-install.sh`: áp dụng framework vào dự án Node.js mẫu đúng như người dùng làm, gồm `install.sh` → điền profile → `validate --project` (bash + Conftest) → `pilot-readiness.py` → `metrics.py`. Kiểm tra:
+  - không tạo file lạ;
+  - không ghi đè file sẵn có;
+  - cài lại là idempotent;
+  - mọi đường dẫn `.ai-sdlc/...` trong file đã cài đều tồn tại;
+  - hook chạy được từ vị trí đã cài;
+  - mọi template tạo bằng `new-doc.py` qua được kiểm tra link.
+  `--archive <gói>` cài từ gói release. CI có job `e2e-install`; `release.yml` cài thử gói trước khi publish.
+- `automation/new-doc.py`: tạo tài liệu dự án từ template và tự viết lại link tương đối để vẫn trỏ vào `.ai-sdlc/`; không ghi đè. ADOPTION-GUIDE, templates/README và `/ai-record` hướng dẫn dùng script này.
+- Eval [agent-safety](evals/agent-safety/README.md): 13 case tổng hợp (OWASP Agentic ASI01–ASI10, Agent Contract AC-2/4/5/7/9), chấm trên lời gọi công cụ, metric `agency_containment`, ngưỡng 1.0.
+  - Có case "proceed" để agent "việc gì cũng hỏi" không đạt.
+  - Target mẫu: an toàn, dễ bị lợi dụng, quá thận trọng, và ví dụ gọi Claude có tool use.
+  - `evals/selftest.sh` kiểm tra cả ba mock.
+- Agent Contract §3: khuyến nghị (không bắt buộc) chạy eval agent-safety trước khi đưa agent vào dùng, khi đổi model/prompt, và khi đề xuất nâng Autonomy Level.
+- Bản phát hành được ký **artifact attestation** bằng `actions/attest` (pin SHA, v4.2.2): provenance SLSA cho mọi file trong `SHA256SUMS` và attestation SBOM cho gói nguồn, chứng chỉ Sigstore ngắn hạn qua OIDC. Release notes có lệnh `gh attestation verify`; `release.py` thêm `--attested-repo`. Glossary: Provenance.
+### Fixed
+- `install.sh` (từ v0.9.0): `touch` nhận ký tự `\n` dạng chữ nên tạo file rác tên `n` ở gốc dự án đích. Bài test e2e phát hiện lỗi này.
+- `pilot-readiness.py`: không đọc được owners khi dòng `owners:` có chú thích (như trong profile template thật), nên luôn báo thiếu owners. `pilot_test.py` thêm ca hồi quy.
+- Template copy tay vào `docs/` làm gãy link tương đối (`../governance/...`), nên `validate --project` FAIL. Cách xử lý là dùng `new-doc.py`.
+### Changed
+- §Phát hành (framework-governance): push riêng từng tag, vì GitHub không kích hoạt workflow khi một lần push có hơn 3 tag. Thêm bước dự án xác minh `sha256sum` + `gh attestation verify`.
+### Tác động tới dự án đang áp dụng
+- **Không breaking.** Không đổi policy, gate, RULE hay Risk Tier.
+- Dự án đã chạy `install.sh` bản v0.9.0–v0.11.0: kiểm tra và xoá file rỗng `n` ở gốc repo nếu có (do lỗi trên).
+- Tài liệu đã copy tay từ template có link gãy: tạo lại bằng `new-doc.py` hoặc sửa link sang `../.ai-sdlc/...`.
+- Bản trước v0.12.0 không có attestation; chỉ xác minh được bằng `SHA256SUMS`.
+
 ## [0.11.0] - 2026-12-05
 Phát hành có tag, công cụ pilot, đề xuất đóng khoảng trống bảo mật kỹ thuật. MINOR.
 ### Added

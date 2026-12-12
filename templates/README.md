@@ -1,8 +1,8 @@
 # Templates
 
-**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.11.0
+**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.12.0
 
-Biểu mẫu chuẩn (`*.template.md`). Sao chép vào dự án, bỏ đuôi `.template`, điền đầy đủ.
+Biểu mẫu chuẩn (`*.template.md`). Tạo tài liệu dự án bằng `python .ai-sdlc/automation/new-doc.py <template> <đích>` (vd. `new-doc.py risk-assessment docs/risk-assessment.md`): script copy, tự viết lại link tương đối để vẫn trỏ vào `.ai-sdlc/` và không ghi đè file đã có. Copy tay sẽ làm gãy link và `validate-framework.sh --project` báo lỗi.
 
 | Template | Dùng ở giai đoạn | Lưu tại dự án (gợi ý) |
 |---|---|---|

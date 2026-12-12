@@ -69,7 +69,8 @@ def main():
         git(repo, "init", "-q")
         commit_version(repo, "1.2.3")
         git(repo, "tag", "-a", "v1.2.3", "-m", "v1.2.3")
-        rc, o = run(["v1.2.3", "--repo", repo, "--out", out, "--link-base", "https://example.com/blob/v1.2.3/"])
+        rc, o = run(["v1.2.3", "--repo", repo, "--out", out, "--link-base", "https://example.com/blob/v1.2.3/",
+                     "--attested-repo", "example-org/example-repo"])
         expect("tag hợp lệ phải phát hành được", rc == 0, o)
         names = sorted(os.listdir(out)) if os.path.isdir(out) else []
         expect("đủ artifact", names == sorted(["ai-sdlc-framework-1.2.3.tar.gz", "ai-sdlc-framework-1.2.3.zip",
@@ -88,6 +89,8 @@ def main():
             notes = open(os.path.join(out, "RELEASE_NOTES.md"), encoding="utf-8").read()
             expect("release notes chỉ có mục của version, link tuyệt đối", "## [1.2.3]" in notes and "0.0.1" not in notes
                    and "](https://example.com/blob/v1.2.3/docs/adr/x.md)" in notes, notes)
+            expect("release notes có lệnh xác minh attestation",
+                   "gh attestation verify ai-sdlc-framework-1.2.3.tar.gz -R example-org/example-repo" in notes, notes)
         git(repo, "tag", "v1.2.4")  # lightweight
         rc, o = run(["v1.2.4", "--repo", repo, "--out", out])
         expect("tag không annotated phải bị từ chối", rc == 1 and "annotated" in o, o)

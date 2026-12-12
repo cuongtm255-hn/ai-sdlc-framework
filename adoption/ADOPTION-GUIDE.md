@@ -1,6 +1,6 @@
 # Hướng dẫn áp dụng framework vào dự án
 
-**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.10.0
+**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.12.0
 
 ## 1. Bố cục chuẩn tại dự án đích
 
@@ -28,6 +28,7 @@ Framework luôn nằm ở **`.ai-sdlc/`** để mọi đường dẫn trong agen
 | **Copy** | Giải nén bản release vào `.ai-sdlc/` | Không dùng git subtree/submodule | Thay thư mục theo bản mới |
 
 Luôn **pin theo tag**; `project-profile.yaml` → `framework.version` phải khớp `.ai-sdlc/VERSION` (CI kiểm tra).
+Dùng gói release (cách Copy): xác minh trước khi giải nén — `sha256sum -c SHA256SUMS` và, từ v0.12.0, `gh attestation verify ai-sdlc-framework-X.Y.Z.tar.gz -R <owner>/<repo>` ([quy trình phát hành](../docs/framework-governance.md#phát-hành)).
 
 ## 3. Các bước (dự án mới)
 1. Đưa framework vào `.ai-sdlc/` (mục 2).
@@ -36,6 +37,7 @@ Luôn **pin theo tag**; `project-profile.yaml` → `framework.version` phải kh
 4. Hoàn thiện `CLAUDE.md` (lệnh build/test, quy ước, vùng nhạy cảm).
 5. Chỉ định AI Steward và owners theo [roles-raci.md](../governance/roles-raci.md); đào tạo nhân sự ([training-log](../templates/training-log.template.md)).
 6. Bổ sung rủi ro riêng vào `docs/risk-register.md`.
+   Tạo tài liệu từ template bằng `python .ai-sdlc/automation/new-doc.py <template> <đích>` (vd. `risk-assessment docs/risk-assessment.md`, `training-log docs/training-log.md`) — link tới tài liệu framework được viết lại cho đúng, không phải sửa tay.
 7. Bật branch protection: job `compliance` và `ai-disclosure` là **required checks**.
 8. Chạy `bash .ai-sdlc/automation/validate-framework.sh --project` → pass. Máy có [Conftest](../governance/policies/policy-rules.md#3-engine-thi-hành) thì luật chạy bằng Rego, không thì bằng bash; CI (workflow mẫu) luôn dùng Conftest.
 9. **Vượt Gate G0** (Sponsor + Compliance) → bắt đầu delivery.

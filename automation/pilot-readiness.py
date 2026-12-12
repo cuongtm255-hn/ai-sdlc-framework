@@ -40,7 +40,7 @@ def profile_info(text):
     owners = {}
     in_owners = False
     for line in text.splitlines():
-        if re.match(r"^\s{2}owners:\s*$", line):
+        if re.match(r"^\s{2}owners:\s*(#.*)?$", line):
             in_owners = True
             continue
         if in_owners:

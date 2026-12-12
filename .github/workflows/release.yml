@@ -20,6 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write               # chỉ job này được tạo release
+      id-token: write               # OIDC để Sigstore cấp chứng chỉ ký ngắn hạn (artifact attestation)
+      attestations: write           # lưu attestation vào repo
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
@@ -34,13 +36,33 @@ jobs:
           printf '%s' "$tag" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$' || { echo "Tag không hợp lệ: $tag" >&2; exit 1; }
           git fetch --force --tags origin
           echo "TAG=$tag" >> "$GITHUB_ENV"
+          echo "VER=${tag#v}" >> "$GITHUB_ENV"
       - name: Validate framework at tag (push only)
         if: github.event_name == 'push'
         run: bash automation/validate-framework.sh
       - name: Build release artifacts
-        run: python3 -B automation/release.py "$TAG" --out dist --link-base "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$TAG/"
+        run: |
+          python3 -B automation/release.py "$TAG" --out dist --link-base "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$TAG/" \
+            --attested-repo "$GITHUB_REPOSITORY"
       - name: Verify checksums
         run: cd dist && sha256sum -c SHA256SUMS
+      - name: End-to-end install from the built archive (push only)
+        # Gói phải cài được vào dự án mẫu trước khi publish. Tag cũ (workflow_dispatch) có thể không có test này.
+        if: github.event_name == 'push'
+        run: bash automation/tests/e2e-install.sh --archive "dist/ai-sdlc-framework-$VER.tar.gz"
+      # Ký sau khi mọi kiểm tra đạt: provenance SLSA cho mọi file trong SHA256SUMS và SBOM gắn với gói nguồn.
+      # Người dùng xác minh: gh attestation verify <file> -R <owner>/<repo> (docs/framework-governance.md §Phát hành).
+      - name: Attest build provenance (Sigstore)
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: dist/SHA256SUMS
+      - name: Attest SBOM
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            dist/ai-sdlc-framework-${{ env.VER }}.tar.gz
+            dist/ai-sdlc-framework-${{ env.VER }}.zip
+          sbom-path: dist/ai-sdlc-framework-${{ env.VER }}.cdx.json
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}

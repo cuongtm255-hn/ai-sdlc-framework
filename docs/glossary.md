@@ -1,6 +1,6 @@
 # Glossary
 
-**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.11.0
+**Owner:** AI Governance Board · **Trạng thái:** Draft · **Version:** 0.12.0
 
 | Thuật ngữ | Nghĩa |
 |---|---|
@@ -47,6 +47,7 @@
 | **Risk Tier (T1–T4)** | Hạng rủi ro của việc dùng AI cho một tác vụ |
 | **RSK** | Mã rủi ro trong risk register |
 | **S (Sign-off)** | Vai trò đồng duyệt gate trong RACI |
+| **Provenance (artifact attestation)** | Bằng chứng đã ký (in-toto/SLSA, chứng chỉ Sigstore) rằng một file được build bởi workflow nào, từ repo/commit nào; xác minh bằng `gh attestation verify` |
 | **SAST** | Static Application Security Testing — phân tích mã nguồn tĩnh |
 | **SBOM** | Software Bill of Materials |
 | **SCA** | Software Composition Analysis — quét dependency, lỗ hổng, license |

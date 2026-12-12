@@ -52,7 +52,7 @@ def write(root, rel, text):
 
 
 PROFILE = """project:
-  owners:
+  owners:                       # chú thích như template thật
     sponsor: "S"
     compliance: "C"
     tech_lead: "T"
