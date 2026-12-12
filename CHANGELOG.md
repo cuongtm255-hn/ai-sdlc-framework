@@ -2,6 +2,10 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo [SemVer](https://semver.org/).
 
+## [Unreleased]
+### Added
+- `docs/component-overview.md`: bản đồ 17 thành phần của repo, gồm việc mỗi phần làm, thiết kế gốc và checklist rà soát đúng thiết kế, kèm lệnh kiểm tra tự động. Chỉ là tài liệu, không tác động tới dự án đang áp dụng.
+
 ## [0.12.0] - 2026-12-12
 Kiểm thử cài đặt end-to-end, eval an toàn hành động của agent, ký bản phát hành. MINOR.
 ### Added
